@@ -1,6 +1,6 @@
 # ROADMAP — marubase Full-stack E2E
 
-> 검증 대상: Backend `Bamdoliro/marubase` @ `fc2e327a` (develop) + Frontend `Bamdoliro/maruruuu` @ `5f299a8b` (main)
+> 검증 대상: Backend `Bamdoliro/marubase` @ `fc2e327a2bc8e87fdc01a9aff38e2afe57824785` (develop) + Frontend `Bamdoliro/maruruuu` @ `5f299a8b8fe80e174228dcb35029d6fbb8fde674` (main)
 >
 > 제출 레포: `E2E/` -> `init0429/full-stack-e2e`
 >
@@ -10,8 +10,8 @@
 
 | Step | 내용 | 상태 |
 |---|---|---|
-| 0 | 준비 (레포 구조, 툴체인, 버전 고정) | 진행 중 |
-| 1 | 분석 문서 | - |
+| 0 | 준비 (레포 구조, 툴체인, 버전 고정) | 완료 |
+| 1 | 분석 문서 | 진행 중 |
 | 2 | 수동 기동 | - |
 | 3 | 재현 가능한 인프라 | - |
 | 4 | Playwright 골격 | - |
@@ -60,26 +60,26 @@ E2E/
 
 **할 일**
 - [x] E2E 레포 생성 (`init0429/full-stack-e2e`), Playwright 1.64.1 설치
-- [ ] `npm init playwright` 기본 스캐폴드 정리
+- [x] `npm init playwright` 기본 스캐폴드 정리
   - [x] projects에 firefox/webkit이 있음 -> 과제는 **Chromium** 기준
   - [x] `example.spec.ts`는 외부 사이트(playwright.dev)에 접속 -> 대상 서비스 테스트가 아님
-  - [ ] `testDir: './.'` → 테스트 폴더를 따로 둘지 결정
+  - [x] `testDir: './.'` -> 테스트 폴더를 따로 둘지 결정
   - [ ] `package.json`의 `scripts`가 비어 있음 -> Step 3에서 채울 명령 목록 미리 정하기
-- [ ] BE/FE를 E2E 레포에 어떻게 연결할지 결정
-  - 선택지: git submodule / 고정 커밋을 clone하는 스크립트 / Docker 이미지 빌드 시 clone
+- [x] BE/FE를 E2E 레포에 어떻게 연결할지 결정
+  - 선택지: git submodule / 고정 커밋을 clone하는 스크립트 / **Docker 이미지 빌드 시 clone**
   - 무엇을 고르든 **커밋 해시가 문서와 코드에 고정**되어야 함
-- [ ] 툴체인 확인과 결정 (현재 이 맥 기준)
+- [x] 툴체인 확인과 결정 (현재 이 맥 기준)
 
   | 도구 | 요구 | 이 맥 | 메모 |
   |---|---|---|---|
-  | Java | **21** (`build.gradle` toolchain) | 26 | 툴체인 자동 다운로드 플러그인이 없음 |
-  | Gradle | wrapper 8.14 | - | `Backend`에 wrapper를 9.7.1로 바꾼 **로컬 변경**이 있음 -> 원복할지 결정 |
-  | Node | 22 (FE CI 기준) | 26 | Next 14와의 호환 확인 필요 |
-  | pnpm | 9.0.0 (`packageManager`) | 없음 | corepack 검색 |
+  | Java | **21** (`build.gradle` toolchain) | 21 | Backend 내에서는 21버전 |
+  | Gradle | wrapper 8.14 | - | 변경 없음 |
+  | Node | 22 (FE CI 기준) | 26 | 호환 가능성 확인 필요 |
+  | pnpm | 9.0.0 (`packageManager`) | - | 설치됨 |
   | Docker / Compose | - | 29.4 / v5.1 | OK |
 
   -> 호스트 도구 차이를 없애려면 BE/FE를 **컨테이너 안에서 빌드·실행**하는 방향을 고려 ("빈 환경" 체크 항목과 직결)
-- [ ] `docs/decisions/`에 위 결정들을 짧게 기록 (선택지 / 선택 / 이유)
+- [x] `docs/decisions/`에 위 결정들을 짧게 기록 (선택지 / 선택 / 이유)
 
 **산출물**: 정리된 스캐폴드, 버전 고정 방식, `docs/decisions/0001-*.md`
 
