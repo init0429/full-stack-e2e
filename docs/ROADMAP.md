@@ -11,7 +11,7 @@
 | Step | 내용 | 상태 |
 |---|---|---|
 | 0 | 준비 (레포 구조, 툴체인, 버전 고정) | 완료 |
-| 1 | 분석 문서 | 진행 중 |
+| 1 | 분석 문서 | 완료 (`docs/analysis/`) |
 | 2 | 수동 기동 | - |
 | 3 | 재현 가능한 인프라 | - |
 | 4 | Playwright 골격 | - |
@@ -94,36 +94,39 @@ E2E/
 **목표**: "무엇을 테스트해야 하는가"의 전체 목록을 만듭니다. 이 문서들이 그대로 커버리지 표의 뼈대가 됩니다.
 
 ### 1-1. API × 권한 표 → `docs/analysis/api-matrix.md`
-- [ ] `Backend/src/main/java/**/presentation/**/*Controller.java`를 전부 훑기
+- [x] `Backend/src/main/java/**/presentation/**/*Controller.java`를 전부 훑기
   - `@RequestMapping` + `@Get/Post/Put/Patch/DeleteMapping` → 경로
   - 파라미터의 `@AuthenticationPrincipal(authority = ...)` → 권한 (USER / ADMIN / ALL / 없음)
-- [ ] 컬럼 예시: `Method | Path | 권한 | 사용하는 FE 화면 | 테스트 방법(UI/API) | 비고`
-- [ ] FE 사용처: `Frontend/apps/*/src/services/**/api.ts`
+- [x] 컬럼 예시: `Method | Path | 권한 | 사용하는 FE 화면 | 테스트 방법(UI/API) | 비고`
+- [x] FE 사용처: `Frontend/apps/*/src/services/**/api.ts`
   - ⚠️ admin의 `maruAdmin`은 baseURL이 `/api/admin` → 실제 경로는 `/admin/...`
   - ⚠️ `/form/draft`만 단수형 (BE의 `DraftFormController`도 단수)
-- [ ] **BE에는 있는데 FE가 안 쓰는 API**, **FE가 부르는데 BE에 없는 API**를 표시 → 발견 후보
+- [x] **BE에는 있는데 FE가 안 쓰는 API**, **FE가 부르는데 BE에 없는 API**를 표시 → 발견 후보
+  - 결과: BE 전용 6개 (새 학년도 일정 생성, 설명회 수정·삭제 등), FE 전용 0개
 
 ### 1-2. 화면(라우트) 표 → `docs/analysis/routes.md`
-- [ ] user 21개 (`apps/user/src/app/**/page.tsx`), admin 18개 (`apps/admin/src/app/**/page.tsx`)
-- [ ] 컬럼 예시: `경로 | 로그인 필요 | 역할 | 기간 조건 | 주요 UI/동작 | 호출 API | 빈/로딩/실패 상태 | 모바일 표시`
-- [ ] 접근 제어 위치 확인
+- [x] user 21개 (`apps/user/src/app/**/page.tsx`), admin 18개 (`apps/admin/src/app/**/page.tsx`)
+- [x] 컬럼 예시: `경로 | 로그인 필요 | 역할 | 기간 조건 | 주요 UI/동작 | 호출 API | 빈/로딩/실패 상태 | 모바일 표시`
+- [x] 접근 제어 위치 확인
   - user: middleware 없음 → 페이지 안의 `usePageAccessGuard` (period, bypassPeriod 옵션)
   - admin: `middleware.ts` (refreshToken 쿠키 + exp만 확인) + 로그인 시 `authority` 확인 (`services/auth/mutations.ts`)
 
 ### 1-3. 원서 생애주기 → `docs/analysis/form-lifecycle.md`
-- [ ] **BE 상태** (`FormStatus`, 11개): SUBMITTED, FINAL_SUBMITTED, APPROVED, REJECTED, RECEIVED, FIRST_PASSED, FIRST_FAILED, PASSED, FAILED, NO_SHOW, ENTERED
-- [ ] 각 전이를 **누가(USER/ADMIN/스케줄러) 어떤 API로** 일으키는지 표시 (`infrastructure/scheduler`도 확인)
-- [ ] **FE 단계** (`formStepAtom`, 10개: 지원자정보 → … → 최종제출완료)와 BE 상태는 다른 개념 → 둘의 관계 정리
-- [ ] mermaid 상태 다이어그램 권장
+- [x] **BE 상태** (`FormStatus`, 11개): SUBMITTED, FINAL_SUBMITTED, APPROVED, REJECTED, RECEIVED, FIRST_PASSED, FIRST_FAILED, PASSED, FAILED, NO_SHOW, ENTERED
+- [x] 각 전이를 **누가(USER/ADMIN/스케줄러) 어떤 API로** 일으키는지 표시 (`infrastructure/scheduler`도 확인)
+- [x] **FE 단계** (`formStepAtom`, 10개: 지원자정보 → … → 최종제출완료)와 BE 상태는 다른 개념 → 둘의 관계 정리
+- [x] mermaid 상태 다이어그램 권장
+  - 발견: 관리자 상태 변경에 이전 상태 검증 없음, 1차 선발은 `APPROVED`만 대상
 
 ### 1-4. 전형 일정 → 화면 매핑 → `docs/analysis/schedule-gates.md`
-- [ ] `tbl_admission_schedule` 컬럼 (`Backend/scripts/admission-schedule.sql`) ↔ FE `useSchedule()`가 쓰는 필드 ↔ 열리고 닫히는 화면
-- [ ] 테스트에 필요한 **"단계 프리셋"** 정의 (예: 접수 전 / 접수 중 / 1차 발표 / 최종 발표 / 입학 등록 / 점검 중)
-- [ ] 점검 기간(`maintenance_start/end`)과 `/inspection` 화면의 관계
+- [x] `tbl_admission_schedule` 컬럼 (`Backend/scripts/admission-schedule.sql`) ↔ FE `useSchedule()`가 쓰는 필드 ↔ 열리고 닫히는 화면
+- [x] 테스트에 필요한 **"단계 프리셋"** 정의 (예: 접수 전 / 접수 중 / 1차 발표 / 최종 발표 / 입학 등록 / 점검 중)
+- [x] 점검 기간(`maintenance_start/end`)과 `/inspection` 화면의 관계
+  - 발견: 결과 API에 발표 시각 검증 없음 → DRAFT-011 (재현 완료)
 
 ### 1-5. 외부 의존성 → `docs/analysis/external-deps.md`
-- [ ] SMS (nurigo, `MESSAGE_*`), NEIS (`NeisClient`, URL 하드코딩), S3 (`S3Config`), Google Analytics (FE)
-- [ ] 각각 "실제 사용 / 대체 / 모킹" 후보와 그 영향
+- [x] SMS (nurigo, `MESSAGE_*`), NEIS (`NeisClient`, URL 하드코딩), S3 (`S3Config`), Google Analytics (FE)
+- [x] 각각 "실제 사용 / 대체 / 모킹" 후보와 그 영향
 
 **완료 기준**
 - 모든 엔드포인트와 라우트가 표에 있다
