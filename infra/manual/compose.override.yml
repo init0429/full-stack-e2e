@@ -1,0 +1,35 @@
+# Step 2 수동 기동용 override.
+# Backend/docker-compose.local.yml 은 수정하지 않고, 이 파일을 뒤에 겹쳐서 문제만 고친다.
+#
+#   docker compose -f ../Backend/docker-compose.local.yml -f infra/manual/compose.override.yml up -d
+#   (E2E/ 에서 실행. 상대 경로는 첫 번째 파일 기준으로 풀린다)
+#
+# 1) localstack:latest(2026.x)는 LOCALSTACK_AUTH_TOKEN 없이 종료됨(exit 55).
+#    토큰 없이 동작하는 마지막 확인 버전 4.4로 고정.
+# 2) 버킷 CORS 추가(s3-cors.sh) -> 브라우저의 presigned PUT 허용
+# 3) healthcheck 추가 -> 사람이 "떴는지" 눈으로 확인하지 않아도 되게.
+services:
+  mysql:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bamdoliro -d maru"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "bamdoliro", "--no-auth-warning", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  localstack:
+    image: localstack/localstack:4.4
+    volumes:
+      # 경로는 첫 번째 compose 파일(Backend/) 기준
+      - ../E2E/infra/manual/s3-cors.sh:/etc/localstack/init/ready.d/s3-cors.sh
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal s3api get-bucket-cors --bucket maru-s3-test-bucket"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
