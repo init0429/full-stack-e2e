@@ -12,7 +12,7 @@
 |---|---|---|
 | 0 | 준비 (레포 구조, 툴체인, 버전 고정) | 완료 |
 | 1 | 분석 문서 | 완료 (`docs/analysis/`) |
-| 2 | 수동 기동 | - |
+| 2 | 수동 기동 | 완료 (일부 시나리오 Step 5로 이월, `docs/setup-notes.md`) |
 | 3 | 재현 가능한 인프라 | - |
 | 4 | Playwright 골격 | - |
 | 5 | 테스트 작성 | - |
@@ -31,6 +31,7 @@ E2E/
 ├── playwright.config.ts
 ├── .env.example            # E2E 실행에 필요한 모든 환경변수
 ├── infra/
+│   ├── manual/             # Step 2 수동 기동용 (override, env 템플릿, sms-mock, 시드)
 │   ├── docker-compose.yml  # DB, Redis, S3, BE, user, admin
 │   ├── *.Dockerfile        # BE/FE 이미지
 │   └── seed/               # 스키마, 일정, ADMIN 계정, 단계별 데이터
@@ -139,41 +140,44 @@ E2E/
 **목표**: 자동화 전에 사람 손으로 핵심 흐름을 한 번 완주합니다. **막힌 곳 = 문서화할 곳 + 발견 후보**입니다.
 
 ### 2-1. 인프라
-- [ ] `Backend/docker-compose.local.yml`로 Postgres, Redis, LocalStack 기동
-- [ ] LocalStack 버킷 이름은 `init-s3.sh`에 있음 → BE의 `BUCKET_NAME`과 맞추기
-- [ ] BE가 LocalStack을 보게 하는 설정 확인 → `shared/config/S3Config.java`
+- [x] `Backend/docker-compose.local.yml`로 Postgres, Redis, LocalStack 기동
+  - ⚠️ `localstack:latest`는 auth token 필요 → 4.4 고정 (`infra/manual/compose.override.yml`, DRAFT-001)
+- [x] LocalStack 버킷 이름은 `init-s3.sh`에 있음 → BE의 `BUCKET_NAME`과 맞추기
+  - ⚠️ 버킷 CORS 필요 (브라우저 presigned PUT) → `infra/manual/s3-cors.sh`
+- [x] BE가 LocalStack을 보게 하는 설정 확인 → `shared/config/S3Config.java`
+  - `.env.example`에 없는 `SPRING_CLOUD_AWS_S3_ENDPOINT` 필요
 
 ### 2-2. Backend
-- [ ] `.env` 작성 (`.env.example`의 항목마다 "무엇을 넣어야 하는지" 판단)
+- [x] `.env` 작성 (`.env.example`의 항목마다 "무엇을 넣어야 하는지" 판단)
   - `MARU_DOMAIN` → 쿠키 `Domain`이 됨. localhost에서 실제로 저장되는지 DevTools로 확인
   - `JWT_SECRET` → 서명 알고리즘이 요구하는 최소 길이 확인
   - `ENCRYPTION_*`, `NEIS_KEY`, `MESSAGE_*` → 로컬 값과 그 영향
-- [ ] 스키마 만들기 (`ddl-auto: validate` 문제 해결)
-- [ ] 일정 데이터 넣기
-- [ ] ADMIN 계정 넣기 → 비밀번호 형식은 `shared/util/PasswordUtil.java`(BCrypt) 참고
-- [ ] `./gradlew bootRun` → `/actuator/health` 확인
+- [x] 스키마 만들기 (`ddl-auto: validate` 문제 해결) → Hibernate DDL 파일 생성 (`infra/manual/seed/00-schema.generated.sql`)
+- [x] 일정 데이터 넣기 → `seed/10-schedule-applying.sql` (SQL은 일정 순서 검증을 건너뜀에 주의)
+- [x] ADMIN 계정 넣기 → 이름·전화번호가 암호화되어 SQL INSERT 대신 "API 가입 → SQL 승격" (`infra/manual/create-admin.sh`)
+- [x] `./gradlew bootRun` → `/actuator/health` 확인
 
 ### 2-3. Frontend
-- [ ] `pnpm install` (반드시 `Frontend/` 루트에서)
-- [ ] `apps/user/.env.local` (4개 변수), `apps/admin/.env.local` (1개)
-- [ ] `NEXT_PUBLIC_BASE_URL`은 **브라우저가 아니라 Next 서버가 BE로 프록시할 주소** (`next.config.js`의 rewrites)
+- [x] `pnpm install` (반드시 `Frontend/` 루트에서)
+- [x] `apps/user/.env.local` (4개 변수 + 문서에 없는 `NEXT_PUBLIC_GOOGLE_ANALYTICS`), `apps/admin/.env.local` (1개)
+- [x] `NEXT_PUBLIC_BASE_URL`은 **브라우저가 아니라 Next 서버가 BE로 프록시할 주소** (`next.config.js`의 rewrites)
   - ⚠️ `next build` 시점에 값이 고정되는 부분이 있음 → 나중에 Docker 안팎에서 주소가 달라질 때 중요
-- [ ] `build` → `start` (user 3000, admin 3001)
+- [x] `build` → `start` (user 3000, admin 3001) — 이 맥은 3000 사용 중이라 user 3002
 
 ### 2-4. 수동 시나리오 체크리스트
-- [ ] 회원가입 (인증번호를 어디서 얻을 것인가?)
-- [ ] 로그인 / 로그아웃 / 비밀번호 변경
-- [ ] 원서 10단계 작성, 초안 저장, 사진·서류 업로드, 최종 제출
+- [x] 회원가입 (인증번호를 어디서 얻을 것인가?) → SMS mock(`infra/manual/sms-mock.py`)의 가짜 문자함
+- [x] 로그인 / 로그아웃 / ~~비밀번호 변경~~ (이월)
+- [x] 원서 10단계 작성, 초안 저장, 사진·서류 업로드, 최종 제출
   - ⚠️ 업로드는 BE가 준 presigned `uploadUrl`로 **브라우저가 S3에 직접** 올림 → 브라우저가 그 주소에 닿는지, S3 CORS는 어떤지
-- [ ] admin 로그인 → 원서 목록·상세 → 승인/반려/접수
-- [ ] admin에서 일정 변경 → user 화면 변화
-- [ ] 1차/최종 결과 조회, 수험표, 입학 등록
-- [ ] 공지 / FAQ / 설명회: admin CRUD → user 조회 / 설명회 신청
-- [ ] 모바일 UA로 user 접속 (LOGIN/MAIN/RESULT 3화면)
+- [x] admin 로그인 → 원서 목록·상세 → 승인 (반려/접수는 이월)
+- [x] admin에서 일정 변경 → user 화면 변화 (1차 선발 스케줄러 동작 확인)
+- [x] 1차 결과 조회, 수험표 / ~~최종 결과, 입학 등록~~ (이월: 2차 점수 입력 필요)
+- [x] 공지 작성 → user 조회 / ~~FAQ, 설명회~~ (이월)
+- [ ] 모바일 UA로 user 접속 (LOGIN/MAIN/RESULT 3화면) → Step 4 기기 에뮬레이션으로 이월
 
 ### 2-5. 기록
-- [ ] `docs/setup-notes.md`: 실행한 명령, 막힌 점, 해결 방법
-- [ ] 이상 동작은 바로 `docs/issues/DRAFT-*.md`로 초안 작성 (스크린샷 포함)
+- [x] `docs/setup-notes.md`: 실행한 명령, 막힌 점, 해결 방법
+- [x] 이상 동작은 바로 `docs/issues/DRAFT-*.md`로 초안 작성 (스크린샷 포함) → DRAFT-001~010
 
 **완료 기준**
 - 핵심 흐름(가입 → 원서 제출 → 승인 → 결과)을 손으로 1회 완주했다
