@@ -1,0 +1,21 @@
+# DRAFT-002 로컬 실행에 필요한 설정·문서 누락
+
+- 심각도(초안): Major — "빈 환경 + 문서" 로는 BE 를 띄울 수 없음
+- 영향 범위: Backend 로컬 실행
+- 분류: 문서·버전 불일치
+
+## 항목
+| # | 누락 | 결과 | 근거 |
+|---|---|---|---|
+| 1 | 전체 DB 스키마/마이그레이션 없음 | `ddl-auto: validate` 라 빈 DB 에서 `Schema-validation: missing table [tbl_admin_form_status_change_log]` 로 부팅 실패 | `application.yml`, `scripts/` 에는 일정 테이블 SQL 만 있음 |
+| 2 | `.env.example` 에 S3 endpoint 없음 | LocalStack 대신 실제 AWS 로 요청 | `S3Config` 의 `@Value("${spring.cloud.aws.s3.endpoint:}")` |
+| 3 | `.env.example` 의 값 형식 안내 없음 | `JWT_SECRET` 은 32바이트 이상이어야 함 등 | `TokenService.getSigningKey()` |
+| 4 | FE `apps/user/.env.example` 에 `NEXT_PUBLIC_GOOGLE_ANALYTICS` 없음 | 코드는 읽지만 문서에 없음 | `apps/user/src/app/layout.tsx` |
+| 5 | BE README 가 구버전 FE(marururu) 링크 | 현재 BE 와 호환되지 않는 FE 로 안내 | Step 0 분석 |
+| 6 | ADMIN 계정 생성 방법 없음 | 가입 API 는 USER 고정, 개인정보 암호화로 SQL INSERT 도 어려움 | `SignUpUserUseCase`, `User`(`StringEncryptedConverter`) |
+
+## 재현 단계 (#1)
+1. 빈 Postgres + `.env` 로 `./gradlew bootRun`
+
+## 우회
+`infra/manual/` (스키마 생성 SQL, env 템플릿, `create-admin.sh`) — `docs/setup-notes.md` 2장
