@@ -1,0 +1,179 @@
+# marubase + maruruuu 전체 스택 (E2E 전용)
+#
+# 실행은 E2E/ 루트에서 npm 스크립트로 한다 (직접 실행 시):
+#   docker compose --env-file commit-hash --env-file .env -f infra/docker-compose.yml up -d --build --wait
+#
+# 포트는 개발 PC 의 다른 서버(3000/5432/8080 등)와 겹치지 않게 기본값을 1xxxx 로 둔다. 바꾸려면 E2E/.env.
+# 모든 데이터는 컨테이너 안(tmpfs/익명)에만 있다 -> `down` 하면 완전히 초기화된다.
+name: maru-e2e
+
+x-frontend: &frontend
+  image: maru-e2e-frontend:${FRONTEND_HASH:?commit-hash 파일 필요}
+  build:
+    context: .
+    dockerfile: frontend.Dockerfile
+    args:
+      FRONTEND_HASH: ${FRONTEND_HASH}
+      NEXT_PUBLIC_BASE_URL: http://backend:8080
+      NEXT_PUBLIC_TEST_ENABLED: "false"
+      NEXT_PUBLIC_ADMISSION_GUIDELINES: ""
+      NEXT_PUBLIC_ADMISSION_PHONE_NUMBERS: ""
+      # 비우면 layout.tsx 가 GA 스크립트를 넣지 않는다 -> 테스트 트래픽이 외부 통계로 나가지 않음
+      NEXT_PUBLIC_GOOGLE_ANALYTICS: ""
+  depends_on:
+    backend:
+      condition: service_healthy
+  restart: "no"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: maru
+      POSTGRES_PASSWORD: maru
+      POSTGRES_DB: maru
+    ports:
+      - "${DB_PORT:-15432}:5432"
+    # 스키마는 최초 기동 때 자동 적용 (레포에 마이그레이션이 없어 Hibernate DDL 을 파일로 만든 것)
+    volumes:
+      - ./seed/00-schema.generated.sql:/docker-entrypoint-initdb.d/00-schema.sql:ro
+      - ./seed/01-constraints.sql:/docker-entrypoint-initdb.d/01-constraints.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maru -d maru"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.0-alpine
+    command: ["redis-server", "--requirepass", "maru", "--save", "", "--appendonly", "no"]
+    ports:
+      - "${REDIS_PORT:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "maru", "--no-auth-warning", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  localstack:
+    # latest(2026.x) 는 LOCALSTACK_AUTH_TOKEN 없이는 종료된다 (ISSUE-001) -> 토큰 없이 동작하는 4.4 고정
+    image: localstack/localstack:4.4
+    environment:
+      SERVICES: s3
+      # 4566: 컨테이너 안 awslocal 용 / S3_PORT: BE 와 브라우저가 함께 쓰는 주소
+      GATEWAY_LISTEN: 0.0.0.0:4566,0.0.0.0:${S3_PORT:-14566}
+      BUCKET_NAME: maru-s3-test-bucket
+      CORS_ORIGINS: http://localhost:${USER_PORT:-13000},http://localhost:${ADMIN_PORT:-13001}
+    ports:
+      - "${S3_PORT:-14566}:${S3_PORT:-14566}"
+    networks:
+      default:
+        # presigned URL 호스트 문제 해결 (docs/decisions/0006):
+        #  - BE 컨테이너에서 s3.localhost -> (Docker DNS) localstack 컨테이너
+        #  - 브라우저(호스트)에서 *.localhost -> 127.0.0.1 (Chromium 이 항상 루프백으로 해석) -> 포트 매핑으로 localstack
+        #  => BE 가 서명한 URL 을 브라우저가 그대로 쓸 수 있다.
+        aliases:
+          - s3.localhost
+    volumes:
+      - ./localstack/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal s3api get-bucket-cors --bucket maru-s3-test-bucket >/dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  sms-mock:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/sms_mock.py"]
+    volumes:
+      - ./sms-mock/sms_mock.py:/app/sms_mock.py:ro
+    ports:
+      - "${SMS_PORT:-19999}:9999"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9999/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    image: maru-e2e-backend:${BACKEND_HASH:?commit-hash 파일 필요}
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+      args:
+        BACKEND_HASH: ${BACKEND_HASH}
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: maru
+      DB_USERNAME: maru
+      DB_PASSWORD: maru
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: maru
+      # CookieUtil 이 Set-Cookie Domain 으로 사용. 브라우저가 접속하는 호스트(localhost)와 같아야 저장된다.
+      MARU_DOMAIN: localhost
+      CORS_ALLOWED_ORIGINS: http://localhost:${USER_PORT:-13000},http://localhost:${ADMIN_PORT:-13001}
+      BUCKET_NAME: maru-s3-test-bucket
+      S3_REGION: us-east-1
+      S3_PREFIX: ""
+      S3_ACCESS_KEY: test
+      S3_SECRET_KEY: test
+      # .env.example 에 없는 항목 (ISSUE-002). 없으면 진짜 AWS 로 요청한다.
+      SPRING_CLOUD_AWS_S3_ENDPOINT: http://s3.localhost:${S3_PORT:-14566}
+      # TokenService: Keys.hmacShaKeyFor -> 32바이트 이상
+      JWT_SECRET: e2e-only-jwt-secret-0123456789abcdef0123456789abcdef
+      # 빈 값 = NEIS 샘플 모드 (키 없이 최대 5건). 가짜 키는 오히려 0건 (ISSUE-005)
+      NEIS_KEY: ""
+      MESSAGE_API_KEY: dummy
+      MESSAGE_API_SECRET: dummy
+      MESSAGE_API_DOMAIN: http://sms-mock:9999
+      MESSAGE_FROM: "01000000000"
+      ENCRYPTION_PASSWORD: e2e-only-encryption-password
+      ENCRYPTION_SALT: e2e-only-encryption-salt
+      # application.yml 의 root debug 로그는 너무 많다 (BE 로그는 증거로 수집하므로 읽을 수 있는 양으로)
+      LOGGING_LEVEL_ROOT: info
+      TZ: Asia/Seoul
+    ports:
+      - "${BE_PORT:-18080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+      sms-mock:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/actuator/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 10s
+
+  user:
+    <<: *frontend
+    working_dir: /src/apps/user
+    command: ["pnpm", "exec", "next", "start", "-p", "3000", "-H", "0.0.0.0"]
+    ports:
+      - "${USER_PORT:-13000}:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  admin:
+    <<: *frontend
+    working_dir: /src/apps/admin
+    command: ["pnpm", "exec", "next", "start", "-p", "3001", "-H", "0.0.0.0"]
+    ports:
+      - "${ADMIN_PORT:-13001}:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3001/"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
