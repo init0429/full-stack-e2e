@@ -24,4 +24,14 @@
 개발 중에 찾은 테스트 쪽 간섭: SMS 장애 모드가 전역이라 다른 테스트의 가입이 실패함 → 번호 단위로 바꿈. 공유 계정의 로그인 rate limit → 세션을 저장해서 재사용.
 
 ## 2차 (수정 후) — `round2/`
-수정 후 같은 매트릭스를 다시 돌렸습니다. 결과는 `node scripts/stability-table.js docs/evidence/stability/round2`로 표를 만들어 여기에 붙입니다 (**작성 시점에 실행 중이었음**).
+수정 후 같은 매트릭스를 다시 돌렸습니다. **7번 실행 모두 예상 밖 실패 0, flaky 0, skip 0**이었습니다.
+
+| 실행 | 조건 | 기대대로(통과+알려진 버그) | 예상 밖 실패 | flaky | skip | 소요(초) |
+|---|---|---|---|---|---|---|
+| full-1 | 전체 스위트 1회차 (매번 globalSetup 리셋) | 185 | 0 | 0 | 0 | 87 |
+| full-2 | 전체 스위트 2회차 | 185 | 0 | 0 | 0 | 85 |
+| full-3 | 전체 스위트 3회차 | 185 | 0 | 0 | 0 | 84 |
+| workers-1 | workers=1 (완전 직렬) | 185 | 0 | 0 | 0 | 178 |
+| workers-6 | workers=6 | 185 | 0 | 0 | 0 | 88 |
+| repeat-3 | P1 프로젝트(user/admin/api/resilience) --repeat-each=3 | 432 | 0 | 0 | 0 | 116 |
+| reverse-order | user/admin/api 파일 목록을 역순으로, workers=1 | 135 | 0 | 0 | 0 | 62 |
