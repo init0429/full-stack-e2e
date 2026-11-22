@@ -1,0 +1,307 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Building 
+ Image maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 Building 
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.40kB done
+#1 DONE 0.0s
+
+#2 [admin internal] load build definition from frontend.Dockerfile
+#2 transferring dockerfile: 1.72kB 0.0s done
+#2 DONE 0.1s
+
+#3 [backend internal] load build definition from backend.Dockerfile
+#3 transferring dockerfile: 1.59kB 0.0s done
+#3 DONE 0.1s
+
+#4 [admin] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 2.2s
+
+#5 [backend] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#5 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0B / 13.93MB 0.2s
+#5 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 1.05MB / 13.93MB 0.3s
+#5 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 8.54MB / 13.93MB 0.5s
+#5 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.93MB / 13.93MB 0.6s done
+#5 sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 13.93MB / 13.93MB 0.6s done
+#5 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7
+#5 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0.2s done
+#5 extracting sha256:d767384bcc0f67e87fc678874f8ec62ddb408aeeb26def25b05e6be08c790ed7 0.2s done
+#5 DONE 0.8s
+
+#6 [admin internal] load metadata for docker.io/library/node:22-alpine
+#6 ...
+
+#7 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#7 DONE 1.8s
+
+#8 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#8 DONE 1.9s
+
+#9 [user internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#6 [admin internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 1.9s
+
+#10 [user stage-0 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#10 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a done
+#10 sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38 0B / 443B 0.2s
+#10 sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38 443B / 443B 0.2s done
+#10 sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e 0B / 1.26MB 0.3s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 0B / 55.70MB 0.2s
+#10 sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e 1.26MB / 1.26MB 0.5s done
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 8.39MB / 55.70MB 0.8s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 16.78MB / 55.70MB 0.9s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 24.12MB / 55.70MB 1.1s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 31.46MB / 55.70MB 1.2s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 37.75MB / 55.70MB 1.4s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 42.99MB / 55.70MB 1.5s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 48.23MB / 55.70MB 1.7s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 51.38MB / 55.70MB 1.8s
+#10 sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 55.70MB / 55.70MB 2.0s done
+#10 extracting sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154
+#10 extracting sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 2.1s done
+#10 extracting sha256:1d0a7305242947ff5acc28f1d1658e557b48f99d0f8173d83cdb90950dd8a154 2.1s done
+#10 extracting sha256:bec7aaabd7f9f12cfce96e50f7ed6cca9da43db1dcce21d8b302e2d16db7cd6e 0.0s done
+#10 extracting sha256:d7c36ecc3656baea124618f97c50a789bc3876090882a45ef8fb1d053deb7c38 done
+#10 DONE 4.1s
+
+#11 [user stage-0 2/6] RUN apk add --no-cache git >/dev/null && npm install -g pnpm@9.0.0 --silent
+#11 ...
+
+#12 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#12 resolve docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d 0.0s done
+#12 sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5 2.46kB / 2.46kB 0.2s done
+#12 sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca 22.02MB / 52.39MB 8.9s
+#12 sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3 160B / 160B 0.2s done
+#12 sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38 15.73MB / 19.95MB 8.7s
+#12 sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297 386B / 386B 0.2s done
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 19.92MB / 41.15MB 0.9s
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 24.44MB / 41.15MB 1.1s
+#12 sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38 16.78MB / 19.95MB 9.0s
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 30.41MB / 41.15MB 1.2s
+#12 sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca 25.17MB / 52.39MB 9.3s
+#12 sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38 17.83MB / 19.95MB 9.2s
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 32.80MB / 41.15MB 1.4s
+#12 sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38 19.95MB / 19.95MB 9.4s done
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 36.70MB / 41.15MB 1.5s
+#12 sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca 29.36MB / 52.39MB 9.6s
+#12 sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 41.15MB / 41.15MB 1.6s done
+#12 extracting sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905
+#12 ...
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734 0.0s done
+#13 sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0 160B / 160B 0.2s done
+#13 sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520 2.46kB / 2.46kB 0.2s done
+#13 sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f 156.70MB / 156.70MB 7.4s done
+#13 sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33 19.92MB / 23.93MB 8.0s
+#13 sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33 22.02MB / 23.93MB 8.1s
+#13 ...
+
+#11 [admin stage-0 2/6] RUN apk add --no-cache git >/dev/null && npm install -g pnpm@9.0.0 --silent
+#11 DONE 6.1s
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33 23.93MB / 23.93MB 8.2s done
+#13 DONE 10.2s
+
+#14 [admin stage-0 3/6] WORKDIR /src
+#14 DONE 0.1s
+
+#15 [admin stage-0 4/6] RUN test -n "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git init -q .  && git remote add origin "https://github.com/Bamdoliro/maruruuu.git"  && git fetch -q --depth 1 origin "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git checkout -q FETCH_HEAD  && git rev-parse HEAD > /FRONTEND_COMMIT
+#15 DONE 2.2s
+
+#16 [admin stage-0 5/6] RUN --mount=type=cache,target=/root/.local/share/pnpm/store     pnpm install --frozen-lockfile --reporter=silent
+#16 ...
+
+#12 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#12 sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca 52.39MB / 52.39MB 10.4s done
+#12 extracting sha256:7f2c2ca81066ea08302554fea387f3df4b714e7d98ea9c9d1994683b4668b905 2.8s done
+#12 DONE 12.8s
+
+#12 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#12 extracting sha256:cedc468d06b2395acfbe15d469c1c490e32250dfff923a25b48590254da93297 done
+#12 extracting sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38
+#12 extracting sha256:620882d435ac9cf6e52f25f90d718fcd5f16cf646910f84dc90281320baddc38 1.9s done
+#12 DONE 14.7s
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 extracting sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33
+#13 extracting sha256:b6af4c443658c2b944660eba330f2a8e743f58e777565cc173ead2ac79307a33 2.4s done
+#13 DONE 12.6s
+
+#12 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#12 extracting sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca
+#12 extracting sha256:626050637c596950412d8be37c4cd941c7f338585b723861114057857664cbca 4.1s done
+#12 DONE 18.8s
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 extracting sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f
+#13 ...
+
+#12 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#12 extracting sha256:43ab484bff077aab5377166f418354e991752806cd2aca44c3c0fc7bea33f4b3 0.0s done
+#12 extracting sha256:731e0020a2fd6fdc710baf40611fe7144d87c8aa3c1b2eebc6d2e56f1bdcfbe5 0.0s done
+#12 DONE 18.8s
+
+#17 [backend stage-1 2/4] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends curl >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 ...
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 extracting sha256:ff24e016a5511fc83243053f0001bd05e0759e54189d2b195903b49dbb87ad4f 18.3s done
+#13 DONE 30.8s
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 extracting sha256:8d3b0a56f78ba752c72b6126e6573fb360476b3b53595c3e3c466eccda8d1ba0 0.1s done
+#13 DONE 31.0s
+
+#16 [admin stage-0 5/6] RUN --mount=type=cache,target=/root/.local/share/pnpm/store     pnpm install --frozen-lockfile --reporter=silent
+#16 ...
+
+#13 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#13 extracting sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520
+#13 extracting sha256:5730142047b15f8320e38800bd009ae19ff87f3c6c90005727a35c80d9afe520 0.2s done
+#13 DONE 31.2s
+
+#17 [backend stage-1 2/4] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends curl >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 ...
+
+#18 [backend build 2/5] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null && rm -rf /var/lib/apt/lists/*
+#18 ...
+
+#16 [user stage-0 5/6] RUN --mount=type=cache,target=/root/.local/share/pnpm/store     pnpm install --frozen-lockfile --reporter=silent
+#16 DONE 33.8s
+
+#17 [backend stage-1 2/4] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends curl >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 DONE 27.4s
+
+#19 [admin stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 0.857 
+#19 0.857 Attention:
+#19 0.857 Turborepo now collects completely anonymous telemetry regarding usage.
+#19 0.857 This information is used to shape the Turborepo roadmap and prioritize features.
+#19 0.857 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#19 0.857 https://turbo.build/repo/docs/telemetry
+#19 0.857 
+#19 0.888 • Packages in scope: admin, user
+#19 0.888 • Running build in 2 packages
+#19 0.888 • Remote caching disabled
+#19 ...
+
+#18 [backend build 2/5] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null && rm -rf /var/lib/apt/lists/*
+#18 25.32 debconf: unable to initialize frontend: Dialog
+#18 25.32 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#18 25.32 debconf: falling back to frontend: Readline
+#18 25.32 debconf: unable to initialize frontend: Readline
+#18 25.32 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 10.)
+#18 25.32 debconf: falling back to frontend: Teletype
+#18 25.33 debconf: unable to initialize frontend: Teletype
+#18 25.33 debconf: (This frontend requires a controlling tty.)
+#18 25.33 debconf: falling back to frontend: Noninteractive
+#18 DONE 30.3s
+
+#19 [admin stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 ...
+
+#20 [backend build 3/5] WORKDIR /src
+#20 DONE 0.1s
+
+#21 [backend build 4/5] RUN test -n "fc2e327a2bc8e87fdc01a9aff38e2afe57824785"  && git init -q .  && git remote add origin "https://github.com/Bamdoliro/marubase.git"  && git fetch -q --depth 1 origin "fc2e327a2bc8e87fdc01a9aff38e2afe57824785"  && git checkout -q FETCH_HEAD  && git rev-parse HEAD > /BACKEND_COMMIT
+#21 DONE 1.8s
+
+#19 [admin stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 ...
+
+#22 [backend build 5/5] RUN --mount=type=cache,target=/root/.gradle     ./gradlew bootJar -x test -x asciidoctor --no-daemon -q  && cp "$(ls build/libs/*.jar | grep -v plain | head -1)" /app.jar
+#22 0.940 Downloading https://services.gradle.org/distributions/gradle-8.14-bin.zip
+#22 2.033 .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+#22 ...
+
+#19 [admin stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 86.95 
+#19 86.95  Tasks:    2 successful, 2 total
+#19 86.95 Cached:    0 cached, 2 total
+#19 86.95   Time:    1m26.086s 
+#19 86.95 
+#19 DONE 88.2s
+
+#23 [admin] exporting to image
+#23 exporting layers
+#23 ...
+
+#24 [user] exporting to image
+#24 ...
+
+#22 [backend build 5/5] RUN --mount=type=cache,target=/root/.gradle     ./gradlew bootJar -x test -x asciidoctor --no-daemon -q  && cp "$(ls build/libs/*.jar | grep -v plain | head -1)" /app.jar
+#22 87.46 Note: /src/src/main/java/com/bamdoliro/maru/shared/util/RandomCodeUtil.java uses or overrides a deprecated API.
+#22 87.46 Note: Recompile with -Xlint:deprecation for details.
+#22 DONE 109.4s
+
+#23 [admin] exporting to image
+#23 ...
+
+#25 [backend stage-1 3/4] COPY --from=build /app.jar /app/app.jar
+#25 DONE 0.4s
+
+#24 [user] exporting to image
+#24 ...
+
+#26 [backend stage-1 4/4] COPY --from=build /BACKEND_COMMIT /app/BACKEND_COMMIT
+#26 DONE 0.0s
+
+#27 [backend] exporting to image
+#27 exporting layers
+#27 ...
+
+#24 [user] exporting to image
+#24 exporting layers 42.1s done
+#24 exporting manifest sha256:039c265c0a8bb62e4c0f9b3267496fda5059b2b05db703017ce218cd2c384c2c 0.0s done
+#24 exporting config sha256:7ae7aad2f89579cbf380b3accf159f5b032b89689fd607e84e74b6598ae70ded 0.0s done
+#24 exporting attestation manifest sha256:845bc44eeeed1f09b972251408dafd6cf14ef5e6dc04741ba673a53fab1f9509 0.0s done
+#24 exporting manifest list sha256:531e3231b0f1d34bb087ff900ea5b03aa569bcbabf1a4d7f54eefbb1b2a4910c 0.0s done
+#24 naming to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 0.0s done
+#24 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674
+#24 ...
+
+#27 [backend] exporting to image
+#27 exporting layers 7.3s done
+#27 exporting manifest sha256:d0f833c25439d6137be30c8996151dc0490c97ab00b3e2bf7a8faa2cec541443 0.0s done
+#27 exporting config sha256:088ff0569d511543a4fec3137db0baa9356a4b9cd6ef14523fcd8d7b1a1fb0f3 0.0s done
+#27 exporting attestation manifest sha256:12214b6977346647749bbee3f706536ae10f1630de7ec57a3cae01e181c0aef3 0.0s done
+#27 exporting manifest list sha256:02acad8f5389209c6d929ddf7e0a44cd72aa11600c10d02a36a89a6a443dafda done
+#27 naming to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 done
+#27 unpacking to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785
+#27 unpacking to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 1.7s done
+#27 DONE 9.1s
+
+#23 [admin] exporting to image
+#23 exporting layers 42.1s done
+#23 exporting manifest sha256:78d6e8096f353c989a60b766b44cc6eeac73a93526ca778ea1b545ea3cd9037f done
+#23 exporting config sha256:d10a93aedc6409e05e62d44f6bf44cd6c8d24ebe472cda7a2c786fa5fefe41fd 0.0s done
+#23 exporting attestation manifest sha256:f6228285ca828023100bfee686315b08038e648980c038a00493c26ce87766a1 0.0s done
+#23 exporting manifest list sha256:b7fee2992b480e0c2189afdb672d7fb8055a9b309b52b110ac454cb284718b38 0.0s done
+#23 naming to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 done
+#23 ...
+
+#28 [backend] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#23 [admin] exporting to image
+#23 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 17.2s done
+#23 DONE 59.5s
+
+#24 [user] exporting to image
+#24 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 17.2s done
+#24 DONE 59.5s
+
+#29 [admin] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [user] resolving provenance for metadata file
+#30 DONE 0.0s
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Built 
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Built 
+ Image maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 Built 

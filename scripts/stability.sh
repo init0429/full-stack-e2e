@@ -7,7 +7,7 @@
 # 결과 JSON 은 docs/evidence/stability/*.json 에 남긴다.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-OUT=docs/evidence/stability
+OUT=${STABILITY_OUT:-docs/evidence/stability}
 mkdir -p "$OUT"
 run() {
   local name="$1"; shift
