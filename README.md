@@ -1,63 +1,68 @@
-# Full-stack E2E 과제
+# marubase Full-stack E2E
 
-## 과제 대상
+부산소프트웨어마이스터고 입학전형 서비스 **마루**를 실제 Chromium으로 끝까지 검증하는 E2E 환경입니다. 대상은 BE `Bamdoliro/marubase`와 공식 FE `Bamdoliro/maruruuu`이고, 도구는 Playwright 1.64입니다.
 
-[Bamdoliro/marubase](https://github.com/Bamdoliro/marubase)
+- 대상 커밋은 `commit-hash` 한 파일에서 관리합니다. BE `fc2e327a…`(develop), FE `5f299a8b…`(main)입니다.
+- 최종 보고서는 [docs/REPORT.md](docs/REPORT.md), 발표용 설명문은 [docs/PRESENTATION.md](docs/PRESENTATION.md)에 있습니다.
+- 과제 안내문은 [docs/TASK.md](docs/TASK.md), 진행 기록은 [docs/ROADMAP.md](docs/ROADMAP.md)에 있습니다.
 
-이 저장소에는 대상 프로젝트의 소스 코드나 완성된 E2E 환경을 제공하지 않습니다. 위 저장소를 기준으로 필요한 환경을 직접 구성하세요.
+## 1. 준비물
+| 도구 | 버전 | 용도 |
+|---|---|---|
+| Docker + Compose v2 | 24 이상 (확인한 버전: 29.4 / v5.1) | 전체 스택. BE·FE도 컨테이너 안에서 빌드합니다 |
+| Node.js | 20 이상 (확인한 버전: 26) | Playwright 실행 |
+| 인터넷 | - | 첫 빌드 때 GitHub, Maven, npm에 접속하고, 테스트 중에는 NEIS와 Daum 우편번호에 접속합니다 |
 
-## 과제
+Java와 pnpm은 호스트에 없어도 됩니다.
 
-Playwright 또는 다른 Chromium 기반 WebDriver를 사용해 E2E 테스트 인프라를 직접 구축합니다.
+## 2. 설치·기동·실행
+```bash
+git clone https://github.com/init0429/full-stack-e2e.git && cd full-stack-e2e
+npm ci
+npx playwright install chromium
+cp .env.example .env          # 포트를 바꿀 때만 수정합니다 (기본값은 1xxxx)
 
-다음을 수행하세요.
+npm run e2e:up                # 첫 실행은 BE·FE 이미지 빌드 (이 PC에서 3분 20초), 이후는 약 25초
+npm run e2e                   # 전체 183개, 약 1분 30초
+npm run e2e:report            # HTML 리포트 (trace, 영상, 스크린샷)
+npm run e2e:down              # 종료. 데이터는 남지 않습니다
+```
+- 한 번에 기동, 테스트, 로그 수집까지 하려면 `npm run e2e:all`을 실행합니다.
+- 실패 원인을 조사할 때는 `npm run e2e:logs`로 컨테이너 로그를 `test-results/logs/`에 모읍니다.
+- 일부만 실행하려면 `npx playwright test --project=user-desktop` 또는 `-g "U-FORM"`을 씁니다.
 
-1. 대상 프로젝트의 실행 구조와 기능을 분석합니다.
-2. Chromium 브라우저에서 실행되는 E2E 환경을 직접 설계하고 구축합니다.
-3. 모든 UI와 주요 기능을 실제 사용자 흐름으로 검증합니다.
-4. 발견한 문제점과 재현 절차를 정리합니다.
-5. 최종 검증 보고서를 작성합니다.
+| 서비스 | 주소 (기본값) |
+|---|---|
+| 지원자 사이트 | http://localhost:13000 |
+| 관리자 사이트 | http://localhost:13001 (테스트 관리자: `support/env.ts`) |
+| Backend | http://localhost:18080 (`/actuator/health`) |
+| 가짜 SMS 문자함 | http://localhost:19999/outbox |
 
-테스트 코드, 설정, 테스트 데이터 준비 방식, 실행 스크립트와 CI 구성 여부는 직접 결정합니다. 다른 사람이 같은 결과를 재현할 수 있도록 실행 방법을 문서화하세요.
+## 3. 테스트 데이터 준비·초기화
+- **매 실행 시작 시 자동으로 초기화합니다** (`tests/setup/global.setup.ts`). 순서는 DB TRUNCATE, Redis FLUSHALL, 문자함 비우기, 일정 시드(P1 접수 중), 관리자 계정 생성, 관리자 로그인 세션 저장입니다.
+- 초기화만 하려면 `npm run e2e:reset`을 실행합니다. 몇 번을 실행해도 같은 상태가 됩니다.
+- 전형 일정은 실행 시각을 기준으로 한 상대 시간이라 언제 돌려도 같은 단계가 됩니다 (`support/schedule.ts`).
+- 자세한 설계는 [docs/decisions/0007-test-data.md](docs/decisions/0007-test-data.md)에 있습니다.
 
-## 검증 범위
+## 4. 구조
+```
+infra/        docker-compose.yml, BE/FE Dockerfile, 스키마 시드, LocalStack 초기화, 가짜 SMS 서버
+              manual/ (Step 2 수동 기동 기록)
+support/      env, 감시 fixture(console/network), allowlist, API·DB·Redis helper, 일정 프리셋
+tests/        setup/ user/ admin/ api/ a11y/ resilience/ mobile/ phase/
+scripts/      up / down / collect-logs / stability / summarize
+docs/         analysis/(Step 1)  decisions/  issues/(23건)  evidence/  coverage.md  REPORT.md
+```
 
-정상 흐름뿐 아니라 다음 항목도 확인하세요.
+## 5. 실행 순서 (프로젝트 의존성)
+```
+setup ─> P1 접수 중: user-desktop, admin-desktop, api, a11y, resilience, user-mobile, user-narrow (병렬)
+      ─> phase-first-setup: 관리자 API로 일정 변경 -> BE 스케줄러가 1차 선발 실행
+      ─> phase-first, phase-first-mobile: 1차 발표 화면
+      ─> phase-edge (직렬): 접수 마감 후, 점검 중, 일정 없음 -> 끝나면 P1로 복구
+```
 
-- 로그인과 권한별 사용자 흐름
-- 입력 검증과 오류 처리
-- 빈 화면, 로딩, 실패 상태
-- 새로고침, 뒤로 가기, 직접 URL 접근
-- 데스크톱과 모바일 화면
-- 브라우저 콘솔 오류와 실패한 네트워크 요청
-- 키보드 조작과 기본 접근성
-- 중복 제출, 느린 응답 등 예외 상황
-
-## 보고서
-
-문제를 발견했다면 다음 내용을 포함하세요.
-
-- 심각도와 영향 범위
-- 재현에 필요한 사전 조건
-- 재현 절차
-- 기대 결과와 실제 결과
-- 스크린샷, 영상, 트레이스 또는 로그
-
-문제를 발견하지 못했다면 단순히 “문제없음”이라고 적지 마세요. 다음 자료로 모든 UI와 기능에 문제가 없다는 판단을 입증해야 합니다.
-
-- UI·기능·역할별 테스트 커버리지 표
-- 전체 테스트 실행 결과
-- 핵심 사용자 흐름별 증거
-- 데스크톱·모바일 검증 결과
-- 콘솔 오류와 실패한 네트워크 요청 점검 결과
-- 자동화하지 못한 범위와 그 이유
-
-“전체 기능 정상”이라는 결론에는 이를 뒷받침하는 테스트 결과와 증거를 함께 제시해 주세요.
-
-## 제출물
-
-- 직접 구축한 E2E 테스트 환경과 코드
-- 재현 가능한 실행 방법
-- 테스트 결과와 증거 자료
-- 최종 검증 보고서
-
+## 6. 결과 읽는 법
+- ✘로 표시되고 `expected to fail`인 테스트는 **알려진 버그가 지금도 재현된다**는 뜻입니다 (`test.fail`). 각 테스트는 `docs/issues/ISSUE-NNN`과 연결되어 있습니다.
+- 버그가 고쳐지면 그 테스트가 `unexpectedly passed`로 실패해서 알려 줍니다.
+- `retries: 0`입니다. flaky 테스트는 재시도로 숨기지 않습니다. 안정성 결과는 [docs/evidence/stability.md](docs/evidence/stability.md)에 있습니다.

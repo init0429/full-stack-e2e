@@ -13,12 +13,12 @@
 | 0 | 준비 (레포 구조, 툴체인, 버전 고정) | 완료 |
 | 1 | 분석 문서 | 완료 (`docs/analysis/`) |
 | 2 | 수동 기동 | 완료 (일부 시나리오 Step 5로 이월, `docs/setup-notes.md`) |
-| 3 | 재현 가능한 인프라 | - |
-| 4 | Playwright 골격 | - |
-| 5 | 테스트 작성 | - |
-| 6 | 안정성 검증 | - |
-| 7 | CI (선택) | - |
-| 8 | 보고서 | - |
+| 3 | 재현 가능한 인프라 | 완료 (`infra/docker-compose.yml`, `scripts/`, decisions/0004~0007) |
+| 4 | Playwright 골격 | 완료 (`playwright.config.ts`, `support/fixtures.ts`, decisions/0008) |
+| 5 | 테스트 작성 | 완료 (185개, `docs/coverage.md`) — 2차 전형·최종 발표·입학 등록 단계는 미자동화 |
+| 6 | 안정성 검증 | 완료 (`docs/evidence/stability.md`) |
+| 7 | CI (선택) | 워크플로 작성만 (`.github/workflows/e2e.yml`, 미실행) |
+| 8 | 보고서 | 완료 (`docs/REPORT.md`, `docs/issues/` 23건, `docs/PRESENTATION.md`) |
 
 ---
 
@@ -65,7 +65,7 @@ E2E/
   - [x] projects에 firefox/webkit이 있음 -> 과제는 **Chromium** 기준
   - [x] `example.spec.ts`는 외부 사이트(playwright.dev)에 접속 -> 대상 서비스 테스트가 아님
   - [x] `testDir: './.'` -> 테스트 폴더를 따로 둘지 결정
-  - [ ] `package.json`의 `scripts`가 비어 있음 -> Step 3에서 채울 명령 목록 미리 정하기
+  - [x] `package.json`의 `scripts`가 비어 있음 -> Step 3에서 채움 (`e2e:up/down/reset/logs/all/stability`)
 - [x] BE/FE를 E2E 레포에 어떻게 연결할지 결정
   - 선택지: git submodule / 고정 커밋을 clone하는 스크립트 / **Docker 이미지 빌드 시 clone**
   - 무엇을 고르든 **커밋 해시가 문서와 코드에 고정**되어야 함
@@ -187,6 +187,8 @@ E2E/
 
 ## Step 3. 재현 가능한 인프라 (1~2일)
 
+> **완료 기록**: 7개 서비스 compose, BE/FE 고정 커밋 빌드, S3 주소는 `s3.localhost`(0006), SMS 가짜 서버(0004), 시드·리셋은 globalSetup(0007). `Dockerfile.dev` 는 JDK 17 기반이라 쓰지 않음 (코드로 판단, 직접 빌드해 보지는 않음 — 0005).
+
 **목표**: "빈 환경 + 문서"만으로 전체 스택이 뜨게 만듭니다.
 
 ### 3-1. Compose
@@ -220,6 +222,8 @@ E2E/
 ---
 
 ## Step 4. Playwright 골격 (1일)
+
+> **완료 기록**: 프로젝트 12개(단계별 의존성), console/network 감시 + allowlist, dialog 기록, 알려진 버그 `test.fail`, 증거 정책(0008).
 
 **목표**: 테스트를 쓰기 전에 "증거가 자동으로 남는 틀"을 먼저 만듭니다.
 
@@ -258,6 +262,8 @@ E2E/
 ---
 
 ## Step 5. 테스트 작성 (3~5일, 우선순위 순)
+
+> **완료 기록**: 185개. 커버리지는 `docs/coverage.md`, 미자동화 범위와 이유는 `docs/REPORT.md` 11장.
 
 > 각 테스트 이름은 커버리지 표의 행과 연결되게 짓기 (예: `[U-FORM-03] 성적입력 단계 필수값 누락 시 다음 단계로 못 넘어감`)
 
@@ -307,6 +313,8 @@ E2E/
 
 ## Step 6. 안정성 검증 (반나절)
 
+> **완료 기록**: `scripts/stability.sh` → `docs/evidence/stability.md`.
+
 **목표**: "반복 실행 안정성과 테스트 간 순서 의존성" 요구를 **증거로** 보여줍니다.
 
 - [ ] 같은 스위트를 여러 번 반복 실행 (`--repeat-each`)
@@ -323,6 +331,8 @@ E2E/
 
 ## Step 7. CI (선택, 반나절 ~ 1일)
 
+> **기록**: 워크플로 파일만 작성. GitHub 에서 실행하지 않았음 (보고서에 명시).
+
 - [ ] GitHub Actions: checkout → (BE/FE 고정 커밋 준비) → compose 기동 → 테스트 → 리포트
 - [ ] artifact 업로드: `playwright-report/`, `test-results/`(trace, 영상), 컨테이너 로그
 - [ ] 비밀값이 필요하다면 secrets로 (레포에 키 커밋 금지)
@@ -331,6 +341,8 @@ E2E/
 ---
 
 ## Step 8. 보고서 (1일)
+
+> **완료 기록**: `docs/REPORT.md`, `docs/issues/ISSUE-001~023`, 발표 대본 `docs/PRESENTATION.md`.
 
 ### `docs/REPORT.md` 목차 (예시)
 1. **검증 대상 정의**: BE/FE 레포와 커밋, "marubase + 공식 FE V2"로 해석한 근거
