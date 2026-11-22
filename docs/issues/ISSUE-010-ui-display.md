@@ -2,6 +2,7 @@
 
 - **상태: 확정** · 최종 심각도: **Trivial~Minor**
 - 재현 테스트: 수동 + `[N-01]` 좁은 화면 스크린샷
+- 추가 증거 (2026-11-22): 데스크톱 UA + 390px 에서 `/`, `/login` 등 6개 화면 모두 `scrollWidth - clientWidth = 0` 인데 내용이 잘림 (로그인 입력칸 왼쪽, 메인 배너 글자, 메뉴 글자 세로 쌓임) → `docs/evidence/run-2026-11-22/screenshots/narrow_*.png`. 1번 항목(admin 상세 잘림)과 같은 유형
 - 증거: screenshots/narrow_*.png
 - 심각도(초안 당시): Trivial~Minor
 - 분류: 제품 버그(UI)

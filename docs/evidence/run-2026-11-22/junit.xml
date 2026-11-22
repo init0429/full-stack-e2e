@@ -1,12 +1,12 @@
-<testsuites id="" name="" tests="183" failures="0" skipped="0" errors="0" time="87.53303299999999">
-<testsuite name="setup/global.setup.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="setup" tests="3" failures="0" skipped="0" time="1.121" errors="0">
-<testcase name="스택 준비 대기 (BE health, user/admin 200, SMS mock)" classname="setup/global.setup.ts" time="0.091">
+<testsuites id="" name="" tests="185" failures="0" skipped="0" errors="0" time="90.323917">
+<testsuite name="setup/global.setup.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="setup" tests="3" failures="0" skipped="0" time="1.966" errors="0">
+<testcase name="스택 준비 대기 (BE health, user/admin 200, SMS mock)" classname="setup/global.setup.ts" time="0.089">
 <properties>
 <property name="serial" value="">
 </property>
 </properties>
 </testcase>
-<testcase name="리셋 + 시드" classname="setup/global.setup.ts" time="0.283">
+<testcase name="리셋 + 시드" classname="setup/global.setup.ts" time="0.865">
 <properties>
 <property name="serial" value="">
 </property>
@@ -14,41 +14,41 @@
 </property>
 </properties>
 </testcase>
-<testcase name="[A-AUTH-01][R-A-01] 관리자 화면 로그인 -&gt; 세션 저장" classname="setup/global.setup.ts" time="0.747">
+<testcase name="[A-AUTH-01][R-A-01] 관리자 화면 로그인 -&gt; 세션 저장" classname="setup/global.setup.ts" time="1.012">
 <properties>
 <property name="serial" value="">
 </property>
 </properties>
 </testcase>
 </testsuite>
-<testsuite name="user/auth.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="user-desktop" tests="9" failures="0" skipped="0" time="12.558" errors="0">
-<testcase name="[U-AUTH-01] 회원가입: 인증번호 문자 수신 -&gt; 인증 -&gt; 약관 동의 -&gt; 가입 -&gt; 로그인 화면" classname="user/auth.spec.ts" time="1.599">
+<testsuite name="user/auth.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="user-desktop" tests="9" failures="0" skipped="0" time="14.25" errors="0">
+<testcase name="[U-AUTH-01] 회원가입: 인증번호 문자 수신 -&gt; 인증 -&gt; 약관 동의 -&gt; 가입 -&gt; 로그인 화면" classname="user/auth.spec.ts" time="1.954">
 </testcase>
-<testcase name="[U-AUTH-02] 회원가입 입력 검증: 비밀번호 불일치 / 약관 미동의 / 틀린 인증번호" classname="user/auth.spec.ts" time="1.26">
+<testcase name="[U-AUTH-02] 회원가입 입력 검증: 비밀번호 불일치 / 약관 미동의 / 틀린 인증번호" classname="user/auth.spec.ts" time="1.555">
 </testcase>
-<testcase name="[U-AUTH-03] 회원가입 입력 제한: 이름은 한글만, 전화번호는 숫자 11자리" classname="user/auth.spec.ts" time="0.847">
+<testcase name="[U-AUTH-03] 회원가입 입력 제한: 이름은 한글만, 전화번호는 숫자 11자리" classname="user/auth.spec.ts" time="1.212">
 </testcase>
-<testcase name="[U-AUTH-04] 로그인 성공 -&gt; 메인, 헤더에 이름 표시, 새로고침해도 유지" classname="user/auth.spec.ts" time="1.539">
+<testcase name="[U-AUTH-04] 로그인 성공 -&gt; 메인, 헤더에 이름 표시, 새로고침해도 유지" classname="user/auth.spec.ts" time="2.053">
 </testcase>
-<testcase name="[U-AUTH-05] 로그인 실패: 틀린 비밀번호 -&gt; 오류 토스트, 쿠키 없음" classname="user/auth.spec.ts" time="0.928">
+<testcase name="[U-AUTH-05] 로그인 실패: 틀린 비밀번호 -&gt; 오류 토스트, 쿠키 없음" classname="user/auth.spec.ts" time="0.95">
 </testcase>
-<testcase name="[U-AUTH-06] 로그인 rate limit: 같은 계정 11번째 시도 -&gt; 429 안내 문구" classname="user/auth.spec.ts" time="2.631">
+<testcase name="[U-AUTH-06] 로그인 rate limit: 같은 계정 11번째 시도 -&gt; 429 안내 문구" classname="user/auth.spec.ts" time="2.511">
 </testcase>
-<testcase name="[U-AUTH-07] 이미 로그인한 상태로 /login 직접 접근 -&gt; 안내 모달 -&gt; 메인" classname="user/auth.spec.ts" time="0.886">
+<testcase name="[U-AUTH-07] 이미 로그인한 상태로 /login 직접 접근 -&gt; 안내 모달 -&gt; 메인" classname="user/auth.spec.ts" time="1.051">
 </testcase>
-<testcase name="[U-AUTH-08] 로그아웃 -&gt; 쿠키 삭제, 뒤로 가기 해도 로그인 상태로 돌아가지 않음" classname="user/auth.spec.ts" time="1.163">
+<testcase name="[U-AUTH-08] 로그아웃 -&gt; 쿠키 삭제, 뒤로 가기 해도 로그인 상태로 돌아가지 않음" classname="user/auth.spec.ts" time="1.401">
 </testcase>
-<testcase name="[U-AUTH-09] 비밀번호 변경: 인증 -&gt; 새 비밀번호 -&gt; 새 비밀번호로만 로그인" classname="user/auth.spec.ts" time="1.705">
+<testcase name="[U-AUTH-09] 비밀번호 변경: 인증 -&gt; 새 비밀번호 -&gt; 새 비밀번호로만 로그인" classname="user/auth.spec.ts" time="1.563">
 </testcase>
 </testsuite>
-<testsuite name="user/form.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="user-desktop" tests="7" failures="0" skipped="0" time="25.653" errors="0">
-<testcase name="[U-FORM-01] 원서 전체 흐름: 6단계 작성 -&gt; 초안 제출 -&gt; PDF 출력 -&gt; 서류 업로드 -&gt; 최종 제출" classname="user/form.spec.ts" time="10.83">
+<testsuite name="user/form.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="user-desktop" tests="7" failures="0" skipped="0" time="28.938" errors="0">
+<testcase name="[U-FORM-01] 원서 전체 흐름: 6단계 작성 -&gt; 초안 제출 -&gt; PDF 출력 -&gt; 서류 업로드 -&gt; 최종 제출" classname="user/form.spec.ts" time="13.612">
 </testcase>
-<testcase name="[U-FORM-02] 1단계 입력 검증: 빈 값으로 다음 -&gt; 필드별 오류, 다음 단계로 못 감" classname="user/form.spec.ts" time="1.139">
+<testcase name="[U-FORM-02] 1단계 입력 검증: 빈 값으로 다음 -&gt; 필드별 오류, 다음 단계로 못 감" classname="user/form.spec.ts" time="0.875">
 </testcase>
-<testcase name="[U-FORM-03] 2·3단계 입력 검증: 주소/학교 미선택 시 진행 불가" classname="user/form.spec.ts" time="1.338">
+<testcase name="[U-FORM-03] 2·3단계 입력 검증: 주소/학교 미선택 시 진행 불가" classname="user/form.spec.ts" time="1.237">
 </testcase>
-<testcase name="[U-FORM-04] 증명사진 검증: 이미지가 아닌 파일 / 2MB 초과 파일은 거부" classname="user/form.spec.ts" time="2.929">
+<testcase name="[U-FORM-04] 증명사진 검증: 이미지가 아닌 파일 / 2MB 초과 파일은 거부" classname="user/form.spec.ts" time="3.209">
 <properties>
 <property name="dialog" value="파일 용량이 2MB를 초과했습니다.">
 </property>
@@ -56,61 +56,61 @@
 </property>
 </properties>
 </testcase>
-<testcase name="[U-FORM-05] 작성 중 새로고침 -&gt; 서버 초안(Redis)으로 입력값 복원" classname="user/form.spec.ts" time="1.195">
+<testcase name="[U-FORM-05] 작성 중 새로고침 -&gt; 서버 초안(Redis)으로 입력값 복원" classname="user/form.spec.ts" time="1.283">
 </testcase>
-<testcase name="[U-FORM-06] 초안 제출 &quot;제출&quot; 버튼 연타 -&gt; POST /forms 는 성공 1번, 원서 1개" classname="user/form.spec.ts" time="7.534">
+<testcase name="[U-FORM-06] 초안 제출 &quot;제출&quot; 버튼 연타 -&gt; POST /forms 는 성공 1번, 원서 1개" classname="user/form.spec.ts" time="7.708">
 <properties>
 <property name="POST /forms 응답" value="201">
 </property>
 </properties>
 </testcase>
-<testcase name="[U-FORM-07] 이미 제출한 지원자가 /form 진입 -&gt; 작성 화면이 아니라 제출 완료 단계" classname="user/form.spec.ts" time="0.688">
+<testcase name="[U-FORM-07] 이미 제출한 지원자가 /form 진입 -&gt; 작성 화면이 아니라 제출 완료 단계" classname="user/form.spec.ts" time="1.014">
 </testcase>
 </testsuite>
-<testsuite name="user/navigation.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="user-desktop" tests="22" failures="0" skipped="0" time="14.407" errors="0">
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /" classname="user/navigation.spec.ts" time="0.42">
+<testsuite name="user/navigation.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="user-desktop" tests="22" failures="0" skipped="0" time="15.568" errors="0">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /" classname="user/navigation.spec.ts" time="0.516">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /notice" classname="user/navigation.spec.ts" time="0.351">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /notice" classname="user/navigation.spec.ts" time="0.453">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /faq" classname="user/navigation.spec.ts" time="0.418">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /faq" classname="user/navigation.spec.ts" time="0.416">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /fair" classname="user/navigation.spec.ts" time="0.422">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /fair" classname="user/navigation.spec.ts" time="0.427">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /simulation" classname="user/navigation.spec.ts" time="0.494">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /simulation" classname="user/navigation.spec.ts" time="0.575">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /tos" classname="user/navigation.spec.ts" time="0.515">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /tos" classname="user/navigation.spec.ts" time="0.521">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /privacy" classname="user/navigation.spec.ts" time="0.447">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /privacy" classname="user/navigation.spec.ts" time="0.561">
 </testcase>
-<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /collection" classname="user/navigation.spec.ts" time="0.397">
+<testcase name="[U-NAV-01] 비로그인 직접 URL 접근 + 새로고침: /collection" classname="user/navigation.spec.ts" time="0.523">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /form" classname="user/navigation.spec.ts" time="0.424">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /form" classname="user/navigation.spec.ts" time="0.531">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /management" classname="user/navigation.spec.ts" time="0.438">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /management" classname="user/navigation.spec.ts" time="0.591">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /result/first" classname="user/navigation.spec.ts" time="0.491">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /result/first" classname="user/navigation.spec.ts" time="0.496">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /result/final" classname="user/navigation.spec.ts" time="0.447">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /result/final" classname="user/navigation.spec.ts" time="0.432">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /enrollment" classname="user/navigation.spec.ts" time="0.431">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /enrollment" classname="user/navigation.spec.ts" time="0.522">
 </testcase>
-<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /withdrawal" classname="user/navigation.spec.ts" time="0.391">
+<testcase name="[U-NAV-02] 비로그인 보호 화면 직접 접근 -&gt; &quot;로그인 필요&quot; 모달 -&gt; 로그인 화면: /withdrawal" classname="user/navigation.spec.ts" time="0.427">
 </testcase>
-<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /result/first" classname="user/navigation.spec.ts" time="0.772">
+<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /result/first" classname="user/navigation.spec.ts" time="0.822">
 </testcase>
-<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /result/final" classname="user/navigation.spec.ts" time="0.781">
+<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /result/final" classname="user/navigation.spec.ts" time="0.824">
 </testcase>
-<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /enrollment" classname="user/navigation.spec.ts" time="0.683">
+<testcase name="[U-NAV-03] 로그인 + 기간 밖 화면 -&gt; 기간 안내 모달 -&gt; 확인 시 메인: /enrollment" classname="user/navigation.spec.ts" time="0.748">
 </testcase>
-<testcase name="[U-NAV-04] 로그인 + 접수 기간 안: /management 는 모달 없이 열리고 원서 상태 &quot;제출전&quot;" classname="user/navigation.spec.ts" time="0.544">
+<testcase name="[U-NAV-04] 로그인 + 접수 기간 안: /management 는 모달 없이 열리고 원서 상태 &quot;제출전&quot;" classname="user/navigation.spec.ts" time="0.618">
 </testcase>
-<testcase name="[U-NAV-05] 헤더 내비게이션 클릭 -&gt; 뒤로 -&gt; 앞으로 이동 시 화면이 URL 과 일치" classname="user/navigation.spec.ts" time="0.718">
+<testcase name="[U-NAV-05] 헤더 내비게이션 클릭 -&gt; 뒤로 -&gt; 앞으로 이동 시 화면이 URL 과 일치" classname="user/navigation.spec.ts" time="0.595">
 </testcase>
-<testcase name="[U-NAV-06] 존재하지 않는 경로 -&gt; 404 화면, &quot;이전 페이지로 돌아가기&quot;" classname="user/navigation.spec.ts" time="0.423">
+<testcase name="[U-NAV-06] 존재하지 않는 경로 -&gt; 404 화면, &quot;이전 페이지로 돌아가기&quot;" classname="user/navigation.spec.ts" time="0.554">
 </testcase>
-<testcase name="[U-NAV-07] 점검 기간이 아닐 때 /inspection 직접 접근 -&gt; 메인으로" classname="user/navigation.spec.ts" time="0.442">
+<testcase name="[U-NAV-07] 점검 기간이 아닐 때 /inspection 직접 접근 -&gt; 메인으로" classname="user/navigation.spec.ts" time="0.415">
 </testcase>
-<testcase name="[U-NAV-08] 존재하지 않는 공지 id 직접 접근 -&gt; &quot;없는 공지&quot; 안내가 나와야 함" classname="user/navigation.spec.ts" time="3.958">
+<testcase name="[U-NAV-08] 존재하지 않는 공지 id 직접 접근 -&gt; &quot;없는 공지&quot; 안내가 나와야 함" classname="user/navigation.spec.ts" time="4.001">
 <properties>
 <property name="fail" value="ISSUE-012: 없는 공지 id 에서 빈 제목과 &quot;NaN년 NaN월 NaN일&quot; 이 표시됨">
 </property>
@@ -122,40 +122,40 @@
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="admin/admin.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="admin-desktop" tests="17" failures="0" skipped="0" time="27.592" errors="0">
-<testcase name="원서 관리 › [A-FORM-UI-01] 목록에 제출된 원서가 수험번호·마스킹된 이름으로 보이고, 행 클릭 시 상세로 이동" classname="admin/admin.spec.ts" time="1.122">
+<testsuite name="admin/admin.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="admin-desktop" tests="18" failures="0" skipped="0" time="31.834" errors="0">
+<testcase name="원서 관리 › [A-FORM-UI-01] 목록에 제출된 원서가 수험번호·마스킹된 이름으로 보이고, 행 클릭 시 상세로 이동" classname="admin/admin.spec.ts" time="1.322">
 </testcase>
-<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;승인&quot; -&gt; DB APPROVED -&gt; 지원자 원서 관리 화면에 &quot;승인됨&quot;" classname="admin/admin.spec.ts" time="1.486">
+<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;승인&quot; -&gt; DB APPROVED -&gt; 지원자 원서 관리 화면에 &quot;승인됨&quot;" classname="admin/admin.spec.ts" time="1.843">
 </testcase>
-<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;반려&quot; -&gt; DB REJECTED -&gt; 지원자 원서 관리 화면에 &quot;반려됨&quot;" classname="admin/admin.spec.ts" time="1.402">
+<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;반려&quot; -&gt; DB REJECTED -&gt; 지원자 원서 관리 화면에 &quot;반려됨&quot;" classname="admin/admin.spec.ts" time="2.065">
 </testcase>
-<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;확인 중&quot; -&gt; DB RECEIVED -&gt; 지원자 원서 관리 화면에 &quot;확인중&quot;" classname="admin/admin.spec.ts" time="1.787">
+<testcase name="원서 관리 › [A-FORM-UI-02] 최종 접수 상태 변경 &quot;확인 중&quot; -&gt; DB RECEIVED -&gt; 지원자 원서 관리 화면에 &quot;확인중&quot;" classname="admin/admin.spec.ts" time="1.795">
 </testcase>
-<testcase name="원서 관리 › [A-FORM-UI-03] 엑셀 내보내기: 원서 목록 xlsx 다운로드 (파일 형식 확인)" classname="admin/admin.spec.ts" time="1.131">
+<testcase name="원서 관리 › [A-FORM-UI-03] 엑셀 내보내기: 원서 목록 xlsx 다운로드 (파일 형식 확인)" classname="admin/admin.spec.ts" time="2.317">
 <properties>
 <property name="download" value="전체 내보내기.xlsx">
 </property>
 </properties>
 </testcase>
-<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-NOTICE-UI-01] 공지 작성 -&gt; 지원자 목록·상세 노출 -&gt; 수정 -&gt; 삭제 -&gt; 지원자 화면에서 사라짐" classname="admin/admin.spec.ts" time="1.866">
+<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-NOTICE-UI-01] 공지 작성 -&gt; 지원자 목록·상세 노출 -&gt; 수정 -&gt; 삭제 -&gt; 지원자 화면에서 사라짐" classname="admin/admin.spec.ts" time="2.806">
 </testcase>
-<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-FAQ-UI-01] FAQ 작성(학교생활) -&gt; 지원자 FAQ &quot;학교 생활&quot; 탭에 노출 -&gt; 삭제" classname="admin/admin.spec.ts" time="1.965">
+<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-FAQ-UI-01] FAQ 작성(학교생활) -&gt; 지원자 FAQ &quot;학교 생활&quot; 탭에 노출 -&gt; 삭제" classname="admin/admin.spec.ts" time="2.067">
 </testcase>
-<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-FAIR-UI-01] 설명회 생성 -&gt; 지원자 비로그인 신청 -&gt; 확인 문자 수신 -&gt; 관리자 신청자 목록·엑셀" classname="admin/admin.spec.ts" time="2.119">
+<testcase name="공지사항 / FAQ / 설명회 CRUD -&gt; 지원자 사이트 반영 › [A-FAIR-UI-01] 설명회 생성 -&gt; 지원자 비로그인 신청 -&gt; 확인 문자 수신 -&gt; 관리자 신청자 목록·엑셀" classname="admin/admin.spec.ts" time="3.002">
 </testcase>
-<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-MSG-UI-01] &quot;원서 승인 완료자&quot; 단체 문자 발송 -&gt; 승인된 지원자에게만 문자 도착" classname="admin/admin.spec.ts" time="1.965">
+<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-MSG-UI-01] &quot;원서 승인 완료자&quot; 단체 문자 발송 -&gt; 승인된 지원자에게만 문자 도착" classname="admin/admin.spec.ts" time="1.828">
 </testcase>
-<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-ANAL-UI-01] 분석 화면: 탭 5개 전환, 지원자 수 표시" classname="admin/admin.spec.ts" time="0.955">
+<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-ANAL-UI-01] 분석 화면: 탭 5개 전환, 지원자 수 표시" classname="admin/admin.spec.ts" time="0.626">
 </testcase>
-<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-SCHED-UI-01] 일정 화면: 현재 일정이 채워져 있고, 순서 규칙 위반 시 저장 요청을 보내지 않음" classname="admin/admin.spec.ts" time="2.105">
+<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-SCHED-UI-01] 일정 화면: 현재 일정이 채워져 있고, 순서 규칙 위반 시 저장 요청을 보내지 않음" classname="admin/admin.spec.ts" time="2.148">
 </testcase>
-<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-REG-UI-01] 입학 등록원 화면: 최종 합격자가 없으면 빈 목록" classname="admin/admin.spec.ts" time="0.532">
+<testcase name="단체 문자 / 분석 / 일정 / 입학 등록원 › [A-REG-UI-01] 입학 등록원 화면: 최종 합격자가 없으면 빈 목록" classname="admin/admin.spec.ts" time="0.355">
 </testcase>
-<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-01] 비로그인으로 보호 경로 직접 접근 -&gt; 로그인 화면(/)으로" classname="admin/admin.spec.ts" time="0.749">
+<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-01] 비로그인으로 보호 경로 직접 접근 -&gt; 로그인 화면(/)으로" classname="admin/admin.spec.ts" time="0.552">
 </testcase>
-<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-02] USER 계정으로 관리자 로그인 -&gt; &quot;어드민 권한이 없습니다.&quot;" classname="admin/admin.spec.ts" time="0.752">
+<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-02] USER 계정으로 관리자 로그인 -&gt; &quot;어드민 권한이 없습니다.&quot;" classname="admin/admin.spec.ts" time="0.789">
 </testcase>
-<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-03] USER 세션 쿠키로 관리자 /form 접근 -&gt; 화면에 들어가면 안 됨" classname="admin/admin.spec.ts" time="6.019">
+<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-03] USER 세션 쿠키로 관리자 /form 접근 -&gt; 화면에 들어가면 안 됨" classname="admin/admin.spec.ts" time="6.126">
 <properties>
 <property name="fail" value="ISSUE-006: middleware 가 쿠키 존재·만료만 보고 역할을 확인하지 않아 관리자 화면 틀이 열림 (데이터는 BE 403)">
 </property>
@@ -166,149 +166,162 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-04] 관리자 로그아웃 -&gt; 보호 경로 접근 불가" classname="admin/admin.spec.ts" time="1.225">
+<testcase name="관리자 권한 / 세션 › [A-AUTH-UI-04] 관리자 로그아웃 -&gt; 보호 경로 접근 불가" classname="admin/admin.spec.ts" time="1.002">
 </testcase>
-<testcase name="[A-API-01] 관리자 API 로 만든 데이터 정리: 공지 0건 화면 (빈 상태)" classname="admin/admin.spec.ts" time="0.412">
+<testcase name="[A-API-01] 관리자 API 로 만든 데이터 정리: 공지 0건 화면 (빈 상태)" classname="admin/admin.spec.ts" time="0.31">
 <properties>
 <property name="notice-count" value="0">
 </property>
 </properties>
 </testcase>
+<testcase name="[A-AUTH-UI-05] ADMIN 으로 로그인한 브라우저에서 지원자 사이트를 열어도 오류가 나지 않아야 함" classname="admin/admin.spec.ts" time="0.881">
+<properties>
+<property name="fail" value="ISSUE-007: user/admin 이 같은 쿠키(Domain=localhost, 이름 동일)를 써서 ADMIN 세션이 지원자 사이트로 넘어감 -&gt; USER 전용 API 403">
+</property>
+<property name="403 응답" value="http://localhost:13000/api/forms/status">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/admin-admin--A-AUTH-UI-05--a273f-서-지원자-사이트를-열어도-오류가-나지-않아야-함-admin-desktop/error-context.md]]
+]]>
+</system-out>
+</testcase>
 </testsuite>
-<testsuite name="api/authz.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="api" tests="57" failures="0" skipped="0" time="1.567" errors="0">
-<testcase name="비로그인 › [A-AFORM-01] 비로그인 GET /admin/forms -&gt; 401" classname="api/authz.spec.ts" time="0.043">
+<testsuite name="api/authz.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="api" tests="57" failures="0" skipped="0" time="1.958" errors="0">
+<testcase name="비로그인 › [A-AFORM-01] 비로그인 GET /admin/forms -&gt; 401" classname="api/authz.spec.ts" time="0.054">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-02] 비로그인 GET /admin/forms/review -&gt; 401" classname="api/authz.spec.ts" time="0.041">
+<testcase name="비로그인 › [A-AFORM-02] 비로그인 GET /admin/forms/review -&gt; 401" classname="api/authz.spec.ts" time="0.058">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-03] 비로그인 PATCH /admin/forms/1/approve -&gt; 401" classname="api/authz.spec.ts" time="0.067">
+<testcase name="비로그인 › [A-AFORM-03] 비로그인 PATCH /admin/forms/1/approve -&gt; 401" classname="api/authz.spec.ts" time="0.013">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-04] 비로그인 PATCH /admin/forms/1/reject -&gt; 401" classname="api/authz.spec.ts" time="0.019">
+<testcase name="비로그인 › [A-AFORM-04] 비로그인 PATCH /admin/forms/1/reject -&gt; 401" classname="api/authz.spec.ts" time="0.045">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-05] 비로그인 PATCH /admin/forms/1/receive -&gt; 401" classname="api/authz.spec.ts" time="0.018">
+<testcase name="비로그인 › [A-AFORM-05] 비로그인 PATCH /admin/forms/1/receive -&gt; 401" classname="api/authz.spec.ts" time="0.076">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-06] 비로그인 GET /admin/forms/admission-tickets -&gt; 401" classname="api/authz.spec.ts" time="0.01">
+<testcase name="비로그인 › [A-AFORM-06] 비로그인 GET /admin/forms/admission-tickets -&gt; 401" classname="api/authz.spec.ts" time="0.011">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-10] 비로그인 PATCH /admin/forms/second-round/select -&gt; 401" classname="api/authz.spec.ts" time="0.012">
+<testcase name="비로그인 › [A-AFORM-10] 비로그인 PATCH /admin/forms/second-round/select -&gt; 401" classname="api/authz.spec.ts" time="0.029">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-11] 비로그인 GET /admin/forms/xlsx/result -&gt; 401" classname="api/authz.spec.ts" time="0.009">
+<testcase name="비로그인 › [A-AFORM-11] 비로그인 GET /admin/forms/xlsx/result -&gt; 401" classname="api/authz.spec.ts" time="0.014">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-15] 비로그인 GET /admin/forms/xlsx/first-score -&gt; 401" classname="api/authz.spec.ts" time="0.011">
+<testcase name="비로그인 › [A-AFORM-15] 비로그인 GET /admin/forms/xlsx/first-score -&gt; 401" classname="api/authz.spec.ts" time="0.013">
 </testcase>
-<testcase name="비로그인 › [A-AFORM-18] 비로그인 GET /admin/forms/form-url?id-list=1 -&gt; 401" classname="api/authz.spec.ts" time="0.009">
+<testcase name="비로그인 › [A-AFORM-18] 비로그인 GET /admin/forms/form-url?id-list=1 -&gt; 401" classname="api/authz.spec.ts" time="0.032">
 </testcase>
-<testcase name="비로그인 › [A-SCHED-02] 비로그인 GET /admin/schedules/current -&gt; 401" classname="api/authz.spec.ts" time="0.01">
+<testcase name="비로그인 › [A-SCHED-02] 비로그인 GET /admin/schedules/current -&gt; 401" classname="api/authz.spec.ts" time="0.052">
 </testcase>
-<testcase name="비로그인 › [A-SCHED-03] 비로그인 PUT /admin/schedules/current -&gt; 401" classname="api/authz.spec.ts" time="0.01">
+<testcase name="비로그인 › [A-SCHED-03] 비로그인 PUT /admin/schedules/current -&gt; 401" classname="api/authz.spec.ts" time="0.058">
 </testcase>
-<testcase name="비로그인 › [A-SCHED-04] 비로그인 GET /admin/schedules?admission-year=2027 -&gt; 401" classname="api/authz.spec.ts" time="0.007">
+<testcase name="비로그인 › [A-SCHED-04] 비로그인 GET /admin/schedules?admission-year=2027 -&gt; 401" classname="api/authz.spec.ts" time="0.011">
 </testcase>
-<testcase name="비로그인 › [A-NOTICE-03] 비로그인 POST /admin/notices -&gt; 401" classname="api/authz.spec.ts" time="0.012">
+<testcase name="비로그인 › [A-NOTICE-03] 비로그인 POST /admin/notices -&gt; 401" classname="api/authz.spec.ts" time="0.01">
 </testcase>
-<testcase name="비로그인 › [A-NOTICE-06] 비로그인 DELETE /admin/notices/1 -&gt; 401" classname="api/authz.spec.ts" time="0.008">
+<testcase name="비로그인 › [A-NOTICE-06] 비로그인 DELETE /admin/notices/1 -&gt; 401" classname="api/authz.spec.ts" time="0.014">
 </testcase>
-<testcase name="비로그인 › [A-FAQ-03] 비로그인 POST /admin/questions -&gt; 401" classname="api/authz.spec.ts" time="0.011">
+<testcase name="비로그인 › [A-FAQ-03] 비로그인 POST /admin/questions -&gt; 401" classname="api/authz.spec.ts" time="0.013">
 </testcase>
-<testcase name="비로그인 › [A-FAIR-03] 비로그인 POST /admin/fairs -&gt; 401" classname="api/authz.spec.ts" time="0.007">
+<testcase name="비로그인 › [A-FAIR-03] 비로그인 POST /admin/fairs -&gt; 401" classname="api/authz.spec.ts" time="0.013">
 </testcase>
-<testcase name="비로그인 › [A-FAIR-07] 비로그인 DELETE /admin/fairs/1 -&gt; 401" classname="api/authz.spec.ts" time="0.018">
+<testcase name="비로그인 › [A-FAIR-07] 비로그인 DELETE /admin/fairs/1 -&gt; 401" classname="api/authz.spec.ts" time="0.02">
 </testcase>
-<testcase name="비로그인 › [A-MSG-03] 비로그인 POST /admin/messages/all -&gt; 401" classname="api/authz.spec.ts" time="0.025">
+<testcase name="비로그인 › [A-MSG-03] 비로그인 POST /admin/messages/all -&gt; 401" classname="api/authz.spec.ts" time="0.016">
 </testcase>
-<testcase name="비로그인 › [A-ANAL-01] 비로그인 GET /admin/analysis/number-of-applicants -&gt; 401" classname="api/authz.spec.ts" time="0.011">
+<testcase name="비로그인 › [A-ANAL-01] 비로그인 GET /admin/analysis/number-of-applicants -&gt; 401" classname="api/authz.spec.ts" time="0.018">
 </testcase>
-<testcase name="비로그인 › [A-FORM-01] 비로그인 POST /forms -&gt; 401" classname="api/authz.spec.ts" time="0.036">
+<testcase name="비로그인 › [A-FORM-01] 비로그인 POST /forms -&gt; 401" classname="api/authz.spec.ts" time="0.017">
 </testcase>
-<testcase name="비로그인 › [A-FORM-03] 비로그인 PATCH /forms -&gt; 401" classname="api/authz.spec.ts" time="0.023">
+<testcase name="비로그인 › [A-FORM-03] 비로그인 PATCH /forms -&gt; 401" classname="api/authz.spec.ts" time="0.011">
 </testcase>
-<testcase name="비로그인 › [A-FORM-04] 비로그인 GET /forms/status -&gt; 401" classname="api/authz.spec.ts" time="0.014">
+<testcase name="비로그인 › [A-FORM-04] 비로그인 GET /forms/status -&gt; 401" classname="api/authz.spec.ts" time="0.01">
 </testcase>
-<testcase name="비로그인 › [A-FORM-09] 비로그인 GET /forms/result/first -&gt; 401" classname="api/authz.spec.ts" time="0.011">
+<testcase name="비로그인 › [A-FORM-09] 비로그인 GET /forms/result/first -&gt; 401" classname="api/authz.spec.ts" time="0.019">
 </testcase>
-<testcase name="비로그인 › [A-FORM-10] 비로그인 GET /forms/result/final -&gt; 401" classname="api/authz.spec.ts" time="0.007">
+<testcase name="비로그인 › [A-FORM-10] 비로그인 GET /forms/result/final -&gt; 401" classname="api/authz.spec.ts" time="0.018">
 </testcase>
-<testcase name="비로그인 › [A-FORM-14] 비로그인 PATCH /forms/enter -&gt; 401" classname="api/authz.spec.ts" time="0.009">
+<testcase name="비로그인 › [A-FORM-14] 비로그인 PATCH /forms/enter -&gt; 401" classname="api/authz.spec.ts" time="0.032">
 </testcase>
-<testcase name="비로그인 › [A-DRAFT-02] 비로그인 GET /form/draft -&gt; 401" classname="api/authz.spec.ts" time="0.013">
+<testcase name="비로그인 › [A-DRAFT-02] 비로그인 GET /form/draft -&gt; 401" classname="api/authz.spec.ts" time="0.03">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-01] USER GET /admin/forms -&gt; 403" classname="api/authz.spec.ts" time="0.009">
+<testcase name="USER 로 ADMIN API › [A-AFORM-01] USER GET /admin/forms -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-02] USER GET /admin/forms/review -&gt; 403" classname="api/authz.spec.ts" time="0.006">
+<testcase name="USER 로 ADMIN API › [A-AFORM-02] USER GET /admin/forms/review -&gt; 403" classname="api/authz.spec.ts" time="0.007">
 </testcase>
 <testcase name="USER 로 ADMIN API › [A-AFORM-03] USER PATCH /admin/forms/1/approve -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-04] USER PATCH /admin/forms/1/reject -&gt; 403" classname="api/authz.spec.ts" time="0.007">
+<testcase name="USER 로 ADMIN API › [A-AFORM-04] USER PATCH /admin/forms/1/reject -&gt; 403" classname="api/authz.spec.ts" time="0.009">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-05] USER PATCH /admin/forms/1/receive -&gt; 403" classname="api/authz.spec.ts" time="0.005">
+<testcase name="USER 로 ADMIN API › [A-AFORM-05] USER PATCH /admin/forms/1/receive -&gt; 403" classname="api/authz.spec.ts" time="0.011">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-06] USER GET /admin/forms/admission-tickets -&gt; 403" classname="api/authz.spec.ts" time="0.007">
+<testcase name="USER 로 ADMIN API › [A-AFORM-06] USER GET /admin/forms/admission-tickets -&gt; 403" classname="api/authz.spec.ts" time="0.005">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-10] USER PATCH /admin/forms/second-round/select -&gt; 403" classname="api/authz.spec.ts" time="0.004">
+<testcase name="USER 로 ADMIN API › [A-AFORM-10] USER PATCH /admin/forms/second-round/select -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-11] USER GET /admin/forms/xlsx/result -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-AFORM-11] USER GET /admin/forms/xlsx/result -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-15] USER GET /admin/forms/xlsx/first-score -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-AFORM-15] USER GET /admin/forms/xlsx/first-score -&gt; 403" classname="api/authz.spec.ts" time="0.004">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-AFORM-18] USER GET /admin/forms/form-url?id-list=1 -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-AFORM-18] USER GET /admin/forms/form-url?id-list=1 -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-SCHED-02] USER GET /admin/schedules/current -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-SCHED-02] USER GET /admin/schedules/current -&gt; 403" classname="api/authz.spec.ts" time="0.005">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-SCHED-03] USER PUT /admin/schedules/current -&gt; 403" classname="api/authz.spec.ts" time="0.005">
+<testcase name="USER 로 ADMIN API › [A-SCHED-03] USER PUT /admin/schedules/current -&gt; 403" classname="api/authz.spec.ts" time="0.007">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-SCHED-04] USER GET /admin/schedules?admission-year=2027 -&gt; 403" classname="api/authz.spec.ts" time="0.004">
+<testcase name="USER 로 ADMIN API › [A-SCHED-04] USER GET /admin/schedules?admission-year=2027 -&gt; 403" classname="api/authz.spec.ts" time="0.007">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-NOTICE-03] USER POST /admin/notices -&gt; 403" classname="api/authz.spec.ts" time="0.005">
+<testcase name="USER 로 ADMIN API › [A-NOTICE-03] USER POST /admin/notices -&gt; 403" classname="api/authz.spec.ts" time="0.004">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-NOTICE-06] USER DELETE /admin/notices/1 -&gt; 403" classname="api/authz.spec.ts" time="0.01">
+<testcase name="USER 로 ADMIN API › [A-NOTICE-06] USER DELETE /admin/notices/1 -&gt; 403" classname="api/authz.spec.ts" time="0.004">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-FAQ-03] USER POST /admin/questions -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-FAQ-03] USER POST /admin/questions -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-FAIR-03] USER POST /admin/fairs -&gt; 403" classname="api/authz.spec.ts" time="0.004">
+<testcase name="USER 로 ADMIN API › [A-FAIR-03] USER POST /admin/fairs -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-FAIR-07] USER DELETE /admin/fairs/1 -&gt; 403" classname="api/authz.spec.ts" time="0.004">
+<testcase name="USER 로 ADMIN API › [A-FAIR-07] USER DELETE /admin/fairs/1 -&gt; 403" classname="api/authz.spec.ts" time="0.006">
 </testcase>
 <testcase name="USER 로 ADMIN API › [A-MSG-03] USER POST /admin/messages/all -&gt; 403" classname="api/authz.spec.ts" time="0.005">
 </testcase>
-<testcase name="USER 로 ADMIN API › [A-ANAL-01] USER GET /admin/analysis/number-of-applicants -&gt; 403" classname="api/authz.spec.ts" time="0.003">
+<testcase name="USER 로 ADMIN API › [A-ANAL-01] USER GET /admin/analysis/number-of-applicants -&gt; 403" classname="api/authz.spec.ts" time="0.005">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-01] ADMIN POST /forms -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.011">
+<testcase name="ADMIN 으로 USER API › [A-FORM-01] ADMIN POST /forms -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.051">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-03] ADMIN PATCH /forms -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.015">
+<testcase name="ADMIN 으로 USER API › [A-FORM-03] ADMIN PATCH /forms -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.05">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-04] ADMIN GET /forms/status -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.016">
+<testcase name="ADMIN 으로 USER API › [A-FORM-04] ADMIN GET /forms/status -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.017">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-09] ADMIN GET /forms/result/first -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.015">
+<testcase name="ADMIN 으로 USER API › [A-FORM-09] ADMIN GET /forms/result/first -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.014">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-10] ADMIN GET /forms/result/final -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.02">
+<testcase name="ADMIN 으로 USER API › [A-FORM-10] ADMIN GET /forms/result/final -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.013">
 </testcase>
-<testcase name="ADMIN 으로 USER API › [A-FORM-14] ADMIN PATCH /forms/enter -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.014">
+<testcase name="ADMIN 으로 USER API › [A-FORM-14] ADMIN PATCH /forms/enter -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.023">
 </testcase>
 <testcase name="ADMIN 으로 USER API › [A-DRAFT-02] ADMIN GET /form/draft -&gt; 403 (USER 전용)" classname="api/authz.spec.ts" time="0.018">
 </testcase>
-<testcase name="[A-FORM-15] 다른 지원자의 원서 상세 GET /forms/{id} -&gt; 거부 (본인·ADMIN 만)" classname="api/authz.spec.ts" time="0.615">
+<testcase name="[A-FORM-15] 다른 지원자의 원서 상세 GET /forms/{id} -&gt; 거부 (본인·ADMIN 만)" classname="api/authz.spec.ts" time="0.664">
 </testcase>
-<testcase name="[A-AUTH-02] 위조/만료 토큰 쿠키 -&gt; 401, refreshToken 없이 PATCH /auth -&gt; 거부" classname="api/authz.spec.ts" time="0.023">
+<testcase name="[A-AUTH-02] 위조/만료 토큰 쿠키 -&gt; 401, refreshToken 없이 PATCH /auth -&gt; 거부" classname="api/authz.spec.ts" time="0.025">
 </testcase>
-<testcase name="[A-AUTH-03] 로그아웃 후 같은 refreshToken 으로 재발급 불가" classname="api/authz.spec.ts" time="0.25">
+<testcase name="[A-AUTH-03] 로그아웃 후 같은 refreshToken 으로 재발급 불가" classname="api/authz.spec.ts" time="0.255">
 <properties>
 <property name="replay status" value="401">
 </property>
 </properties>
 </testcase>
 </testsuite>
-<testsuite name="api/validation.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="api" tests="19" failures="0" skipped="0" time="3.908" errors="0">
-<testcase name="회원가입 BE 검증 › [A-USER-01] 인증 없이 바로 가입 -&gt; 거부" classname="api/validation.spec.ts" time="0.008">
+<testsuite name="api/validation.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="api" tests="19" failures="0" skipped="0" time="5.203" errors="0">
+<testcase name="회원가입 BE 검증 › [A-USER-01] 인증 없이 바로 가입 -&gt; 거부" classname="api/validation.spec.ts" time="0.01">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(너무 짧음) -&gt; 400" classname="api/validation.spec.ts" time="0.029">
+<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(너무 짧음) -&gt; 400" classname="api/validation.spec.ts" time="0.051">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(21자 초과) -&gt; 400" classname="api/validation.spec.ts" time="0.019">
+<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(21자 초과) -&gt; 400" classname="api/validation.spec.ts" time="0.031">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(특수문자 없음) -&gt; 400" classname="api/validation.spec.ts" time="0.014">
+<testcase name="회원가입 BE 검증 › [A-USER-01] 비밀번호 규칙 위반(특수문자 없음) -&gt; 400" classname="api/validation.spec.ts" time="0.026">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-01] 같은 번호로 두 번 가입 -&gt; 두 번째 거부" classname="api/validation.spec.ts" time="0.113">
+<testcase name="회원가입 BE 검증 › [A-USER-01] 같은 번호로 두 번 가입 -&gt; 두 번째 거부" classname="api/validation.spec.ts" time="0.132">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-02] 인증번호 발송 rate limit: 같은 번호 4번째 -&gt; 429" classname="api/validation.spec.ts" time="0.019">
+<testcase name="회원가입 BE 검증 › [A-USER-02] 인증번호 발송 rate limit: 같은 번호 4번째 -&gt; 429" classname="api/validation.spec.ts" time="0.032">
 </testcase>
-<testcase name="회원가입 BE 검증 › [A-USER-02] SMS 발송 실패 시에도 rate limit 이 소모되면 안 됨" classname="api/validation.spec.ts" time="0.035">
+<testcase name="회원가입 BE 검증 › [A-USER-02] SMS 발송 실패 시에도 rate limit 이 소모되면 안 됨" classname="api/validation.spec.ts" time="0.267">
 <properties>
 <property name="fail" value="ISSUE-009: RateLimitAspect 가 @Before 라 발송 실패(500)도 횟수에 포함됨">
 </property>
@@ -319,33 +332,33 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 지원자 전화번호 10자리 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.199">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 지원자 전화번호 10자리 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.217">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 생년월일 미래 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.191">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 생년월일 미래 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.237">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 우편번호 4자리 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.187">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 우편번호 4자리 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.241">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 봉사시간 1000 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.181">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 봉사시간 1000 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.229">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 출결 음수 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.198">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 출결 음수 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.213">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 자기소개서 1001자 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.196">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 자기소개서 1001자 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.199">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 3학년 1학기 성적 없음 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.193">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 3학년 1학기 성적 없음 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.196">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 전형 누락 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.176">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 전형 누락 -&gt; 400, 원서 생성 안 됨" classname="api/validation.spec.ts" time="0.199">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 이미 제출한 지원자가 다시 POST /forms -&gt; 거부, 원서는 1개" classname="api/validation.spec.ts" time="0.311">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-01] 이미 제출한 지원자가 다시 POST /forms -&gt; 거부, 원서는 1개" classname="api/validation.spec.ts" time="0.382">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-03] 최종 제출을 두 번 -&gt; 두 번째 거부" classname="api/validation.spec.ts" time="0.491">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-03] 최종 제출을 두 번 -&gt; 두 번째 거부" classname="api/validation.spec.ts" time="1.435">
 </testcase>
-<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-02] REJECTED 가 아닌 원서 수정 PUT /forms -&gt; 거부" classname="api/validation.spec.ts" time="0.855">
+<testcase name="원서 BE 검증 (FE 우회) › [A-FORM-02] REJECTED 가 아닌 원서 수정 PUT /forms -&gt; 거부" classname="api/validation.spec.ts" time="0.845">
 </testcase>
-<testcase name="[A-FORM-01] 동시 원서 제출 5건 -&gt; 모두 성공하고 수험번호가 겹치지 않아야 함" classname="api/validation.spec.ts" time="0.493">
+<testcase name="[A-FORM-01] 동시 원서 제출 5건 -&gt; 모두 성공하고 수험번호가 겹치지 않아야 함" classname="api/validation.spec.ts" time="0.261">
 <properties>
 <property name="fail" value="ISSUE-013: 수험번호를 &quot;최댓값+1&quot; 로 잠금 없이 부여 -&gt; 동시 제출 시 unique 위반으로 409">
 </property>
-<property name="동시 제출 응답" value="201,409,409,409,409">
+<property name="동시 제출 응답" value="409,201,409,409,409">
 </property>
 </properties>
 <system-out>
@@ -355,60 +368,60 @@
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="a11y/a11y.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="a11y" tests="12" failures="0" skipped="0" time="18.115" errors="0">
-<testcase name="[ACC-01] axe 검사 (user /): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.366">
+<testsuite name="a11y/a11y.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="a11y" tests="12" failures="0" skipped="0" time="17.462" errors="0">
+<testcase name="[ACC-01] axe 검사 (user /): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.578">
 <properties>
 <property name="axe serious" value="color-contrast x18 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /login): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.448">
+<testcase name="[ACC-01] axe 검사 (user /login): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.349">
 <properties>
 <property name="axe serious" value="color-contrast x3 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /signup): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.446">
+<testcase name="[ACC-01] axe 검사 (user /signup): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.473">
 <properties>
 <property name="axe serious" value="color-contrast x13 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /notice): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.229">
+<testcase name="[ACC-01] axe 검사 (user /notice): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.391">
 <properties>
 <property name="axe serious" value="color-contrast x13 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /faq): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.595">
+<testcase name="[ACC-01] axe 검사 (user /faq): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.23">
 <properties>
 <property name="axe serious" value="color-contrast x14 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /fair): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.624">
+<testcase name="[ACC-01] axe 검사 (user /fair): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.395">
 <properties>
 <property name="axe serious" value="color-contrast x17 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /simulation): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.72">
+<testcase name="[ACC-01] axe 검사 (user /simulation): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.697">
 <properties>
 <property name="axe serious" value="color-contrast x28 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-01] axe 검사 (user /password): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.834">
+<testcase name="[ACC-01] axe 검사 (user /password): 위반 집계 첨부, critical 0건" classname="a11y/a11y.spec.ts" time="1.544">
 <properties>
 <property name="axe serious" value="color-contrast x5 — Elements must meet minimum color contrast ratio thresholds">
 </property>
 </properties>
 </testcase>
-<testcase name="[ACC-02] 키보드만으로 로그인: Tab 으로 전화번호 -&gt; 비밀번호 이동, Enter 로 제출" classname="a11y/a11y.spec.ts" time="1.259">
+<testcase name="[ACC-02] 키보드만으로 로그인: Tab 으로 전화번호 -&gt; 비밀번호 이동, Enter 로 제출" classname="a11y/a11y.spec.ts" time="1.278">
 </testcase>
-<testcase name="[ACC-03] 키보드 포커스 표시: 입력칸에 포커스가 가면 outline 이 보인다" classname="a11y/a11y.spec.ts" time="0.605">
+<testcase name="[ACC-03] 키보드 포커스 표시: 입력칸에 포커스가 가면 outline 이 보인다" classname="a11y/a11y.spec.ts" time="0.48">
 </testcase>
-<testcase name="[ACC-04] 입력칸이 label 과 연결되어 getByLabel 로 찾을 수 있어야 함 (로그인·회원가입)" classname="a11y/a11y.spec.ts" time="3.45">
+<testcase name="[ACC-04] 입력칸이 label 과 연결되어 getByLabel 로 찾을 수 있어야 함 (로그인·회원가입)" classname="a11y/a11y.spec.ts" time="3.396">
 <properties>
 <property name="fail" value="ISSUE-015: @maru/ui Input 의 label 이 &lt;p&gt; 라서 입력칸과 연결되지 않음 (스크린리더가 이름을 읽지 못함)">
 </property>
@@ -419,21 +432,21 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="[ACC-05] 관리자 로그인 화면 axe 검사 (첨부)" classname="a11y/a11y.spec.ts" time="0.539">
+<testcase name="[ACC-05] 관리자 로그인 화면 axe 검사 (첨부)" classname="a11y/a11y.spec.ts" time="0.651">
 <properties>
 <property name="axe serious" value="color-contrast x1">
 </property>
 </properties>
 </testcase>
 </testsuite>
-<testsuite name="resilience/resilience.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="resilience" tests="11" failures="0" skipped="0" time="55.693" errors="0">
-<testcase name="로딩 / 실패 상태 › [R-01] 공지 목록 3초 지연: 로딩 중 표시 후 목록이 나타난다" classname="resilience/resilience.spec.ts" time="3.716">
+<testsuite name="resilience/resilience.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="resilience" tests="11" failures="0" skipped="0" time="55.625" errors="0">
+<testcase name="로딩 / 실패 상태 › [R-01] 공지 목록 3초 지연: 로딩 중 표시 후 목록이 나타난다" classname="resilience/resilience.spec.ts" time="3.691">
 <properties>
 <property name="관찰" value="지연 중에는 빈 목록만 보이고 로딩 표시가 없음 (ISSUE-016, loading.png)">
 </property>
 </properties>
 </testcase>
-<testcase name="로딩 / 실패 상태 › [R-02] 공지 목록 API 500: 사용자에게 오류가 안내되어야 함 (빈 목록과 구분)" classname="resilience/resilience.spec.ts" time="5.454">
+<testcase name="로딩 / 실패 상태 › [R-02] 공지 목록 API 500: 사용자에게 오류가 안내되어야 함 (빈 목록과 구분)" classname="resilience/resilience.spec.ts" time="5.42">
 <properties>
 <property name="fail" value="ISSUE-016: 조회 실패가 &quot;공지 0건&quot; 과 똑같이 보임 (오류 문구·재시도 없음)">
 </property>
@@ -444,7 +457,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="로딩 / 실패 상태 › [R-03] 로그인 중 네트워크 끊김 -&gt; 오류 토스트, 화면 유지" classname="resilience/resilience.spec.ts" time="21.229">
+<testcase name="로딩 / 실패 상태 › [R-03] 로그인 중 네트워크 끊김 -&gt; 오류 토스트, 화면 유지" classname="resilience/resilience.spec.ts" time="21.331">
 <properties>
 <property name="오프라인 로그인" value="실패한 요청 0건, 안내 문구 없음(20초)">
 </property>
@@ -457,7 +470,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="중복 클릭 / 느린 응답 중 재클릭 › [R-04] 느린 로그인 응답 중 버튼 3번 클릭 -&gt; POST /auth 요청 수 기록 (rate limit 소모)" classname="resilience/resilience.spec.ts" time="2.365">
+<testcase name="중복 클릭 / 느린 응답 중 재클릭 › [R-04] 느린 로그인 응답 중 버튼 3번 클릭 -&gt; POST /auth 요청 수 기록 (rate limit 소모)" classname="resilience/resilience.spec.ts" time="2.357">
 <properties>
 <property name="POST /auth 횟수" value="3">
 </property>
@@ -470,7 +483,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="중복 클릭 / 느린 응답 중 재클릭 › [R-05] 엑셀 내보내기: 데이터를 받기 전에 &quot;내보내기&quot; 를 누르면 아무 반응 없음" classname="resilience/resilience.spec.ts" time="12.349">
+<testcase name="중복 클릭 / 느린 응답 중 재클릭 › [R-05] 엑셀 내보내기: 데이터를 받기 전에 &quot;내보내기&quot; 를 누르면 아무 반응 없음" classname="resilience/resilience.spec.ts" time="12.377">
 <properties>
 <property name="fail" value="ISSUE-014: 미리 받아 둔 데이터가 없으면 클릭을 조용히 무시 (로딩 표시·대기 없음)">
 </property>
@@ -481,7 +494,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="외부 의존성 장애 › [R-06] 증명사진 S3 업로드 실패 -&gt; 사용자에게 실패가 안내되어야 함" classname="resilience/resilience.spec.ts" time="5.64">
+<testcase name="외부 의존성 장애 › [R-06] 증명사진 S3 업로드 실패 -&gt; 사용자에게 실패가 안내되어야 함" classname="resilience/resilience.spec.ts" time="5.641">
 <properties>
 <property name="fail" value="ISSUE-003: presigned PUT 실패를 무시하고 업로드된 것처럼 미리보기를 보여줌">
 </property>
@@ -492,43 +505,43 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="외부 의존성 장애 › [R-07] Daum 우편번호 스크립트 차단 -&gt; 주소 검색 불가 (원서 2단계 진행 불가) 기록" classname="resilience/resilience.spec.ts" time="2.145">
+<testcase name="외부 의존성 장애 › [R-07] Daum 우편번호 스크립트 차단 -&gt; 주소 검색 불가 (원서 2단계 진행 불가) 기록" classname="resilience/resilience.spec.ts" time="2.199">
 <properties>
 <property name="관찰" value="pageerror 0건, 주소 입력칸은 직접 입력 불가(readOnly)">
 </property>
 </properties>
 </testcase>
-<testcase name="외부 의존성 장애 › [R-08] 실제 Daum 우편번호 스크립트가 로드되고 window.daum.Postcode 가 생긴다 (외부 CDN 확인)" classname="resilience/resilience.spec.ts" time="0.671">
+<testcase name="외부 의존성 장애 › [R-08] 실제 Daum 우편번호 스크립트가 로드되고 window.daum.Postcode 가 생긴다 (외부 CDN 확인)" classname="resilience/resilience.spec.ts" time="0.653">
 <properties>
 <property name="postcode script" value="200 https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js">
 </property>
 </properties>
 </testcase>
-<testcase name="세션 › [R-09] accessToken 만 사라짐(만료) -&gt; refreshToken 으로 자동 재발급, 로그인 유지" classname="resilience/resilience.spec.ts" time="0.608">
+<testcase name="세션 › [R-09] accessToken 만 사라짐(만료) -&gt; refreshToken 으로 자동 재발급, 로그인 유지" classname="resilience/resilience.spec.ts" time="0.506">
 </testcase>
-<testcase name="세션 › [R-10] 다른 탭에서 로그아웃 -&gt; 기존 탭에서 보호 화면 이동 시 로그인 필요" classname="resilience/resilience.spec.ts" time="0.884">
+<testcase name="세션 › [R-10] 다른 탭에서 로그아웃 -&gt; 기존 탭에서 보호 화면 이동 시 로그인 필요" classname="resilience/resilience.spec.ts" time="0.886">
 </testcase>
-<testcase name="[R-12] 비로그인 원서 작성 화면에서 로그인 후 돌아오면 작성 화면이 열린다" classname="resilience/resilience.spec.ts" time="0.632">
-</testcase>
-</testsuite>
-<testsuite name="mobile/mobile.mobile.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="user-mobile" tests="7" failures="0" skipped="0" time="2.535" errors="0">
-<testcase name="[M-01] 모바일 직접 URL / -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.266">
-</testcase>
-<testcase name="[M-01] 모바일 직접 URL /notice -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.388">
-</testcase>
-<testcase name="[M-01] 모바일 직접 URL /form -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.328">
-</testcase>
-<testcase name="[M-01] 모바일 직접 URL /signup -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.284">
-</testcase>
-<testcase name="[M-01] 모바일 직접 URL /management -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.292">
-</testcase>
-<testcase name="[M-02] 모바일 로그인: 1차 발표 전에는 로그인 막힘 (&quot;아직 합격 발표일이 아닙니다!&quot;)" classname="mobile/mobile.mobile.ts" time="0.585">
-</testcase>
-<testcase name="[M-03] 모바일 화면에 가로 스크롤 없음" classname="mobile/mobile.mobile.ts" time="0.392">
+<testcase name="[R-12] 비로그인 원서 작성 화면에서 로그인 후 돌아오면 작성 화면이 열린다" classname="resilience/resilience.spec.ts" time="0.564">
 </testcase>
 </testsuite>
-<testsuite name="mobile/layout.narrow.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="user-narrow" tests="1" failures="0" skipped="0" time="3.821" errors="0">
-<testcase name="[N-01] 좁은 화면(390px) 데스크톱 UA: 화면별 가로 넘침 측정" classname="mobile/layout.narrow.ts" time="3.821">
+<testsuite name="mobile/mobile.mobile.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="user-mobile" tests="7" failures="0" skipped="0" time="2.197" errors="0">
+<testcase name="[M-01] 모바일 직접 URL / -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.286">
+</testcase>
+<testcase name="[M-01] 모바일 직접 URL /notice -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.282">
+</testcase>
+<testcase name="[M-01] 모바일 직접 URL /form -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.245">
+</testcase>
+<testcase name="[M-01] 모바일 직접 URL /signup -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.267">
+</testcase>
+<testcase name="[M-01] 모바일 직접 URL /management -&gt; 로그인 화면 + &quot;결과 확인만 가능&quot; 안내" classname="mobile/mobile.mobile.ts" time="0.267">
+</testcase>
+<testcase name="[M-02] 모바일 로그인: 1차 발표 전에는 로그인 막힘 (&quot;아직 합격 발표일이 아닙니다!&quot;)" classname="mobile/mobile.mobile.ts" time="0.571">
+</testcase>
+<testcase name="[M-03] 모바일 화면에 가로 스크롤 없음" classname="mobile/mobile.mobile.ts" time="0.279">
+</testcase>
+</testsuite>
+<testsuite name="mobile/layout.narrow.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="user-narrow" tests="1" failures="0" skipped="0" time="3.784" errors="0">
+<testcase name="[N-01] 좁은 화면(390px) 데스크톱 UA: 화면별 가로 넘침 측정" classname="mobile/layout.narrow.ts" time="3.784">
 <properties>
 <property name="overflow /" value="0px">
 </property>
@@ -545,20 +558,20 @@
 </properties>
 </testcase>
 </testsuite>
-<testsuite name="phase/first.setup.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="phase-first-setup" tests="4" failures="0" skipped="0" time="7.67" errors="0">
-<testcase name="지원자 준비: 합격 예정(APPROVED) / 불합격 예정(APPROVED) / 미승인(FINAL_SUBMITTED)" classname="phase/first.setup.ts" time="1.152">
+<testsuite name="phase/first.setup.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="phase-first-setup" tests="4" failures="0" skipped="0" time="7.712" errors="0">
+<testcase name="지원자 준비: 합격 예정(APPROVED) / 불합격 예정(APPROVED) / 미승인(FINAL_SUBMITTED)" classname="phase/first.setup.ts" time="1.221">
 <properties>
 <property name="serial" value="">
 </property>
 </properties>
 </testcase>
-<testcase name="[SCHED-01] 관리자 API 로 일정 변경 -&gt; 스케줄러가 1차 선발 실행 (APPROVED -&gt; FIRST_PASSED)" classname="phase/first.setup.ts" time="6.184">
+<testcase name="[SCHED-01] 관리자 API 로 일정 변경 -&gt; 스케줄러가 1차 선발 실행 (APPROVED -&gt; FIRST_PASSED)" classname="phase/first.setup.ts" time="6.146">
 <properties>
 <property name="serial" value="">
 </property>
 </properties>
 </testcase>
-<testcase name="[ISSUE-011] 1차 발표 &quot;전&quot; 에는 결과 API 가 합격 여부를 알려주면 안 됨" classname="phase/first.setup.ts" time="0.095">
+<testcase name="[ISSUE-011] 1차 발표 &quot;전&quot; 에는 결과 API 가 합격 여부를 알려주면 안 됨" classname="phase/first.setup.ts" time="0.094">
 <properties>
 <property name="serial" value="">
 </property>
@@ -571,21 +584,21 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="P3 진입: 1차 발표 시각을 선발 시각으로 당김 + 불합격자 1명 지정" classname="phase/first.setup.ts" time="0.239">
+<testcase name="P3 진입: 1차 발표 시각을 선발 시각으로 당김 + 불합격자 1명 지정" classname="phase/first.setup.ts" time="0.251">
 <properties>
 <property name="serial" value="">
 </property>
 </properties>
 </testcase>
 </testsuite>
-<testsuite name="phase/first.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="phase-first" tests="7" failures="0" skipped="0" time="17.746" errors="0">
-<testcase name="[P3-01] 1차 합격자: 메인 &quot;1차 합격자 발표&quot; -&gt; 결과 확인 -&gt; 합격 문구 -&gt; 수험표 PDF 출력" classname="phase/first.spec.ts" time="1.906">
+<testsuite name="phase/first.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="phase-first" tests="7" failures="0" skipped="0" time="17.04" errors="0">
+<testcase name="[P3-01] 1차 합격자: 메인 &quot;1차 합격자 발표&quot; -&gt; 결과 확인 -&gt; 합격 문구 -&gt; 수험표 PDF 출력" classname="phase/first.spec.ts" time="2.236">
 </testcase>
-<testcase name="[P3-02] 1차 불합격자: &quot;합격자 명단에 없습니다&quot;, 수험표 출력 버튼 없음" classname="phase/first.spec.ts" time="0.967">
+<testcase name="[P3-02] 1차 불합격자: &quot;합격자 명단에 없습니다&quot;, 수험표 출력 버튼 없음" classname="phase/first.spec.ts" time="0.725">
 </testcase>
-<testcase name="[P3-03] 원서 관리 화면 상태 표시: 합격자 &quot;1차 합격&quot;" classname="phase/first.spec.ts" time="0.869">
+<testcase name="[P3-03] 원서 관리 화면 상태 표시: 합격자 &quot;1차 합격&quot;" classname="phase/first.spec.ts" time="0.6">
 </testcase>
-<testcase name="[P3-04] 승인되지 않은 원서: 결과 화면과 원서 관리 화면의 안내가 일치해야 함" classname="phase/first.spec.ts" time="0.957">
+<testcase name="[P3-04] 승인되지 않은 원서: 결과 화면과 원서 관리 화면의 안내가 일치해야 함" classname="phase/first.spec.ts" time="0.777">
 <properties>
 <property name="fail" value="ISSUE-020: 선발 대상에서 빠진 원서(FINAL_SUBMITTED) 가 결과 화면에서는 &quot;합격자 명단에 없습니다&quot;, 원서 관리에서는 &quot;승인을 기다려주세요&quot; 로 표시됨">
 </property>
@@ -598,7 +611,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="[P3-05] 1차 결과가 나온 지원자가 /form 진입 -&gt; 작성 화면이 아니라 제출 완료/결과 안내" classname="phase/first.spec.ts" time="11.741">
+<testcase name="[P3-05] 1차 결과가 나온 지원자가 /form 진입 -&gt; 작성 화면이 아니라 제출 완료/결과 안내" classname="phase/first.spec.ts" time="11.713">
 <properties>
 <property name="fail" value="ISSUE-019: FormStatusManager 가 FIRST_* 이후 상태를 매핑하지 않아 빈 원서 작성 1단계가 다시 열림">
 </property>
@@ -609,9 +622,9 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="[P3-06] 관리자 원서 상세에 1차 결과(합격/불합격) 반영" classname="phase/first.spec.ts" time="0.696">
+<testcase name="[P3-06] 관리자 원서 상세에 1차 결과(합격/불합격) 반영" classname="phase/first.spec.ts" time="0.467">
 </testcase>
-<testcase name="[P3-07] 브라우저 시간대가 KST 가 아니면(LA) 1차 결과 화면이 &quot;기간이 아닙니다&quot; 로 막힘" classname="phase/first.spec.ts" time="0.61">
+<testcase name="[P3-07] 브라우저 시간대가 KST 가 아니면(LA) 1차 결과 화면이 &quot;기간이 아닙니다&quot; 로 막힘" classname="phase/first.spec.ts" time="0.522">
 <properties>
 <property name="fail" value="ISSUE-018: 일정 시각에 오프셋이 없고 FE 가 브라우저 시간대의 현재 시각과 비교 -&gt; KST 가 아닌 PC 에서 기간 판정이 어긋남">
 </property>
@@ -625,14 +638,14 @@
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="phase/first.mobile.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="phase-first-mobile" tests="2" failures="0" skipped="0" time="1.568" errors="0">
-<testcase name="[PM-01] 모바일 1차 합격자: 로그인 -&gt; 메인 -&gt; 결과 화면 합격 표시" classname="phase/first.mobile.ts" time="0.903">
+<testsuite name="phase/first.mobile.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="phase-first-mobile" tests="2" failures="0" skipped="0" time="1.437" errors="0">
+<testcase name="[PM-01] 모바일 1차 합격자: 로그인 -&gt; 메인 -&gt; 결과 화면 합격 표시" classname="phase/first.mobile.ts" time="0.782">
 </testcase>
-<testcase name="[PM-02] 모바일 1차 불합격자: 결과 화면 불합격 표시" classname="phase/first.mobile.ts" time="0.665">
+<testcase name="[PM-02] 모바일 1차 불합격자: 결과 화면 불합격 표시" classname="phase/first.mobile.ts" time="0.655">
 </testcase>
 </testsuite>
-<testsuite name="phase/edge.spec.ts" timestamp="2026-11-22T11:54:15.252Z" hostname="phase-edge" tests="5" failures="0" skipped="0" time="14.978" errors="0">
-<testcase name="[E-01] 접수 마감 후 원서 제출 API -&gt; BE 가 기간 검증으로 거부" classname="phase/edge.spec.ts" time="0.239">
+<testsuite name="phase/edge.spec.ts" timestamp="2026-11-22T13:12:44.436Z" hostname="phase-edge" tests="6" failures="0" skipped="0" time="13.826" errors="0">
+<testcase name="[E-01] 접수 마감 후 원서 제출 API -&gt; BE 가 기간 검증으로 거부" classname="phase/edge.spec.ts" time="0.201">
 <properties>
 <property name="serial" value="">
 </property>
@@ -640,7 +653,7 @@
 </property>
 </properties>
 </testcase>
-<testcase name="[E-02] 접수 마감 후 /form 진입 -&gt; 기간 안내가 나와야 함 (끝까지 작성한 뒤 거부되지 않게)" classname="phase/edge.spec.ts" time="5.727">
+<testcase name="[E-02] 접수 마감 후 /form 진입 -&gt; 기간 안내가 나와야 함 (끝까지 작성한 뒤 거부되지 않게)" classname="phase/edge.spec.ts" time="5.543">
 <properties>
 <property name="serial" value="">
 </property>
@@ -653,15 +666,15 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="[E-03] 점검 기간(PM): 모든 경로 -&gt; /inspection, 점검이 끝나면 /inspection -&gt; /" classname="phase/edge.spec.ts" time="0.726">
+<testcase name="[E-03] 점검 기간(PM): 모든 경로 -&gt; /inspection, 점검이 끝나면 /inspection -&gt; /" classname="phase/edge.spec.ts" time="0.575">
 <properties>
 <property name="serial" value="">
 </property>
-<property name="inspection 화면" value="현재 마루가 점검 중입니다. 서버 점검으로 인하여 프로그램이 잠시 사용 중단됩니다. 사용에 불편을 드려 죄송합니다. 일시: 2026년 10월 22일 20:54 ~ 2026년 10월 22일 21:55">
+<property name="inspection 화면" value="현재 마루가 점검 중입니다. 서버 점검으로 인하여 프로그램이 잠시 사용 중단됩니다. 사용에 불편을 드려 죄송합니다. 일시: 2026년 10월 22일 22:13 ~ 2026년 10월 22일 23:14">
 </property>
 </properties>
 </testcase>
-<testcase name="[E-05] 점검 안내 화면의 일시가 실제 점검 시각(월 포함)과 같아야 함" classname="phase/edge.spec.ts" time="5.403">
+<testcase name="[E-05] 점검 안내 화면의 일시가 실제 점검 시각(월 포함)과 같아야 함" classname="phase/edge.spec.ts" time="5.35">
 <properties>
 <property name="serial" value="">
 </property>
@@ -676,15 +689,32 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="[E-04] 일정 없음(PX): 메인은 열리고, 일정이 필요한 화면은 오류 화면" classname="phase/edge.spec.ts" time="2.883">
+<testcase name="[E-04] 일정 없음(PX): 메인은 열리고, 일정이 필요한 화면은 오류 화면" classname="phase/edge.spec.ts" time="1.621">
 <properties>
 <property name="serial" value="">
 </property>
-<property name="메인 (일정 없음)" value="로그인 회원가입 홈 원서 작성 원서 관리 공지사항 자주묻는질문 현재 입학 전형 기간이 아닙니다 입학 일정은 전형 기간에 맞춰 공개됩니다. 성적 모의 계산은 지금도 이용할 수 있어요. 성적 모의 계산하기 신입생 입학 일정 입학 일정 준비 중입니다. 입학 전형 요강 클릭해서 입학 전형 요강을 확인하세요 입학전형 설명회 신청 일시: 12월 2일 장소: E2E강당 mwrs4jl48613 성적 모의 계산 복잡한 성적 산출 공식을 자동으로 계산할 수 있어요 공지사항 지연 테스트 1795348484570 자주묻는 질문 주소: 부산광역시 강서구 ">
+<property name="메인 (일정 없음)" value="로그인 회원가입 홈 원서 작성 원서 관리 공지사항 자주묻는질문 현재 입학 전형 기간이 아닙니다 입학 일정은 전형 기간에 맞춰 공개됩니다. 성적 모의 계산은 지금도 이용할 수 있어요. 성적 모의 계산하기 신입생 입학 일정 입학 일정 준비 중입니다. 입학 전형 요강 클릭해서 입학 전형 요강을 확인하세요 입학전형 설명회 신청 일시: 12월 2일 장소: E2E강당 mwruxj4n2397 성적 모의 계산 복잡한 성적 산출 공식을 자동으로 계산할 수 있어요 공지사항 지연 테스트 1795353197834 자주묻는 질문 주소: 부산광역시 강서구 ">
 </property>
 <property name="/management (일정 없음)" value="로그인 회원가입 홈 원서 작성 원서 관리 공지사항 자주묻는질문 지금은 입학 전형 기간이 아닙니다 입학 일정은 전형 기간에 맞춰 공개됩니다. 성적 모의 계산은 지금도 이용할 수 있어요. 성적 모의 계산하기 메인으로 돌아가기 주소: 부산광역시 강서구 가락대로 1393 봉림동 15 (46708) 교무실(입학처): 051-971-2153, Fax: 051-971-2061 입학담당자: 051-970-1792, Fax: 051-971-2061 행정실: 051-971-2152, Fax: 051-971-6325 Copyright © 밤돌이로 al">
 </property>
 </properties>
+</testcase>
+<testcase name="[E-06] 증명사진 없이 제출된 1차 합격자가 있어도 수험표(개별·전체)는 생성되어야 함" classname="phase/edge.spec.ts" time="0.536">
+<properties>
+<property name="serial" value="">
+</property>
+<property name="fail" value="ISSUE-021: 사진 presigned URL 이 null 이면 Map.entry 에서 NPE -&gt; 개별 수험표와 관리자 전체 수험표가 500">
+</property>
+<property name="응답" value="개별 500 / 전체 500">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/phase-edge--E-06-증명사진-없이-제출된-1차-합격자가-있어도-수험표-개별·전체-는-생성되어야-함-phase-edge/error-context.md]]
+
+[[ATTACHMENT|artifacts/phase-edge--E-06-증명사진-없이-제출된-1차-합격자가-있어도-수험표-개별·전체-는-생성되어야-함-phase-edge/error-context.md]]
+]]>
+</system-out>
 </testcase>
 </testsuite>
 </testsuites>

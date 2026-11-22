@@ -1,14 +1,14 @@
 {
-  "at": "2026-11-22T20:55:13",
+  "at": "2026-11-22T22:13:47",
   "result": {
     "status": 200,
-    "body": "{\"code\":\"OK\",\"message\":\"ok\",\"data\":{\"id\":21,\"name\":\"김합격\",\"type\":\"일반전형\",\"changedToRegular\":false,\"passed\":true}}"
+    "body": "{\"code\":\"OK\",\"message\":\"ok\",\"data\":{\"id\":23,\"name\":\"김합격\",\"type\":\"일반전형\",\"changedToRegular\":false,\"passed\":true}}"
   },
   "status": {
     "code": "OK",
     "message": "ok",
     "data": {
-      "id": 21,
+      "id": 23,
       "examinationNumber": 1016,
       "name": "김합격",
       "birthday": "2011-03-15",
