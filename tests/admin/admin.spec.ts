@@ -313,7 +313,7 @@ test('[A-API-01] 관리자 API 로 만든 데이터 정리: 공지 0건 화면 (
 });
 
 test('[A-AUTH-UI-05] ADMIN 으로 로그인한 브라우저에서 지원자 사이트를 열어도 오류가 나지 않아야 함', async ({ browser, guard }) => {
-  test.fail(true, 'ISSUE-007: user/admin 이 같은 쿠키(Domain=localhost, 이름 동일)를 써서 ADMIN 세션이 지원자 사이트로 넘어감 -> USER 전용 API 403');
+  test.fail(true, 'ISSUE-007: user/admin 이 같은 쿠키(Domain=localhost, 이름 동일)를 써서 ADMIN 세션이 지원자 사이트로 넘어가서 USER 전용 API가 403');
   // 관리자 세션(storageState)을 그대로 가진 컨텍스트로 지원자 사이트 접속 = 같은 브라우저에서 두 사이트를 함께 쓰는 상황
   const ctx = await browser.newContext({ baseURL: env.userUrl, storageState: adminStorageState });
   guard.watch(ctx);

@@ -2,7 +2,7 @@
 """E2E 용 SMS(nurigo/solapi) 가짜 서버.
 
 BE 의 SendMessageService 는 nurigo SDK 로 {MESSAGE_API_DOMAIN}/messages/v4/send(단건), send-many(다건) 를 호출한다.
-실제 키 없이 실제 API 를 부르면 FailedToSendException -> 인증번호가 Redis 에 저장되지 않아 회원가입이 불가능하다.
+실제 키 없이 실제 API 를 부르면 FailedToSendException 이 나서 인증번호가 Redis 에 저장되지 않고, 회원가입을 할 수 없다.
 이 서버는 "보낸 것처럼" 200 을 돌려주고, 받은 문자를 메모리 문자함에 쌓는다.
 
 테스트가 쓰는 엔드포인트 (BE 는 쓰지 않음)

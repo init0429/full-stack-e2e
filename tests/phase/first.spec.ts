@@ -103,7 +103,7 @@ test('[P3-06] 관리자 원서 상세에 1차 결과(합격/불합격) 반영', 
 });
 
 test('[P3-07] 브라우저 시간대가 KST 가 아니면(LA) 1차 결과 화면이 "기간이 아닙니다" 로 막힘', async ({ browser, guard }) => {
-  test.fail(true, 'ISSUE-018: 일정 시각에 오프셋이 없고 FE 가 브라우저 시간대의 현재 시각과 비교 -> KST 가 아닌 PC 에서 기간 판정이 어긋남');
+  test.fail(true, 'ISSUE-018: 일정 시각에 오프셋이 없고 FE 가 브라우저 시간대의 현재 시각과 비교해서 KST가 아닌 PC에서 기간 판정이 어긋남');
   const kst = await as(browser, 'pass', 'Asia/Seoul');
   const la = await as(browser, 'pass', 'America/Los_Angeles');
   guard.watch(kst.ctx);

@@ -36,7 +36,7 @@ E2E/
 │   ├── *.Dockerfile        # BE/FE 이미지
 │   ├── sms-mock/  localstack/
 │   └── seed/               # 스키마, 제약 조건 (일정·ADMIN·단계별 데이터는 globalSetup과 support/에서 넣음)
-├── scripts/                # up / down / collect-logs / stability / summarize (health 대기·시드·리셋은 globalSetup)
+├── scripts/                # up / down / collect-logs / stability / summarize / fetch-sources (health 대기·시드·리셋은 globalSetup)
 ├── support/                # (계획의 fixtures/) console·network 감시, allowlist, API·DB·Redis 헬퍼, 일정 프리셋
 ├── tests/
 │   ├── setup/              # 로그인 → storageState 저장
@@ -178,7 +178,7 @@ E2E/
 
 ### 2-5. 기록
 - [x] `docs/setup-notes.md`: 실행한 명령, 막힌 점, 해결 방법
-- [x] 이상 동작은 바로 `docs/issues/DRAFT-*.md`로 초안 작성 (스크린샷 포함, DRAFT-001~010)
+- [x] 이상 동작은 바로 `docs/issues/`에 DRAFT 초안으로 작성 (스크린샷 포함, DRAFT-001~010). Step 8에서 확인을 거쳐 `ISSUE-*` 파일로 바꿨다
 
 완료 기준
 - 핵심 흐름(가입, 원서 제출, 승인, 결과 순서)을 손으로 1회 완주했다

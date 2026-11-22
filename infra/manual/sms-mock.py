@@ -2,7 +2,7 @@
 """Step 2 수동 기동용 SMS(nurigo/solapi) 가짜 서버.
 
 BE의 SendMessageService 는 nurigo SDK 로 {MESSAGE_API_DOMAIN}/messages/v4/send 를 호출한다.
-가짜 키로 실제 API 를 부르면 FailedToSendException -> 인증번호가 Redis 에 저장되지 않아 회원가입 불가.
+가짜 키로 실제 API 를 부르면 FailedToSendException 이 나서 인증번호가 Redis 에 저장되지 않고, 회원가입을 할 수 없다.
 이 서버는 "보낸 것처럼" 200 을 돌려주고, 받은 문자 내용을 콘솔과 파일에 남긴다(= 가짜 문자함).
 
   python3 infra/manual/sms-mock.py            # :9999 에서 대기

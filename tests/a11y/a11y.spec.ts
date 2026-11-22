@@ -16,7 +16,7 @@ for (const path of userPages) {
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     const summary = result.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help }));
     await test.info().attach('axe.json', { body: JSON.stringify(summary, null, 2), contentType: 'application/json' });
-    for (const v of summary) test.info().annotations.push({ type: `axe ${v.impact}`, description: `${v.id} x${v.nodes} — ${v.help}` });
+    for (const v of summary) test.info().annotations.push({ type: `axe ${v.impact}`, description: `${v.id} x${v.nodes}: ${v.help}` });
     const critical = summary.filter((v) => v.impact === 'critical');
     if (critical.length) test.info().annotations.push({ type: 'critical', description: critical.map((c) => c.id).join(',') });
     test.fail(critical.length > 0, 'ISSUE-015: label 없는 입력칸·이름 없는 버튼 등 critical 위반 (첨부 axe.json)');

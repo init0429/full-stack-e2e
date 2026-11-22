@@ -39,7 +39,7 @@ setup('지원자 준비: 합격 예정(APPROVED) / 불합격 예정(APPROVED) / 
   };
 });
 
-setup('[SCHED-01] 관리자 API 로 일정 변경 -> 스케줄러가 1차 선발 실행 (APPROVED -> FIRST_PASSED)', async () => {
+setup('[SCHED-01] 관리자 API로 일정을 바꾸면 스케줄러가 1차 선발 실행 (APPROVED에서 FIRST_PASSED로)', async () => {
   setup.setTimeout(90_000);
   const now = Date.now();
   selectAt = now + 6 * time.S;
@@ -54,7 +54,7 @@ setup('[SCHED-01] 관리자 API 로 일정 변경 -> 스케줄러가 1차 선발
 });
 
 setup('[ISSUE-011] 1차 발표 "전" 에는 결과 API 가 합격 여부를 알려주면 안 됨', async () => {
-  setup.fail(true, 'ISSUE-011: /forms/result/first 와 /forms/status 가 발표 시각을 확인하지 않음 -> 발표 전에 합격 여부 노출');
+  setup.fail(true, 'ISSUE-011: /forms/result/first 와 /forms/status 가 발표 시각을 확인하지 않아 발표 전에 합격 여부 노출');
   const ctx = await loginApi(data.pass);
   const result = await ctx.get('/forms/result/first');
   const status = await (await ctx.get('/forms/status')).json();

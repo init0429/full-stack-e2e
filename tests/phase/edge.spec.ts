@@ -88,7 +88,7 @@ test('[E-04] 일정 없음(PX): 메인은 열리고, 일정이 필요한 화면�
 });
 
 test('[E-06] 증명사진 없이 제출된 1차 합격자가 있어도 수험표(개별·전체)는 생성되어야 함', async () => {
-  test.fail(true, 'ISSUE-021: 사진 presigned URL 이 null 이면 Map.entry 에서 NPE -> 개별 수험표와 관리자 전체 수험표가 500');
+  test.fail(true, 'ISSUE-021: 사진 presigned URL 이 null 이면 Map.entry 에서 NPE가 나고 개별 수험표와 관리자 전체 수험표가 500');
   // 전제 조건: BE는 사진 없이도 원서 제출을 받는다 (FE만 막음). 그래서 API로 그런 원서를 만든다
   await setScheduleSql(presets.applying());
   const { account, formId } = await applicantWithForm('APPROVED', newAccount('사진없'), {}, { photo: false });

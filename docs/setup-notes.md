@@ -3,6 +3,7 @@
 > 실행일: 2026-11-16 (KST) / macOS (Apple Silicon), Docker 29.4, Java 21 (mise), Node 26.12.1, pnpm 9.0.0
 > 대상: Backend `fc2e327a…` / Frontend `5f299a8b…` (`commit-hash` 참고)
 > 수동 기동에 쓴 파일은 모두 `infra/manual/`에 있다. Step 3의 compose/시드 자동화는 이 파일들을 바탕으로 만든다.
+> 이 문서는 기록이다. 테스트를 돌리는 데는 README 2장(Docker)만 있으면 된다. 이 기록을 직접 따라 하려면 먼저 `bash scripts/fetch-sources.sh`로 `../Backend`, `../Frontend`를 고정 커밋으로 받아야 한다 (`infra/manual/README.md`).
 
 ---
 
@@ -21,7 +22,7 @@
 ```
 
 - user 앱 포트는 3002로 띄웠다. 이 맥의 3000 포트를 다른 프로젝트(`~/Desktop/STUDY/next`)가 쓰고 있었기 때문. (`apps/user`의 `start` 스크립트는 `-p 3000` 고정)
-- Step 2 결론: 아래 7가지를 손대야 스택이 끝까지 돈다. 각각이 Step 3 자동화 항목이자 일부는 발견 후보(`docs/issues/DRAFT-*`)다.
+- Step 2 결론: 아래 7가지를 손대야 스택이 끝까지 돈다. 각각이 Step 3 자동화 항목이자 일부는 발견 후보(DRAFT, 지금은 `docs/issues/ISSUE-*`로 확정)다.
 
 | # | 막힌 곳 | 원인 | 해결(수동 기동) | 관련 |
 |---|---|---|---|---|

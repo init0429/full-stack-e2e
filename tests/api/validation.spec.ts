@@ -123,7 +123,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
 });
 
 test('[A-FORM-01] 동시 원서 제출 5건: 모두 성공하고 수험번호가 겹치지 않아야 함', async () => {
-  test.fail(true, 'ISSUE-013: 수험번호를 "최댓값+1" 로 잠금 없이 부여 -> 동시 제출 시 unique 위반으로 409');
+  test.fail(true, 'ISSUE-013: 수험번호를 "최댓값+1" 로 잠금 없이 부여해서 동시 제출 시 unique 위반으로 409');
   const accounts = await Promise.all(Array.from({ length: 5 }, () => signupApi(newAccount())));
   const contexts = await Promise.all(accounts.map((a) => loginApi(a)));
   const results = await Promise.all(contexts.map((c, i) => c.post('/forms', { data: formPayload(accounts[i]) })));

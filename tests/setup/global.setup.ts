@@ -53,7 +53,7 @@ setup('리셋 + 시드', async () => {
   expect(Number(counts[0].schedules)).toBe(1);
 });
 
-setup('[A-AUTH-01][R-A-01] 관리자 화면 로그인 -> 세션 저장', async ({ page }) => {
+setup('[A-AUTH-01][R-A-01] 관리자 화면 로그인 후 세션 저장', async ({ page }) => {
   await page.goto(env.adminUrl + '/');
   await page.getByPlaceholder('전화번호를 입력해주세요.').fill(env.admin.phoneNumber);
   await page.getByPlaceholder('비밀번호를 입력해주세요.').fill(env.admin.password);

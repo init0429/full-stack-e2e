@@ -52,7 +52,7 @@ out.push(`| **합계** | **${sum.total}** | **${sum.pass}** | **${sum.known}** |
 out.push('## 알려진 버그를 재현한 테스트 (test.fail = 버그가 아직 있음)', '');
 for (const x of rows.filter((x) => x.known)) {
   const why = x.ann.find((a) => a.type === 'fail')?.description || '';
-  out.push(`- \`${x.project}\` ${x.title} — ${why} ${x.outcome === 'unexpected' ? '**(버그가 재현되지 않음: 확인 필요)**' : ''}`);
+  out.push(`- \`${x.project}\` ${x.title}: ${why} ${x.outcome === 'unexpected' ? '**(버그가 재현되지 않음: 확인 필요)**' : ''}`);
 }
 const bad = rows.filter((x) => x.outcome === 'unexpected' && !x.known);
 out.push('', `## 예상 밖 실패: ${bad.length}건`, '');
