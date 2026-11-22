@@ -1,6 +1,9 @@
-# DRAFT-006 USER 세션으로 admin 화면 틀이 열림
+# ISSUE-006 USER 세션으로 admin 화면 틀이 열림
 
-- 심각도(초안): Minor — 데이터는 BE 가 403 으로 막음. 화면 구조·메뉴 노출과 혼란
+- **상태: 확정** · 최종 심각도: **Minor**
+- 재현 테스트: `[A-AUTH-UI-03]` tests/admin/admin.spec.ts (test.fail)
+- 증거: A-AUTH-UI-03 trace
+- 심각도(초안 당시): Minor — 데이터는 BE 가 403 으로 막음. 화면 구조·메뉴 노출과 혼란
 - 영향 범위: admin 전체 보호 라우트 (`/form`, `/notice`, ...)
 - 분류: 제품 버그(권한 UI)
 
@@ -21,4 +24,4 @@
 `apps/admin/src/middleware.ts` 는 `refreshToken` 쿠키 존재·만료만 확인. 역할 확인은 로그인 시(`services/auth/mutations.ts`)에만 함.
 
 ## 메모
-운영에서 user/admin 이 같은 쿠키를 공유하는지는 DRAFT-007 결과에 따라 재현 가능성이 달라짐.
+운영에서 user/admin 이 같은 쿠키를 공유하는지는 ISSUE-007 결과에 따라 재현 가능성이 달라짐.

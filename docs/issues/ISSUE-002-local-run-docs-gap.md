@@ -1,6 +1,9 @@
-# DRAFT-002 로컬 실행에 필요한 설정·문서 누락
+# ISSUE-002 로컬 실행에 필요한 설정·문서 누락
 
-- 심각도(초안): Major — "빈 환경 + 문서" 로는 BE 를 띄울 수 없음
+- **상태: 확정** · 최종 심각도: **Major**
+- 재현 테스트: 환경 기동 (자동화: Hibernate DDL 시드, `SPRING_CLOUD_AWS_S3_ENDPOINT` 를 compose 에 명시)
+- 증거: docs/setup-notes.md 표 #2~3
+- 심각도(초안 당시): Major — "빈 환경 + 문서" 로는 BE 를 띄울 수 없음
 - 영향 범위: Backend 로컬 실행
 - 분류: 문서·버전 불일치
 

@@ -1,6 +1,9 @@
-# DRAFT-009 SMS 발송 실패도 rate limit 횟수를 소모
+# ISSUE-009 SMS 발송 실패도 rate limit 횟수를 소모
 
-- 심각도(초안): Minor — SMS 장애 시 사용자가 3번 재시도하면 장애가 끝나도 10분간 발송 불가
+- **상태: 확정** · 최종 심각도: **Minor**
+- 재현 테스트: `[A-USER-02] SMS 발송 실패 시에도...` tests/api/validation.spec.ts (test.fail)
+- 증거: 테스트 결과
+- 심각도(초안 당시): Minor — SMS 장애 시 사용자가 3번 재시도하면 장애가 끝나도 10분간 발송 불가
 - 영향 범위: `POST /users/verification` (회원가입·비밀번호 변경)
 - 분류: 제품 버그
 

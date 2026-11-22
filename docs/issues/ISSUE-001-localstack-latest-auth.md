@@ -1,6 +1,9 @@
-# DRAFT-001 `localstack:latest` 가 auth token 없이 기동 실패
+# ISSUE-001 `localstack:latest` 가 auth token 없이 기동 실패
 
-- 심각도(초안): Major — 로컬 개발/테스트 환경이 문서대로 뜨지 않음
+- **상태: 확정** · 최종 심각도: **Major**
+- 재현 테스트: 환경 기동 (자동화: `infra/docker-compose.yml` 에서 4.4 고정 → `npm run e2e:up` 성공)
+- 증거: docs/setup-notes.md 1장 로그
+- 심각도(초안 당시): Major — 로컬 개발/테스트 환경이 문서대로 뜨지 않음
 - 영향 범위: Backend `docker-compose.local.yml` 을 쓰는 모든 로컬 실행 (S3 기능 전부)
 - 분류: 환경·설정
 

@@ -1,6 +1,9 @@
-# DRAFT-007 user/admin 세션이 같은 쿠키를 공유
+# ISSUE-007 user/admin 세션이 같은 쿠키를 공유
 
-- 심각도(초안): Minor (로컬 확정) / 운영 영향 미확인
+- **상태: 확정** · 최종 심각도: **Minor**
+- 재현 테스트: `[A-AUTH-UI-05]` tests/admin/admin.spec.ts (test.fail) + 개발 중 감시 fixture 가 403 을 잡음
+- 증거: docs/decisions/0007 "알려진 함정"
+- 심각도(초안 당시): Minor (로컬 확정) / 운영 영향 미확인
 - 영향 범위: 같은 브라우저에서 user 와 admin 을 함께 쓰는 경우
 - 분류: 환경·설정
 

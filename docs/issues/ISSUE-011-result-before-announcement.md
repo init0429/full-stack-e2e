@@ -1,6 +1,9 @@
-# DRAFT-011 발표 시각 전에 1차 합격 여부를 API 로 조회 가능
+# ISSUE-011 발표 시각 전에 1차 합격 여부를 API 로 조회 가능
 
-- 심각도(초안): **Critical 후보** — 공식 발표 전에 합격 여부가 지원자에게 노출 (공정성·신뢰)
+- **상태: 확정** · 최종 심각도: **Critical**
+- 재현 테스트: `[ISSUE-011]` tests/phase/first.setup.ts (test.fail) — 실제 스케줄러가 선발한 직후, 발표 하루 전에 호출
+- 증거: docs/evidence/run-2026-11-22/result-before-announcement.json, docs/evidence/step1/
+- 심각도(초안 당시): **Critical 후보** — 공식 발표 전에 합격 여부가 지원자에게 노출 (공정성·신뢰)
 - 영향 범위: `GET /forms/result/first`, `GET /forms/status` (최종 결과 `GET /forms/result/final` 도 같은 구조로 보임)
 - 분류: 제품 버그 (권한/시각 검증)
 

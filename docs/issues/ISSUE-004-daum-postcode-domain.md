@@ -1,6 +1,9 @@
-# DRAFT-004 주소 검색 스크립트 도메인 `t1.daumcdn.net` 종료 예정 (2026-11-30)
+# ISSUE-004 주소 검색 스크립트 도메인 `t1.daumcdn.net` 종료 예정 (2026-11-30)
 
-- 심각도(초안): Critical 후보 — 보호자 주소는 원서 2단계 필수 입력. 스크립트가 안 뜨면 원서 작성 진행 불가 가능성
+- **상태: 확정** · 최종 심각도: **Critical (기한: 2026-11-30)**
+- 재현 테스트: `[R-08]` 실제 스크립트 URL 이 `t1.daumcdn.net` 임을 기록, `[R-07]` 스크립트가 막히면 주소 입력 불가
+- 증거: docs/evidence/step2/daum-postcode-domain-notice.png, screenshots/postcode-blocked.png
+- 심각도(초안 당시): Critical 후보 — 보호자 주소는 원서 2단계 필수 입력. 스크립트가 안 뜨면 원서 작성 진행 불가 가능성
 - 영향 범위: user `/form` 2단계(보호자 정보) 주소 검색
 - 분류: 제품 버그(외부 의존성)
 

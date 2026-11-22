@@ -1,6 +1,9 @@
-# DRAFT-010 화면 표시 문제 모음
+# ISSUE-010 화면 표시 문제 모음
 
-- 심각도(초안): Trivial~Minor
+- **상태: 확정** · 최종 심각도: **Trivial~Minor**
+- 재현 테스트: 수동 + `[N-01]` 좁은 화면 스크린샷
+- 증거: screenshots/narrow_*.png
+- 심각도(초안 당시): Trivial~Minor
 - 분류: 제품 버그(UI)
 - 환경: Chrome, viewport 1470×835
 
