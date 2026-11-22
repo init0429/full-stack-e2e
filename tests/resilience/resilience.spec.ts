@@ -81,16 +81,19 @@ test.describe('중복 클릭 / 느린 응답 중 재클릭', () => {
   test('[R-05] 엑셀 내보내기: 데이터를 받기 전에 "내보내기" 를 누르면 아무 반응 없음', async ({ browser }) => {
     test.fail(true, 'ISSUE-014: 미리 받아 둔 데이터가 없으면 클릭을 조용히 무시 (로딩 표시·대기 없음)');
     const context = await browser.newContext({ baseURL: env.adminUrl, storageState: adminStorageState });
-    const page = await context.newPage();
-    await page.route('**/api/admin/forms/xlsx/result', delayed(4000));
-    await page.goto('/form');
-    await page.getByText('추가 기능').click();
-    await page.getByText(/엑셀/).first().click();
-    await page.getByText('전체 내보내기').click();
-    const download = page.waitForEvent('download', { timeout: 12_000 });
-    await page.getByRole('button', { name: '내보내기', exact: true }).click(); // 사용자는 바로 누른다
-    await download; // 기대: 데이터가 준비되면 내려받기 (또는 로딩 표시)
-    await context.close();
+    try {
+      const page = await context.newPage();
+      await page.route('**/api/admin/forms/xlsx/result', delayed(4000));
+      await page.goto('/form');
+      await page.getByText('추가 기능').click();
+      await page.getByText(/엑셀/).first().click();
+      await page.getByText('전체 내보내기').click();
+      const download = page.waitForEvent('download', { timeout: 12_000 });
+      await page.getByRole('button', { name: '내보내기', exact: true }).click(); // 사용자는 바로 누른다
+      await download; // 기대: 데이터가 준비되면 내려받기 (또는 로딩 표시)
+    } finally {
+      await context.close(); // 실패해도 컨텍스트를 남기지 않는다 (직렬 실행에서 다음 테스트에 영향 방지)
+    }
   });
 });
 
@@ -110,7 +113,10 @@ test.describe('외부 의존성 장애', () => {
     guard.allow({ kind: 'console', pattern: /./, reason: '위와 같음' });
     await page.route('**/postcode.v2.js', (r) => r.abort());
     await page.goto('/form');
+    // 사진 업로드(S3 PUT)가 끝나기 전에 "다음" 을 누르면 1단계에 머문다 -> 업로드 완료를 기다린다
+    const uploaded = page.waitForResponse((r) => r.request().method() === 'PUT' && r.url().includes('/identification-picture/'));
     await page.locator('input[type=file]').setInputFiles(path.resolve(__dirname, '../../support/files/photo.png'));
+    expect((await uploaded).status()).toBe(200);
     await page.getByPlaceholder('예) 20061103').fill('20110315');
     await page.getByText('남자', { exact: true }).click();
     await page.getByRole('button', { name: '다음', exact: true }).click();
@@ -123,7 +129,10 @@ test.describe('외부 의존성 장애', () => {
 
   test('[R-08] 실제 Daum 우편번호 스크립트가 로드되고 window.daum.Postcode 가 생긴다 (외부 CDN 확인)', async ({ page, loggedIn }) => {
     await page.goto('/form');
+    // 사진 업로드(S3 PUT)가 끝나기 전에 "다음" 을 누르면 1단계에 머문다 -> 업로드 완료를 기다린다
+    const uploaded = page.waitForResponse((r) => r.request().method() === 'PUT' && r.url().includes('/identification-picture/'));
     await page.locator('input[type=file]').setInputFiles(path.resolve(__dirname, '../../support/files/photo.png'));
+    expect((await uploaded).status()).toBe(200);
     await page.getByPlaceholder('예) 20061103').fill('20110315');
     await page.getByText('남자', { exact: true }).click();
     await page.getByRole('button', { name: '다음', exact: true }).click();

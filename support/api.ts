@@ -60,6 +60,7 @@ export async function loginApi(account: Pick<Account, 'phoneNumber' | 'password'
 export async function loginBrowser(context: BrowserContext, account: Pick<Account, 'phoneNumber' | 'password'>) {
   const res = await context.request.post(`${env.userUrl}/api/auth`, {
     data: { phoneNumber: account.phoneNumber, password: account.password },
+    timeout: 20_000,
   });
   expect(res.ok(), await res.text()).toBeTruthy();
 }

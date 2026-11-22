@@ -7,7 +7,7 @@ import { Browser, BrowserContext } from '@playwright/test';
 import { test, expect } from '../../support/fixtures';
 import { adminApi, applicantWithForm, formStatus, loginBrowser, newAccount } from '../../support/api';
 import { smsOutbox } from '../../support/infra';
-import { env } from '../../support/env';
+import { adminStorageState, env } from '../../support/env';
 
 /** 지원자 사이트용 별도 컨텍스트 (ADMIN 쿠키가 섞이지 않게 — localhost 쿠키는 포트를 구분하지 않음, ISSUE-007) */
 async function userSite(browser: Browser): Promise<BrowserContext> {
@@ -71,13 +71,14 @@ test.describe('원서 관리', () => {
 
   test('[A-FORM-UI-03] 엑셀 내보내기: 원서 목록 xlsx 다운로드 (파일 형식 확인)', async ({ page }) => {
     await applicantWithForm('SUBMITTED');
+    // 엑셀 데이터는 화면이 미리 받아 둔다(useQuery) — 언제 요청되는지에 기대지 않도록 화면 진입 전부터 응답을 기다린다.
+    // (처음에는 항목 선택 직전에 기다렸는데, 서버가 한가한 역순·직렬 실행에서 응답이 그보다 먼저 와서 실패했다 → stability.md)
+    // 다 받기 전에 누르면 아무 반응이 없는 문제는 ISSUE-014 / [R-05] 가 따로 검증한다.
+    const xlsx = page.waitForResponse((r) => r.url().includes('/api/admin/forms/xlsx/result'), { timeout: 45_000 });
     await page.goto('/form');
     await page.getByText('추가 기능').click();
     await page.getByText(/엑셀/).first().click();
     await expect(page.getByText('무슨 명단을 엑셀로 내보내실 건가요?')).toBeVisible();
-    // 엑셀 데이터는 항목을 고르는 순간 미리 받아 둔다(useQuery). 다 받기 전에 누르면 아무 반응이 없다 -> ISSUE-014
-    // 정상 경로 검증이므로 응답을 받은 뒤 누른다. (먼저 누르는 경우는 tests/resilience/slow.spec.ts)
-    const xlsx = page.waitForResponse((r) => r.url().includes('/api/admin/forms/xlsx/result'), { timeout: 45_000 });
     await page.getByText('전체 내보내기').click();
     expect((await xlsx).status()).toBe(200);
     const downloadPromise = page.waitForEvent('download');
@@ -309,4 +310,19 @@ test('[A-API-01] 관리자 API 로 만든 데이터 정리: 공지 0건 화면 (
   await admin.dispose();
   await page.goto('/notice');
   await expect(page.getByText('공지사항 작성')).toBeVisible();
+});
+
+test('[A-AUTH-UI-05] ADMIN 으로 로그인한 브라우저에서 지원자 사이트를 열어도 오류가 나지 않아야 함', async ({ browser, guard }) => {
+  test.fail(true, 'ISSUE-007: user/admin 이 같은 쿠키(Domain=localhost, 이름 동일)를 써서 ADMIN 세션이 지원자 사이트로 넘어감 -> USER 전용 API 403');
+  // 관리자 세션(storageState)을 그대로 가진 컨텍스트로 지원자 사이트 접속 = 같은 브라우저에서 두 사이트를 함께 쓰는 상황
+  const ctx = await browser.newContext({ baseURL: env.userUrl, storageState: adminStorageState });
+  guard.watch(ctx);
+  const page = await ctx.newPage();
+  const forbidden: string[] = [];
+  page.on('response', (r) => r.status() === 403 && forbidden.push(r.url()));
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  test.info().annotations.push({ type: '403 응답', description: forbidden.join(', ') || '없음' });
+  await ctx.close();
+  expect(forbidden).toHaveLength(0);
 });
