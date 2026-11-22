@@ -1,9 +1,20 @@
 {
   "name": "e2e",
   "version": "1.0.0",
-  "description": "[Bamdoliro/marubase](https://github.com/Bamdoliro/marubase)",
+  "description": "marubase(BE) + maruruuu(FE) 전체 스택 Chromium E2E (Playwright)",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "e2e:up": "bash scripts/up.sh",
+    "e2e:down": "bash scripts/down.sh",
+    "e2e:reset": "playwright test --project=setup",
+    "e2e": "playwright test",
+    "e2e:list": "playwright test --list",
+    "e2e:report": "playwright show-report",
+    "e2e:logs": "bash scripts/collect-logs.sh",
+    "e2e:all": "bash scripts/up.sh && (playwright test; s=$?; bash scripts/collect-logs.sh; exit $s)",
+    "e2e:stability": "bash scripts/stability.sh",
+    "typecheck": "tsc --noEmit -p ."
+  },
   "repository": {
     "type": "git",
     "url": "git+https://init0429@github.com/init0429/full-stack-e2e.git"
@@ -17,8 +28,12 @@
   },
   "homepage": "https://github.com/init0429/full-stack-e2e#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "typescript": "^5.5.4"
   },
   "dependencies": {
     "dotenv": "^18.0.9"
