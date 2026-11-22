@@ -1,0 +1,116 @@
+
+Running 7 tests using 4 workers
+
+  ✓  1 [setup] › tests/setup/global.setup.ts:14:6 › 스택 준비 대기 (BE health, user/admin 200, SMS mock) (91ms)
+  ✓  2 [setup] › tests/setup/global.setup.ts:33:6 › 리셋 + 시드 (332ms)
+  ✓  3 [setup] › tests/setup/global.setup.ts:56:6 › [A-AUTH-01][R-A-01] 관리자 화면 로그인 -> 세션 저장 (753ms)
+  ✓  7 [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:24:5 › [SELF-04] 아무 오류 없는 메인 진입 -> 통과해야 함 (1.0s)
+  ✘  5 [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:5:5 › [SELF-01] 일부러 console.error -> 실패해야 함 (1.2s)
+  ✓  6 [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:16:5 › [SELF-03] 같은 404를 guard.allow로 허용 -> 통과해야 함 (1.6s)
+  ✘  4 [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:10:5 › [SELF-02] 일부러 404 요청 -> 실패해야 함 (1.7s)
+
+
+  1) [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:5:5 › [SELF-01] 일부러 console.error -> 실패해야 함 
+
+    Error: allowlist 밖의 Console 오류 / 실패 요청이 있습니다:
+    {
+      "console": [
+        {
+          "type": "error",
+          "text": "E2E self-check: intentional console error",
+          "url": "http://localhost:13000/"
+        }
+      ],
+      "pageErrors": [],
+      "requestFailed": [],
+      "badResponses": []
+    }
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+       at ../support/fixtures.ts:91
+
+      89 |         count,
+      90 |         `allowlist 밖의 Console 오류 / 실패 요청이 있습니다:\n${JSON.stringify(unexpected, null, 2)}`,
+    > 91 |       ).toBe(0);
+         |         ^
+      92 |     },
+      93 |     { auto: true },
+      94 |   ],
+        at Object.exports.test._test.test.extend.guard.auto (support/fixtures.ts:91:9)
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-01-일부러-console-error---실패해야-함-user-desktop/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-01-일부러-console-error---실패해야-함-user-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/artifacts/user-zz-guard-selfcheck--SELF-01-일부러-console-error---실패해야-함-user-desktop/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-01-일부러-console-error---실패해야-함-user-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/artifacts/user-zz-guard-selfcheck--SELF-01-일부러-console-error---실패해야-함-user-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:10:5 › [SELF-02] 일부러 404 요청 -> 실패해야 함 ──
+
+    Error: allowlist 밖의 Console 오류 / 실패 요청이 있습니다:
+    {
+      "console": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "badResponses": [
+        {
+          "method": "GET",
+          "url": "http://localhost:13000/api/e2e-selfcheck-not-found",
+          "status": 404
+        }
+      ]
+    }
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+       at ../support/fixtures.ts:91
+
+      89 |         count,
+      90 |         `allowlist 밖의 Console 오류 / 실패 요청이 있습니다:\n${JSON.stringify(unexpected, null, 2)}`,
+    > 91 |       ).toBe(0);
+         |         ^
+      92 |     },
+      93 |     { auto: true },
+      94 |   ],
+        at Object.exports.test._test.test.extend.guard.auto (support/fixtures.ts:91:9)
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-02-일부러-404-요청---실패해야-함-user-desktop/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-02-일부러-404-요청---실패해야-함-user-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/artifacts/user-zz-guard-selfcheck--SELF-02-일부러-404-요청---실패해야-함-user-desktop/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/artifacts/user-zz-guard-selfcheck--SELF-02-일부러-404-요청---실패해야-함-user-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/artifacts/user-zz-guard-selfcheck--SELF-02-일부러-404-요청---실패해야-함-user-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:5:5 › [SELF-01] 일부러 console.error -> 실패해야 함 
+    [user-desktop] › tests/user/zz-guard-selfcheck.spec.ts:10:5 › [SELF-02] 일부러 404 요청 -> 실패해야 함 ───
+  5 passed (3.9s)

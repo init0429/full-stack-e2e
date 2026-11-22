@@ -1,0 +1,33 @@
+# table row counts
+tbl_admin_form_status_change_log=0
+tbl_admin_login_log=1
+tbl_admin_lookup_form_log=0
+tbl_admission_schedule=1
+tbl_admission_schedule_change_log=0
+tbl_attendee=0
+tbl_certificate=0
+tbl_fair=0
+tbl_first_pass_selection_execution=0
+tbl_form=0
+tbl_form_submit_log=0
+tbl_form_update_log=0
+tbl_notice=0
+tbl_notice_file=0
+tbl_question=0
+tbl_subject=0
+tbl_updated_field=0
+tbl_user=1
+# users by authority
+ADMIN|1
+# schedule (active, year, 각 시각 - 현재 시각, 분 단위 반올림)
+t|2027|-1440|10080|12960|t
+# identity restart (다음 user_id)
+1
+# redis
+   1 rate-limit:v1:login-account:<uuid>f10febfd5fe313a29f663788d217
+   1 rate-limit:v1:verification-check-phone:<uuid>f10febfd5fe313a29f663788d217
+   1 rate-limit:v1:verification-send-phone:<uuid>f10febfd5fe313a29f663788d217
+   1 token
+   1 token:<uuid>
+# sms outbox
+1

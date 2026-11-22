@@ -27,16 +27,17 @@
 ```
 E2E/
 ├── README.md               # 최종: 설치/기동/실행/리셋 방법 (과제 안내문은 docs/로 이동)
-├── package.json            # scripts: e2e, e2e:up, e2e:seed, e2e:reset, e2e:report ...
+├── package.json            # scripts: e2e, e2e:up, e2e:down, e2e:reset, e2e:report, e2e:logs, e2e:all, e2e:stability
 ├── playwright.config.ts
 ├── .env.example            # E2E 실행에 필요한 모든 환경변수
 ├── infra/
 │   ├── manual/             # Step 2 수동 기동용 (override, env 템플릿, sms-mock, 시드)
-│   ├── docker-compose.yml  # DB, Redis, S3, BE, user, admin
+│   ├── docker-compose.yml  # DB, Redis, S3, SMS mock, BE, user, admin
 │   ├── *.Dockerfile        # BE/FE 이미지
-│   └── seed/               # 스키마, 일정, ADMIN 계정, 단계별 데이터
-├── scripts/                # up / wait-for-health / seed / reset / down
-├── fixtures/               # console·network 감시, 데이터 팩토리, 공통 헬퍼
+│   ├── sms-mock/  localstack/
+│   └── seed/               # 스키마, 제약 조건 (일정·ADMIN·단계별 데이터는 globalSetup과 support/에서 넣음)
+├── scripts/                # up / down / collect-logs / stability / summarize (health 대기·시드·리셋은 globalSetup)
+├── support/                # (계획의 fixtures/) console·network 감시, allowlist, API·DB·Redis 헬퍼, 일정 프리셋
 ├── tests/
 │   ├── setup/              # 로그인 → storageState 저장
 │   ├── user/  admin/       # 화면 흐름
@@ -192,32 +193,34 @@ E2E/
 **목표**: "빈 환경 + 문서"만으로 전체 스택이 뜨게 만듭니다.
 
 ### 3-1. Compose
-- [ ] 서비스: postgres, redis, localstack, backend, user, admin
-- [ ] healthcheck: DB, Redis, LocalStack, BE(actuator), FE(HTTP 200) 각각
-- [ ] `depends_on: condition: service_healthy`로 기동 순서 보장
+- [x] 서비스: postgres, redis, localstack, backend, user, admin (+ sms-mock)
+- [x] healthcheck: DB, Redis, LocalStack, BE(actuator), FE(HTTP 200) 각각
+- [x] `depends_on: condition: service_healthy`로 기동 순서 보장
 - [ ] BE 이미지: `Backend/Dockerfile.dev`는 **JDK 17 기반**인데 빌드는 Java 21 툴체인 → 그대로 쓸 수 있는지 직접 확인
-- [ ] FE 이미지: pnpm 모노레포 Docker 빌드 방법 조사 (키워드: `turbo prune`, corepack), 빌드 인자로 `NEXT_PUBLIC_*` 전달
-- [ ] 컨테이너 내부(BE 주소 = 서비스 이름)와 브라우저(localhost)가 보는 주소 차이 정리 (특히 S3 presigned URL)
+  - **직접 빌드하지 않음.** 코드만 보고 쓸 수 없다고 판단해 temurin-21로 새로 작성 (0005에 명시)
+- [x] FE 이미지: pnpm 모노레포 Docker 빌드, 빌드 인자로 `NEXT_PUBLIC_*` 전달
+  - `turbo prune`은 쓰지 않고 `turbo run build --filter=user --filter=admin`로 빌드 (0005)
+- [x] 컨테이너 내부(BE 주소 = 서비스 이름)와 브라우저(localhost)가 보는 주소 차이 정리 (S3 presigned URL → `s3.localhost`, 0006)
 
 ### 3-2. 시드 / 리셋
-- [ ] 무엇을 초기화하나: Postgres(truncate vs 볼륨 재생성), Redis(인증번호, rate limit, 캐시), S3 버킷
-- [ ] 시드 순서: 스키마 → 일정 → ADMIN → (선택) 단계별 원서 데이터
-- [ ] 여러 번 실행해도 결과가 같아야 함 (idempotent)
-- [ ] 일정 "단계 프리셋"을 바꾸는 방법 (SQL vs admin API `PUT /admin/schedules/current`)
+- [x] 무엇을 초기화하나: Postgres TRUNCATE, Redis FLUSHALL, 문자함. S3 버킷은 비우지 않음 (객체 키가 사용자별이라 겹치지 않음, 0007)
+- [x] 시드 순서: 스키마(컨테이너 첫 기동) → 일정 → ADMIN → 단계별 원서는 테스트마다 API로
+- [x] 여러 번 실행해도 결과가 같아야 함 (idempotent) → `docs/evidence/self-check/`
+- [x] 일정 "단계 프리셋"을 바꾸는 방법: 둘 다 사용 (SQL `setScheduleSql`, API `putScheduleApi`)
 
 ### 3-3. 외부 의존성 격리 결정
-- [ ] SMS, NEIS 각각 `docs/decisions/`에 기록: 선택지 / 선택 / 이유 / **이 선택 때문에 검증하지 못하는 것**
-- [ ] TASK.md는 "실제 대상 서비스 사용"을 요구 → 모킹은 **최소 범위**로, 경계를 명확히
+- [x] SMS, NEIS 각각 `docs/decisions/`에 기록: 선택지 / 선택 / 이유 / **이 선택 때문에 검증하지 못하는 것** (0004)
+- [x] 모킹은 **최소 범위**: SMS만 가짜 서버(BE의 실제 SDK 경로는 그대로), NEIS·Daum 우편번호는 실제 사용
 
 ### 3-4. 단일 명령
-- [ ] `up → wait → seed → test → report → (down)` 흐름을 npm scripts 또는 Makefile로
-- [ ] 모든 환경변수를 `E2E/.env.example`에 모으고 각 값의 의미를 주석으로
+- [x] `up → wait → seed → test → report → (down)` 흐름을 npm scripts로 (`npm run e2e:all`)
+- [x] 모든 환경변수를 `E2E/.env.example`에 모으고 각 값의 의미를 주석으로
 
 **산출물**: `infra/`, `scripts/`, `.env.example`, README의 "설치·기동" 섹션
 
 **완료 기준**
-- 다른 폴더에 레포를 새로 clone하고 README만 보고 기동에 성공한다
-- `reset → seed`를 두 번 연속 실행해도 같은 상태가 된다
+- [x] 다른 폴더에 레포를 새로 clone하고 README만 보고 기동에 성공한다 → `docs/evidence/fresh-clone.md` (같은 PC라 Docker 캐시 있음)
+- [x] `reset → seed`를 두 번 연속 실행해도 같은 상태가 된다 → `docs/evidence/self-check/`
 
 ---
 
@@ -228,42 +231,52 @@ E2E/
 **목표**: 테스트를 쓰기 전에 "증거가 자동으로 남는 틀"을 먼저 만듭니다.
 
 ### 4-1. `playwright.config.ts`
-- [ ] projects 구성 (예시)
-  - `setup` → USER / ADMIN 로그인 후 storageState 저장
-  - `user-desktop`, `admin-desktop` → `dependencies: ['setup']`
-  - `user-mobile` → 모바일 기기 에뮬레이션 (UA 포함)
-  - `user-narrow` (선택) → 데스크톱 UA + 좁은 viewport
-- [ ] project별 `baseURL` (user 3000 / admin 3001)
-- [ ] `locale: 'ko-KR'`, `timezoneId: 'Asia/Seoul'` → 일정·날짜 표시가 걸려 있음
-- [ ] 증거: `trace`, `video`, `screenshot` 정책 결정 (전부 남길지, 실패만 남길지 → 보고서에 필요한 쪽으로)
-- [ ] reporter: 사람용(html) + 기계용(json 또는 junit) 동시 사용
-- [ ] `globalSetup` 또는 setup project에서 health 대기, reset·seed 연결
+- [x] projects 구성: setup → user-desktop, admin-desktop, api, a11y, resilience, user-mobile, user-narrow → phase-first-setup → phase-first(-mobile) → phase-edge (12개)
+  - `setup`은 ADMIN storageState만 저장. USER는 테스트마다 새 계정을 만들어 API로 로그인 (고유 사용자 원칙, 4-3)
+- [x] project별 `baseURL` (user 13000 / admin 13001 / BE 18080, `.env`로 변경)
+- [x] `locale: 'ko-KR'`, `timezoneId: 'Asia/Seoul'`
+- [x] 증거: 기본은 실패만 남김, `E2E_EVIDENCE=on`이면 전부 (0008)
+- [x] reporter: list + html + json + junit
+- [x] setup project에서 health 대기, reset·seed 연결
 
-### 4-2. 공통 fixture → `fixtures/`
-- [ ] **console 감시**: `console`(error), `pageerror` 수집
-- [ ] **network 감시**: `requestfailed`, 응답 status ≥ 400 수집
-- [ ] 수집 결과를 `testInfo.attach`로 첨부, **allowlist 밖이면 실패** (allowlist 파일에 항목마다 사유 기록)
-- [ ] `dialog` 핸들러 (alert/confirm 메시지 기록)
+### 4-2. 공통 fixture → `support/fixtures.ts`
+- [x] **console 감시**: `console`(error), `pageerror` 수집
+- [x] **network 감시**: `requestfailed`, 응답 status ≥ 400 수집
+- [x] 수집 결과를 `testInfo.attach`로 첨부, **allowlist 밖이면 실패** (`support/allowlist.ts` 4건, 항목마다 사유)
+- [x] `dialog` 핸들러 (alert/confirm 메시지 기록)
 
 ### 4-3. 데이터 fixture
-- [ ] 테스트마다 **고유한 사용자** 생성 (전화번호 충돌 방지: worker index, 타임스탬프 등)
-- [ ] UI로 검증하지 않을 전제 조건은 API/SQL로 빠르게 준비 (예: "승인된 원서가 있는 사용자")
-- [ ] 공유 데이터(ADMIN 계정, 공지 등)는 **읽기 전용**으로만 사용
+- [x] 테스트마다 **고유한 사용자** 생성 (`uniquePhone()`)
+- [x] UI로 검증하지 않을 전제 조건은 API/SQL로 빠르게 준비 (`applicantWithForm(stage)`)
+- [x] 공유 데이터는 ADMIN 계정뿐이고 읽기 전용. 공지·FAQ 등은 테스트가 만들고 지움
 
 ### 4-4. 세션 주의점
-- [ ] localhost 쿠키는 **포트를 구분하지 않음** → user와 admin 세션이 섞이지 않게 context 분리
-- [ ] 로그인 rate limit → storageState 재사용
+- [x] localhost 쿠키는 **포트를 구분하지 않음** → context 분리 (`storageState: {cookies:[],origins:[]}`), 섞였을 때의 증상은 ISSUE-007
+- [x] 로그인 rate limit → storageState 재사용 (ADMIN, 1차 발표 단계 계정별)
 
 **완료 기준**
-- smoke 테스트 1개(메인 진입)가 desktop / mobile 모두 통과
-- 일부러 console error나 404를 만들었을 때 감시 fixture가 테스트를 실패시킨다
-- 실패한 테스트에 trace / 스크린샷 / 수집 로그가 첨부된다
+- [x] smoke 테스트(메인 진입)가 desktop / mobile 모두 통과 (U-NAV-01, M-01)
+- [x] 일부러 console error나 404를 만들었을 때 감시 fixture가 테스트를 실패시킨다 → `docs/evidence/self-check/`
+- [x] 실패한 테스트에 trace / 스크린샷 / 수집 로그가 첨부된다 → 같은 기록
 
 ---
 
 ## Step 5. 테스트 작성 (3~5일, 우선순위 순)
 
 > **완료 기록**: 185개. 커버리지는 `docs/coverage.md`, 미자동화 범위와 이유는 `docs/REPORT.md` 11장.
+>
+> | 계획 | 이행 | 하지 못한 것 (REPORT 11장에 기록) |
+> |---|---|---|
+> | 1. 핵심 흐름 | 가입 → 로그인 → 원서 → 초안 → 최종 제출 → 승인 → 일정 변경 → 1차 결과 (구간별) | 최종 결과, 입학 등록 |
+> | 2. 권한 매트릭스 | API 54건 + 화면 직접 URL + USER로 admin 로그인 | - |
+> | 3. 입력 검증 | 가입·비밀번호 규칙, 틀린 인증번호, 원서 1~3단계, 사진 2MB·형식, FE 우회 8종 | 인증번호 만료, 원서 4~6단계 경계값, 서류 10MB 초과 |
+> | 4. 빈/로딩/실패 | 공지 0건, 입학 등록 빈 목록, 지연, 500, 오프라인, 일정 없음 | FAQ·설명회·관리자 원서 목록 0건 |
+> | 5. 탐색 | 새로고침, 뒤로·앞으로, 없는 id, 잘못된 경로, 작성 중 새로고침 | - |
+> | 6. 세션 | access 만료 재발급(R-09), 로그아웃 후 뒤로, 다른 탭 로그아웃(R-10) | refresh 만료 시 화면 처리 (API 거부만 확인) |
+> | 7. 예외 | 연타 요청 수 세기, 로그인·인증번호 rate limit, 동시 제출 | - |
+> | 8. admin CRUD | 공지 작성·수정·삭제, FAQ 작성·삭제, 설명회 생성·신청 → user 반영, 엑셀·PDF 다운로드, 문자 화면 | FAQ 수정, 공지 첨부 파일 (설명회 수정·삭제는 FE에 화면이 없음, BE 전용 API) |
+> | 9. 모바일 | Pixel 7 3화면, 원서 차단 안내, 390px 좁은 화면 | - |
+> | 10. 접근성 | axe, 키보드 로그인, 포커스 표시, label | 키보드만으로 원서 한 단계 완료 |
 
 > 각 테스트 이름은 커버리지 표의 행과 연결되게 짓기 (예: `[U-FORM-03] 성적입력 단계 필수값 누락 시 다음 단계로 못 넘어감`)
 
@@ -317,15 +330,15 @@ E2E/
 
 **목표**: "반복 실행 안정성과 테스트 간 순서 의존성" 요구를 **증거로** 보여줍니다.
 
-- [ ] 같은 스위트를 여러 번 반복 실행 (`--repeat-each`)
-- [ ] worker 수를 바꿔 실행 (1개 vs 여러 개)
-- [ ] 실행 순서를 바꿔 실행 (파일 단위 분할 실행, 역순 등 방법을 직접 찾아보기)
-- [ ] flaky 테스트를 실패로 취급하는 옵션 조사
-- [ ] reset 후 재실행해도 결과가 같은지
-- [ ] 결과를 `docs/evidence/stability.md`에 표로 (실행 조건 / 통과 / 실패 / flaky)
-- [ ] flaky를 발견하면 원인 분류: 테스트 코드 문제 vs 제품 문제(→ issue)
+- [x] 같은 스위트를 여러 번 반복 실행 (전체 ×3, P1 `--repeat-each=3`)
+- [x] worker 수를 바꿔 실행 (1 / 4 / 6)
+- [x] 실행 순서를 바꿔 실행 (파일 목록 역순, workers=1)
+- [x] flaky 테스트를 실패로 취급하는 옵션 조사 (`retries: 0`, `--fail-on-flaky-tests`)
+- [x] reset 후 재실행해도 결과가 같은지 (전체 ×3 모두 globalSetup 리셋 후 실행)
+- [x] 결과를 `docs/evidence/stability.md`에 표로 (1차·2차)
+- [x] 원인 분류: 1차 예상 밖 실패 2건 → 테스트 코드 타이밍 1건(수정), R-10 15분 멈춤 1건(원인 미확정)
 
-**완료 기준**: 위 조건에서 결과가 일관되고 그 실행 기록이 남아 있다
+**완료 기준**: [x] 2차 7회 모두 예상 밖 실패 0, flaky 0 (1차의 2건은 그대로 기록)
 
 ---
 
@@ -333,10 +346,10 @@ E2E/
 
 > **기록**: 워크플로 파일만 작성. GitHub 에서 실행하지 않았음 (보고서에 명시).
 
-- [ ] GitHub Actions: checkout → (BE/FE 고정 커밋 준비) → compose 기동 → 테스트 → 리포트
-- [ ] artifact 업로드: `playwright-report/`, `test-results/`(trace, 영상), 컨테이너 로그
-- [ ] 비밀값이 필요하다면 secrets로 (레포에 키 커밋 금지)
-- [ ] 실행 링크를 보고서의 "전체 실행 결과" 증거로 사용
+- [x] GitHub Actions: checkout → compose 기동(이미지 안에서 고정 커밋 빌드) → 테스트 → 리포트 (작성만)
+- [x] artifact 업로드: `playwright-report/`, `test-results/`, 컨테이너 로그 (작성만)
+- [x] 비밀값: 필요 없음 (모든 값이 로컬 테스트용)
+- [ ] 실행 링크를 보고서의 "전체 실행 결과" 증거로 사용 → **미실행**이라 로컬 실행 결과(`docs/evidence/run-2026-11-22/`)로 대신함
 
 ---
 
@@ -376,4 +389,4 @@ E2E/
 | Minor | 부가 기능 오류, 표시 문제 |
 | Trivial | 문구, 사소한 UI |
 
-**완료 기준**: TASK.md "제출 전 체크" 8개 항목에 모두 체크할 수 있고 각 항목에 근거가 되는 링크가 있다
+**완료 기준**: [x] TASK.md "제출 전 체크" 8개 항목에 모두 체크할 수 있고 각 항목에 근거가 되는 링크가 있다 → `docs/REPORT.md` 13장

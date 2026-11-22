@@ -35,3 +35,8 @@
 | workers-6 | workers=6 | 185 | 0 | 0 | 0 | 88 |
 | repeat-3 | P1 프로젝트(user/admin/api/resilience) --repeat-each=3 | 432 | 0 | 0 | 0 | 116 |
 | reverse-order | user/admin/api 파일 목록을 역순으로, workers=1 | 135 | 0 | 0 | 0 | 62 |
+
+## flaky를 실패로 취급하는 방법
+- `retries: 0`으로 두었습니다. Playwright는 재시도에서 통과한 테스트만 flaky로 분류하므로, 재시도가 없으면 흔들리는 테스트가 flaky로 숨지 않고 그대로 실패로 나옵니다.
+- 재시도를 켜야 하는 환경(예: CI)에서는 `--fail-on-flaky-tests` 옵션(설정 파일에서는 `failOnFlakyTests`)을 쓰면 flaky가 하나라도 있을 때 실행 전체가 실패합니다. 이 옵션은 Playwright 1.64 `--help`에서 확인했고, 이번 실행에서는 쓰지 않았습니다.
+- 리셋을 두 번 연속 실행해도 같은 상태가 되는지는 [self-check/README.md](self-check/README.md)에 따로 기록했습니다.

@@ -23,7 +23,7 @@ npx playwright install chromium
 cp .env.example .env          # 포트를 바꿀 때만 수정합니다 (기본값은 1xxxx)
 
 npm run e2e:up                # 첫 실행은 BE·FE 이미지 빌드 (이 PC에서 3분 20초), 이후는 약 25초
-npm run e2e                   # 전체 183개, 약 1분 30초
+npm run e2e                   # 전체 185개, 약 1분 30초
 npm run e2e:report            # HTML 리포트 (trace, 영상, 스크린샷)
 npm run e2e:down              # 종료. 데이터는 남지 않습니다
 ```
