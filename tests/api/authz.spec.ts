@@ -1,7 +1,7 @@
 /**
  * 권한 매트릭스 (docs/analysis/api-matrix.md "권한 테스트 우선순위")
  * SecurityConfig 가 anyRequest().permitAll() 이라 @AuthenticationPrincipal(authority=...) 가 유일한 관문.
- * -> 엔드포인트마다 비로그인 / 다른 역할로 호출했을 때 거부되는지 직접 확인한다.
+ * 그래서 엔드포인트마다 비로그인 / 다른 역할로 호출했을 때 거부되는지 직접 확인한다.
  */
 import { test, expect, APIRequestContext } from '@playwright/test';
 import { adminApi, applicantWithForm, beContext, loginApi, newAccount, signupApi } from '../../support/api';
@@ -47,7 +47,7 @@ const call = (ctx: APIRequestContext, ep: Ep) => ctx[ep.method](ep.path, ep.data
 
 test.describe('비로그인', () => {
   for (const ep of [...ADMIN_ONLY, ...USER_ONLY]) {
-    test(`[${ep.id}] 비로그인 ${ep.method.toUpperCase()} ${ep.path} -> 401`, async () => {
+    test(`[${ep.id}] 비로그인 ${ep.method.toUpperCase()} ${ep.path}: 401`, async () => {
       const anon = await beContext();
       const res = await call(anon, ep);
       expect(res.status(), await res.text()).toBe(401);
@@ -63,7 +63,7 @@ test.describe('USER 로 ADMIN API', () => {
   });
   test.afterAll(async () => user.dispose());
   for (const ep of ADMIN_ONLY) {
-    test(`[${ep.id}] USER ${ep.method.toUpperCase()} ${ep.path} -> 403`, async () => {
+    test(`[${ep.id}] USER ${ep.method.toUpperCase()} ${ep.path}: 403`, async () => {
       const res = await call(user, ep);
       expect(res.status(), await res.text()).toBe(403);
     });
@@ -72,7 +72,7 @@ test.describe('USER 로 ADMIN API', () => {
 
 test.describe('ADMIN 으로 USER API', () => {
   for (const ep of USER_ONLY) {
-    test(`[${ep.id}] ADMIN ${ep.method.toUpperCase()} ${ep.path} -> 403 (USER 전용)`, async () => {
+    test(`[${ep.id}] ADMIN ${ep.method.toUpperCase()} ${ep.path}: 403 (USER 전용)`, async () => {
       const admin = await adminApi();
       const res = await call(admin, ep);
       expect(res.status(), await res.text()).toBe(403);
@@ -81,7 +81,7 @@ test.describe('ADMIN 으로 USER API', () => {
   }
 });
 
-test('[A-FORM-15] 다른 지원자의 원서 상세 GET /forms/{id} -> 거부 (본인·ADMIN 만)', async () => {
+test('[A-FORM-15] 다른 지원자의 원서 상세 GET /forms/{id}는 거부 (본인·ADMIN만)', async () => {
   const victim = await applicantWithForm('SUBMITTED');
   const attacker = await loginApi(await signupApi(newAccount()));
   const res = await attacker.get(`/forms/${victim.formId}`);
@@ -94,7 +94,7 @@ test('[A-FORM-15] 다른 지원자의 원서 상세 GET /forms/{id} -> 거부 (�
   await owner.dispose();
 });
 
-test('[A-AUTH-02] 위조/만료 토큰 쿠키 -> 401, refreshToken 없이 PATCH /auth -> 거부', async () => {
+test('[A-AUTH-02] 위조/만료 토큰 쿠키는 401, refreshToken 없이 PATCH /auth는 거부', async () => {
   const ctx = await beContext();
   const forged = await ctx.get('/users', { headers: { Cookie: 'accessToken=eyJhbGciOiJIUzM4NCJ9.eyJ1dWlkIjoieCJ9.bad' } });
   expect([401, 403]).toContain(forged.status());

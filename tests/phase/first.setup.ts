@@ -1,6 +1,6 @@
 /**
- * P1(접수 중) -> P3(1차 발표) 전환. 실제 운영과 같은 경로를 탄다:
- *   관리자 API 로 일정 변경(PUT /admin/schedules/current) -> BE 스케줄러가 "1차 선발 시각" 에 선발 실행
+ * P1(접수 중)에서 P3(1차 발표)로 전환한다. 실제 운영과 같은 경로를 탄다.
+ *   관리자 API로 일정을 바꾸면(PUT /admin/schedules/current) BE 스케줄러가 "1차 선발 시각"에 선발을 실행
  * 그 사이(선발 후, 발표 전)에 ISSUE-011(발표 전 결과 조회) 을 확인한다.
  */
 import fs from 'fs';
@@ -20,7 +20,7 @@ let selectAt = 0;
 let data: Record<string, { phoneNumber: string; password: string; name: string; formId: number }> = {};
 
 setup('지원자 준비: 합격 예정(APPROVED) / 불합격 예정(APPROVED) / 미승인(FINAL_SUBMITTED)', async () => {
-  // 이전 반복 실행에서 남은 실행 기록이 있으면 같은 일정으로 선발이 다시 돌지 않는다 -> 지운다 (전제 조건 준비)
+  // 이전 반복 실행에서 남은 실행 기록이 있으면 같은 일정으로 선발이 다시 돌지 않으므로 지운다 (전제 조건 준비)
   await sql('DELETE FROM tbl_first_pass_selection_execution');
   // 접수 중이어야 원서를 낼 수 있으므로 먼저 P1 로 되돌린다 (반복 실행 대비)
   await putScheduleApi(presets.applying());
@@ -69,7 +69,7 @@ setup('[ISSUE-011] 1차 발표 "전" 에는 결과 API 가 합격 여부를 알�
 setup('P3 진입: 1차 발표 시각을 선발 시각으로 당김 + 불합격자 1명 지정', async () => {
   const now = Date.now();
   await putScheduleApi(timeline(selectAt, { formStart: now - 3 * time.D, formEnd: selectAt - 1 * time.MIN, select: selectAt }));
-  // 정원이 넉넉해 테스트 지원자는 모두 합격 -> 불합격 화면 검증을 위해 1명만 SQL 로 불합격 처리 (전제 조건)
+  // 정원이 넉넉해 테스트 지원자는 모두 합격한다. 불합격 화면 검증을 위해 1명만 SQL 로 불합격 처리 (전제 조건)
   await sql(`UPDATE tbl_form SET status = 'FIRST_FAILED' WHERE form_id = ANY($1)`, [[data.fail.formId, data.mobileFail.formId]]);
   fs.mkdirSync(env.authDir, { recursive: true });
   fs.writeFileSync(phaseFile, JSON.stringify(data, null, 2));

@@ -21,7 +21,7 @@ test.afterAll(async () => {
   await setScheduleSql(presets.applying());
 });
 
-test('[E-01] 접수 마감 후 원서 제출 API -> BE 가 기간 검증으로 거부', async () => {
+test('[E-01] 접수 마감 후 원서 제출 API는 BE가 기간 검증으로 거부', async () => {
   const acc = await signupApi(newAccount());
   const ctx = await loginApi(acc);
   const res = await ctx.post('/forms', { data: formPayload(acc) });
@@ -31,13 +31,13 @@ test('[E-01] 접수 마감 후 원서 제출 API -> BE 가 기간 검증으로 �
   await ctx.dispose();
 });
 
-test('[E-02] 접수 마감 후 /form 진입 -> 기간 안내가 나와야 함 (끝까지 작성한 뒤 거부되지 않게)', async ({ page, loggedIn }) => {
+test('[E-02] 접수 마감 후 /form에 들어가면 기간 안내가 나와야 함 (끝까지 작성한 뒤 거부되지 않게)', async ({ page, loggedIn }) => {
   test.fail(true, 'ISSUE-022: /form 의 기간 가드가 bypassPeriod: true(TODO) 로 꺼져 있어 기간 밖에도 작성 화면이 열림');
   await page.goto('/form');
   await expect(page.getByText('원서 접수 기간이 아닙니다')).toBeVisible({ timeout: 5000 });
 });
 
-test('[E-03] 점검 기간(PM): 모든 경로 -> /inspection, 점검이 끝나면 /inspection -> /', async ({ page }) => {
+test('[E-03] 점검 기간(PM): 모든 경로가 /inspection으로 가고, 점검이 끝나면 /inspection에서 /로 돌아감', async ({ page }) => {
   const now = Date.now();
   await setMaintenanceSql(kst(now - time.MIN), kst(now + time.H));
   for (const path of ['/', '/notice', '/form', '/login']) {
@@ -69,7 +69,7 @@ test('[E-05] 점검 안내 화면의 일시가 실제 점검 시각(월 포함)�
 });
 
 test('[E-04] 일정 없음(PX): 메인은 열리고, 일정이 필요한 화면은 오류 화면', async ({ page, guard }) => {
-  guard.allow({ kind: 'response', pattern: /GET .*\/api\/schedules\/current$/, status: 404, reason: 'active 일정 없음 -> SCHEDULE_NOT_FOUND (설계)' });
+  guard.allow({ kind: 'response', pattern: /GET .*\/api\/schedules\/current$/, status: 404, reason: 'active 일정이 없으면 SCHEDULE_NOT_FOUND (설계)' });
   guard.allow({ kind: 'pageerror', pattern: /Schedule/i, reason: 'ScheduleUnavailableError 를 오류 경계로 던지는 설계' });
   guard.allow({ kind: 'console', pattern: /Schedule|error boundary|Error/i, reason: '위 오류 경계 로그' });
   await deactivateScheduleSql();
@@ -89,7 +89,7 @@ test('[E-04] 일정 없음(PX): 메인은 열리고, 일정이 필요한 화면�
 
 test('[E-06] 증명사진 없이 제출된 1차 합격자가 있어도 수험표(개별·전체)는 생성되어야 함', async () => {
   test.fail(true, 'ISSUE-021: 사진 presigned URL 이 null 이면 Map.entry 에서 NPE -> 개별 수험표와 관리자 전체 수험표가 500');
-  // 전제 조건: BE 는 사진 없이도 원서 제출을 받는다 (FE 만 막음) -> API 로 그런 원서를 만든다
+  // 전제 조건: BE는 사진 없이도 원서 제출을 받는다 (FE만 막음). 그래서 API로 그런 원서를 만든다
   await setScheduleSql(presets.applying());
   const { account, formId } = await applicantWithForm('APPROVED', newAccount('사진없'), {}, { photo: false });
   await sql(`UPDATE tbl_form SET status = 'FIRST_PASSED' WHERE form_id = $1`, [formId]);

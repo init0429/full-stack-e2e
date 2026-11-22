@@ -9,10 +9,10 @@ import { adminApi, applicantWithForm, formStatus, loginBrowser, newAccount } fro
 import { smsOutbox } from '../../support/infra';
 import { adminStorageState, env } from '../../support/env';
 
-/** 지원자 사이트용 별도 컨텍스트 (ADMIN 쿠키가 섞이지 않게 — localhost 쿠키는 포트를 구분하지 않음, ISSUE-007) */
+/** 지원자 사이트용 별도 컨텍스트 (ADMIN 쿠키가 섞이지 않게. localhost 쿠키는 포트를 구분하지 않음, ISSUE-007) */
 async function userSite(browser: Browser): Promise<BrowserContext> {
-  // 주의: Playwright 는 browser.newContext() 에도 프로젝트 옵션(ADMIN storageState)을 적용한다 -> 명시적으로 비운다.
-  // (비우지 않으면 ADMIN 쿠키로 지원자 사이트에 접속해 /api/forms/status 가 403 — ISSUE-007 의 실제 증상)
+  // 주의: Playwright 는 browser.newContext() 에도 프로젝트 옵션(ADMIN storageState)을 적용하므로 명시적으로 비운다.
+  // (비우지 않으면 ADMIN 쿠키로 지원자 사이트에 접속해 /api/forms/status가 403이 된다. ISSUE-007의 실제 증상)
   return browser.newContext({ baseURL: env.userUrl, timezoneId: 'Asia/Seoul', locale: 'ko-KR', storageState: { cookies: [], origins: [] } });
 }
 
@@ -26,7 +26,7 @@ test.describe('원서 관리', () => {
     const { account, formId } = await applicantWithForm('FINAL_SUBMITTED', newAccount('박목록'), {
       education: { ...base.education, schoolName: school },
     });
-    const admin = await adminApi(); // 수험번호는 DB 에 암호화되어 저장됨 -> API 로 조회
+    const admin = await adminApi(); // 수험번호는 DB에 암호화되어 저장되므로 API로 조회
     const examinationNumber = (await (await admin.get(`/forms/${formId}`)).json()).data.examinationNumber;
     await admin.dispose();
     await page.goto('/form');
@@ -48,7 +48,7 @@ test.describe('원서 관리', () => {
     ['반려', 'REJECTED', '반려됨'],
     ['확인 중', 'RECEIVED', '확인중'],
   ] as const) {
-    test(`[A-FORM-UI-02] 최종 접수 상태 변경 "${label}" -> DB ${expected} -> 지원자 원서 관리 화면에 "${userText}"`, async ({ page, browser, guard }) => {
+    test(`[A-FORM-UI-02] 최종 접수 상태 "${label}" 선택 시 DB ${expected}, 지원자 원서 관리 화면에 "${userText}"`, async ({ page, browser, guard }) => {
       const { account, formId } = await applicantWithForm('FINAL_SUBMITTED');
       await page.goto(`/form/${formId}`);
       await page.getByRole('button', { name: '최종 접수 상태 변경' }).click();
@@ -71,8 +71,8 @@ test.describe('원서 관리', () => {
 
   test('[A-FORM-UI-03] 엑셀 내보내기: 원서 목록 xlsx 다운로드 (파일 형식 확인)', async ({ page }) => {
     await applicantWithForm('SUBMITTED');
-    // 엑셀 데이터는 화면이 미리 받아 둔다(useQuery) — 언제 요청되는지에 기대지 않도록 화면 진입 전부터 응답을 기다린다.
-    // (처음에는 항목 선택 직전에 기다렸는데, 서버가 한가한 역순·직렬 실행에서 응답이 그보다 먼저 와서 실패했다 → stability.md)
+    // 엑셀 데이터는 화면이 미리 받아 둔다(useQuery). 언제 요청되는지에 기대지 않도록 화면 진입 전부터 응답을 기다린다.
+    // (처음에는 항목 선택 직전에 기다렸는데, 서버가 한가한 역순·직렬 실행에서 응답이 그보다 먼저 와서 실패했다. stability.md 참고)
     // 다 받기 전에 누르면 아무 반응이 없는 문제는 ISSUE-014 / [R-05] 가 따로 검증한다.
     const xlsx = page.waitForResponse((r) => r.url().includes('/api/admin/forms/xlsx/result'), { timeout: 45_000 });
     await page.goto('/form');
@@ -87,14 +87,14 @@ test.describe('원서 관리', () => {
     expect(download.suggestedFilename()).toBe('전체 내보내기.xlsx');
     const file = test.info().outputPath(download.suggestedFilename() || 'export.xlsx');
     await download.saveAs(file);
-    // xlsx = zip -> 'PK' 시그니처
+    // xlsx는 zip 형식이라 'PK' 시그니처로 시작
     expect(fs.readFileSync(file).subarray(0, 2).toString()).toBe('PK');
     test.info().annotations.push({ type: 'download', description: download.suggestedFilename() });
   });
 });
 
-test.describe('공지사항 / FAQ / 설명회 CRUD -> 지원자 사이트 반영', () => {
-  test('[A-NOTICE-UI-01] 공지 작성 -> 지원자 목록·상세 노출 -> 수정 -> 삭제 -> 지원자 화면에서 사라짐', async ({ page, browser, guard }) => {
+test.describe('공지사항 / FAQ / 설명회 CRUD와 지원자 사이트 반영', () => {
+  test('[A-NOTICE-UI-01] 공지 작성, 지원자 목록·상세 노출, 수정, 삭제 후 지원자 화면에서 사라짐', async ({ page, browser, guard }) => {
     const title = uniq('E2E 공지');
     await page.goto('/notice/create');
     await page.getByPlaceholder('제목을 입력해주세요').fill(title);
@@ -133,7 +133,7 @@ test.describe('공지사항 / FAQ / 설명회 CRUD -> 지원자 사이트 반영
     await ctx.close();
   });
 
-  test('[A-FAQ-UI-01] FAQ 작성(학교생활) -> 지원자 FAQ "학교 생활" 탭에 노출 -> 삭제', async ({ page, browser, guard }) => {
+  test('[A-FAQ-UI-01] FAQ 작성(학교생활) 후 지원자 FAQ "학교 생활" 탭에 노출, 삭제', async ({ page, browser, guard }) => {
     const title = uniq('E2E 질문');
     await page.goto('/faq/create');
     await page.getByPlaceholder('제목을 입력해주세요').fill(title);
@@ -159,7 +159,7 @@ test.describe('공지사항 / FAQ / 설명회 CRUD -> 지원자 사이트 반영
     await ctx.close();
   });
 
-  test('[A-FAIR-UI-01] 설명회 생성 -> 지원자 비로그인 신청 -> 확인 문자 수신 -> 관리자 신청자 목록·엑셀', async ({ page, browser, guard }) => {
+  test('[A-FAIR-UI-01] 설명회 생성, 지원자 비로그인 신청, 확인 문자 수신, 관리자 신청자 목록·엑셀', async ({ page, browser, guard }) => {
     test.setTimeout(90_000);
     const place = uniq('E2E강당').slice(0, 25);
     const d = new Date(Date.now() + 9 * 3600_000);
@@ -199,7 +199,7 @@ test.describe('공지사항 / FAQ / 설명회 CRUD -> 지원자 사이트 반영
     await expect.poll(async () => (await smsOutbox(phone)).length).toBeGreaterThan(0);
     await ctx.close();
 
-    // 관리자: 신청자 목록 + 엑셀 (엑셀 데이터는 상세 진입 시 미리 받음 -> 받은 뒤에 클릭, ISSUE-014)
+    // 관리자: 신청자 목록 + 엑셀 (엑셀 데이터는 상세 진입 시 미리 받으므로 받은 뒤에 클릭, ISSUE-014)
     await page.goto('/fair');
     const exported = page.waitForResponse((r) => /\/api\/admin\/fairs\/\d+\/export$/.test(r.url()), { timeout: 45_000 });
     await page.getByText(place).first().click();
@@ -215,7 +215,7 @@ test.describe('공지사항 / FAQ / 설명회 CRUD -> 지원자 사이트 반영
 });
 
 test.describe('단체 문자 / 분석 / 일정 / 입학 등록원', () => {
-  test('[A-MSG-UI-01] "원서 승인 완료자" 단체 문자 발송 -> 승인된 지원자에게만 문자 도착', async ({ page }) => {
+  test('[A-MSG-UI-01] "원서 승인 완료자" 단체 문자를 보내면 승인된 지원자에게만 도착', async ({ page }) => {
     const approved = await applicantWithForm('APPROVED');
     const notApproved = await applicantWithForm('SUBMITTED');
     const title = uniq('E2E 안내');
@@ -264,7 +264,7 @@ test.describe('단체 문자 / 분석 / 일정 / 입학 등록원', () => {
 test.describe('관리자 권한 / 세션', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('[A-AUTH-UI-01] 비로그인으로 보호 경로 직접 접근 -> 로그인 화면(/)으로', async ({ page }) => {
+  test('[A-AUTH-UI-01] 비로그인으로 보호 경로에 직접 접근하면 로그인 화면(/)으로', async ({ page }) => {
     for (const path of ['/form', '/notice', '/schedule', '/message']) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/$/);
@@ -272,7 +272,7 @@ test.describe('관리자 권한 / 세션', () => {
     }
   });
 
-  test('[A-AUTH-UI-02] USER 계정으로 관리자 로그인 -> "어드민 권한이 없습니다."', async ({ page, applicant }) => {
+  test('[A-AUTH-UI-02] USER 계정으로 관리자 로그인 시 "어드민 권한이 없습니다."', async ({ page, applicant }) => {
     await page.goto('/');
     await page.getByPlaceholder('전화번호를 입력해주세요.').fill(applicant.phoneNumber);
     await page.getByPlaceholder('비밀번호를 입력해주세요.').fill(applicant.password);
@@ -281,15 +281,15 @@ test.describe('관리자 권한 / 세션', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('[A-AUTH-UI-03] USER 세션 쿠키로 관리자 /form 접근 -> 화면에 들어가면 안 됨', async ({ page, applicant, guard }) => {
+  test('[A-AUTH-UI-03] USER 세션 쿠키로는 관리자 /form 화면에 들어가면 안 됨', async ({ page, applicant, guard }) => {
     test.fail(true, 'ISSUE-006: middleware 가 쿠키 존재·만료만 보고 역할을 확인하지 않아 관리자 화면 틀이 열림 (데이터는 BE 403)');
-    guard.allow({ kind: 'response', pattern: /\/api\/admin\//, status: 403, reason: 'USER 세션으로 관리자 API 호출 -> BE 403 (BE 는 정상 방어)' });
+    guard.allow({ kind: 'response', pattern: /\/api\/admin\//, status: 403, reason: 'USER 세션으로 관리자 API를 호출하면 BE가 403 (BE는 정상 방어)' });
     await loginBrowser(page.context(), applicant); // user 앱에서 로그인한 쿠키 = localhost 전체에 유효
     await page.goto('/form');
     await expect(page).toHaveURL(/\/$/, { timeout: 5000 });
   });
 
-  test('[A-AUTH-UI-04] 관리자 로그아웃 -> 보호 경로 접근 불가', async ({ page }) => {
+  test('[A-AUTH-UI-04] 관리자 로그아웃 후 보호 경로 접근 불가', async ({ page }) => {
     const extra = await (await import('../../support/api')).createAdmin();
     await page.goto('/');
     await page.getByPlaceholder('전화번호를 입력해주세요.').fill(extra.phoneNumber);

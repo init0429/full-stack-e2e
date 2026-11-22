@@ -6,8 +6,8 @@
 #
 # 1) localstack:latest(2026.x)는 LOCALSTACK_AUTH_TOKEN 없이 종료됨(exit 55).
 #    토큰 없이 동작하는 마지막 확인 버전 4.4로 고정.
-# 2) 버킷 CORS 추가(s3-cors.sh) -> 브라우저의 presigned PUT 허용
-# 3) healthcheck 추가 -> 사람이 "떴는지" 눈으로 확인하지 않아도 되게.
+# 2) 버킷 CORS 추가(s3-cors.sh): 브라우저의 presigned PUT 허용
+# 3) healthcheck 추가: 사람이 떴는지 눈으로 확인하지 않아도 되게.
 services:
   mysql:
     healthcheck:

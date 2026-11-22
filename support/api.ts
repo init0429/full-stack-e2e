@@ -117,7 +117,7 @@ export type FormStatus =
   | 'SUBMITTED' | 'FINAL_SUBMITTED' | 'APPROVED' | 'REJECTED' | 'RECEIVED'
   | 'FIRST_PASSED' | 'FIRST_FAILED' | 'PASSED' | 'FAILED' | 'NO_SHOW' | 'ENTERED';
 
-/** 증명사진 업로드 (FE 와 같은 경로: presigned URL 발급 -> S3 에 직접 PUT) */
+/** 증명사진 업로드 (FE와 같은 경로: presigned URL을 받아 S3에 직접 PUT) */
 export async function uploadPhotoApi(ctx: APIRequestContext) {
   const photo = fs.readFileSync(path.resolve(__dirname, 'files/photo.png'));
   const res = await ctx.post('/forms/identification-picture', {
@@ -130,7 +130,7 @@ export async function uploadPhotoApi(ctx: APIRequestContext) {
 }
 
 /**
- * 가입 -> 로그인 -> (증명사진) -> 원서 제출까지. stage 에 따라 최종 제출/승인까지 진행.
+ * 가입, 로그인, (증명사진), 원서 제출까지 진행하고 stage에 따라 최종 제출/승인까지 간다.
  * photo=false 는 "사진 없이 API 로 제출된 원서" 를 일부러 만들 때만 (ISSUE-021)
  */
 export async function applicantWithForm(
@@ -198,7 +198,7 @@ export async function userUuid(ctx: APIRequestContext | BrowserContext): Promise
   return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).uuid;
 }
 
-/** USER 로 가입시킨 뒤 그 계정만 SQL 로 ADMIN 승격 (ADMIN 을 만드는 API 가 없음 -> docs/decisions/0007) */
+/** USER 로 가입시킨 뒤 그 계정만 SQL 로 ADMIN 승격 (ADMIN을 만드는 API가 없음, docs/decisions/0007) */
 export async function createAdmin(account: Account = newAccount('관리자')): Promise<Account> {
   await signupApi(account);
   const ctx = await loginApi(account);

@@ -6,7 +6,7 @@
  *    - allowlist(사유가 적힌 예외 목록) 밖의 항목이 하나라도 있으면 테스트 실패
  *    - 테스트가 일부러 일으키는 오류는 guard.allow(...) 로 그 테스트에서만 허용
  * 2) dialog: alert/confirm 은 기록 후 수락 (기록은 observed.json 에 포함)
- * 3) applicant: 테스트마다 새로 가입한 지원자 (전화번호 고유 -> 테스트 간 독립, rate limit 간섭 없음)
+ * 3) applicant: 테스트마다 새로 가입한 지원자 (전화번호가 고유해서 테스트끼리 독립, rate limit 간섭 없음)
  */
 import { BrowserContext, test as base, expect } from '@playwright/test';
 import { Account, loginBrowser, newAccount, signupApi } from './api';

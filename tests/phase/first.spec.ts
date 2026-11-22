@@ -1,8 +1,8 @@
 /**
  * P3 1차 발표 기간 (phase-first-setup 이 만든 지원자 3명 사용)
- *  pass    : APPROVED -> 스케줄러 선발 -> FIRST_PASSED
+ *  pass    : APPROVED 상태에서 스케줄러가 선발해 FIRST_PASSED
  *  fail    : FIRST_FAILED (전제 조건으로 지정)
- *  pending : FINAL_SUBMITTED (승인 안 됨 -> 선발 대상 아님)
+ *  pending : FINAL_SUBMITTED (승인되지 않아 선발 대상 아님)
  */
 import fs from 'fs';
 import { Browser } from '@playwright/test';
@@ -23,7 +23,7 @@ async function as(browser: Browser, who: Who, timezoneId = 'Asia/Seoul') {
   return { ctx, page: await ctx.newPage() };
 }
 
-test('[P3-01] 1차 합격자: 메인 "1차 합격자 발표" -> 결과 확인 -> 합격 문구 -> 수험표 PDF 출력', async ({ browser, guard }) => {
+test('[P3-01] 1차 합격자: 메인 "1차 합격자 발표"에서 결과 확인, 합격 문구, 수험표 PDF 출력', async ({ browser, guard }) => {
   const { ctx, page } = await as(browser, 'pass');
   guard.watch(ctx);
   await page.goto('/');
@@ -77,7 +77,7 @@ test('[P3-04] 승인되지 않은 원서: 결과 화면과 원서 관리 화면�
   expect(managementSaysWaiting && resultSaysFailed).toBeFalsy();
 });
 
-test('[P3-05] 1차 결과가 나온 지원자가 /form 진입 -> 작성 화면이 아니라 제출 완료/결과 안내', async ({ browser, guard }) => {
+test('[P3-05] 1차 결과가 나온 지원자가 /form에 들어가면 작성 화면이 아니라 제출 완료/결과 안내', async ({ browser, guard }) => {
   test.fail(true, 'ISSUE-019: FormStatusManager 가 FIRST_* 이후 상태를 매핑하지 않아 빈 원서 작성 1단계가 다시 열림');
   const { ctx, page } = await as(browser, 'pass');
   guard.watch(ctx);

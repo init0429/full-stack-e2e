@@ -85,7 +85,7 @@ let last = 0;
 /**
  * 테스트마다 겹치지 않는 휴대전화 번호 (010 + 8자리).
  * - 시간(ms) 기반 + 같은 프로세스 안에서는 단조 증가 + 마지막 자리는 worker 번호
- * - rate limit 이 전화번호 단위라서 테스트끼리 번호를 공유하면 서로 영향을 준다 -> 반드시 고유
+ * - rate limit 이 전화번호 단위라서 테스트끼리 번호를 공유하면 서로 영향을 준다. 그래서 반드시 고유해야 함
  */
 export function uniquePhone(): string {
   const worker = Number(process.env.TEST_PARALLEL_INDEX || 0) % 10;

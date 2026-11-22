@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// docs/evidence/stability/*.json -> markdown 표 (docs/evidence/stability.md 에 붙여 넣는 용도)
+// docs/evidence/stability/*.json을 markdown 표로 만든다 (docs/evidence/stability.md에 붙여 넣는 용도)
 const fs = require('fs');
 const dir = process.argv[2] || 'docs/evidence/stability';
 const desc = {

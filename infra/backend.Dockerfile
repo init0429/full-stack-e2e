@@ -2,8 +2,8 @@
 # marubase(Backend) 를 고정 커밋에서 빌드한다 (docs/decisions/0003: "Docker 이미지 빌드 시 clone").
 #
 # Backend/Dockerfile.dev 를 쓰지 않는 이유 (docs/decisions/0005):
-#  - openjdk:17 기반인데 build.gradle 의 toolchain 은 Java 21 -> 컨테이너 안에 JDK 21 이 없다
-#  - bootJar 가 asciidoctor -> test 에 의존 -> 이미지 빌드 중에 BE 단위 테스트 전체가 돈다
+#  - openjdk:17 기반인데 build.gradle 의 toolchain 은 Java 21 이라 컨테이너 안에 JDK 21 이 없다
+#  - bootJar 가 asciidoctor 와 test 에 의존해서 이미지 빌드 중에 BE 단위 테스트 전체가 돈다
 #  - -Dspring.profiles.active=dev 고정
 FROM eclipse-temurin:21-jdk AS build
 ARG BACKEND_REPO=https://github.com/Bamdoliro/marubase.git

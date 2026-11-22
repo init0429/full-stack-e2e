@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Playwright JSON 결과 -> 사람이 읽는 요약(markdown).
+ * Playwright JSON 결과를 사람이 읽는 요약(markdown)으로 바꾼다.
  *   node scripts/summarize.js test-results/results.json > docs/evidence/run-XXXX/summary.md
  * - 프로젝트별 통과/실패/알려진 버그(test.fail) 수
  * - 알려진 버그 목록(ISSUE 번호) / 예상 밖 실패 목록

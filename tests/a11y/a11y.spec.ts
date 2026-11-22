@@ -1,7 +1,7 @@
 /**
  * 기본 접근성: axe 자동 검사(WCAG 2.1 A/AA) + 키보드 조작 + label 연결
  * - axe 위반은 페이지별·심각도별로 집계해 첨부 (docs/evidence/a11y-summary.md 로 정리)
- * - critical 위반이 있으면 실패 -> 알려진 위반은 ISSUE-008/015 로 연결하고 test.fail
+ * - critical 위반이 있으면 실패. 알려진 위반은 ISSUE-008/015로 연결하고 test.fail
  */
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '../../support/fixtures';
@@ -24,7 +24,7 @@ for (const path of userPages) {
   });
 }
 
-test('[ACC-02] 키보드만으로 로그인: Tab 으로 전화번호 -> 비밀번호 이동, Enter 로 제출', async ({ page, applicant }) => {
+test('[ACC-02] 키보드만으로 로그인: Tab으로 전화번호에서 비밀번호로 이동, Enter로 제출', async ({ page, applicant }) => {
   await page.goto('/login');
   const phone = page.getByPlaceholder('전화번호를 입력해주세요.');
   await phone.focus();

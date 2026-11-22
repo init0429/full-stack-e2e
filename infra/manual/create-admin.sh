@@ -3,7 +3,7 @@
 #
 # 회원가입 API 는 항상 USER 로 저장한다(SignUpUserUseCase). ADMIN 을 만드는 API 는 없다.
 # 이름·전화번호는 Jasypt 로 암호화되어 저장되므로 SQL INSERT 로 직접 만들기도 어렵다(키/salt 로 같은 암호문을 만들어야 함).
-# -> "API 로 USER 가입 -> 방금 생긴 행만 SQL 로 ADMIN 승격" 방식.
+# 그래서 API로 USER 가입한 뒤 방금 생긴 행만 SQL로 ADMIN 승격하는 방식.
 #
 # 전제: BE(:8080), sms-mock(:9999), postgres 컨테이너(maru.local.db) 가 떠 있음
 # 사용: infra/manual/create-admin.sh [전화번호] [비밀번호] [이름]

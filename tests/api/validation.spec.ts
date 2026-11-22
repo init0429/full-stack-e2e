@@ -6,7 +6,7 @@ import { applicantWithForm, beContext, formPayload, formsOfUser, loginApi, newAc
 import { latestCode, setSmsFailure, smsOutbox } from '../../support/infra';
 
 test.describe('회원가입 BE 검증', () => {
-  test('[A-USER-01] 인증 없이 바로 가입 -> 거부', async () => {
+  test('[A-USER-01] 인증 없이 바로 가입하면 거부', async () => {
     const ctx = await beContext();
     const acc = newAccount();
     const res = await ctx.post('/users', { data: acc });
@@ -20,7 +20,7 @@ test.describe('회원가입 BE 검증', () => {
     ['21자 초과', 'Abcdefgh1!Abcdefgh1!x'],
     ['특수문자 없음', 'Abcdefgh1'],
   ] as const) {
-    test(`[A-USER-01] 비밀번호 규칙 위반(${label}) -> 400`, async () => {
+    test(`[A-USER-01] 비밀번호 규칙 위반(${label})은 400`, async () => {
       const acc = { ...newAccount(), password };
       const ctx = await beContext();
       await ctx.post('/users/verification', { data: { phoneNumber: acc.phoneNumber, type: 'SIGNUP' } });
@@ -33,7 +33,7 @@ test.describe('회원가입 BE 검증', () => {
     });
   }
 
-  test('[A-USER-01] 같은 번호로 두 번 가입 -> 두 번째 거부', async () => {
+  test('[A-USER-01] 같은 번호로 두 번 가입하면 두 번째는 거부', async () => {
     const acc = await signupApi(newAccount());
     const ctx = await beContext();
     await ctx.post('/users/verification', { data: { phoneNumber: acc.phoneNumber, type: 'SIGNUP' } });
@@ -45,7 +45,7 @@ test.describe('회원가입 BE 검증', () => {
     await ctx.dispose();
   });
 
-  test('[A-USER-02] 인증번호 발송 rate limit: 같은 번호 4번째 -> 429', async () => {
+  test('[A-USER-02] 인증번호 발송 rate limit: 같은 번호 4번째는 429', async () => {
     const ctx = await beContext();
     const phone = newAccount().phoneNumber;
     const statuses: number[] = [];
@@ -86,7 +86,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
     ['전형 누락', (p) => ({ ...p, type: undefined })],
   ];
   for (const [label, mutate] of bad) {
-    test(`[A-FORM-01] ${label} -> 400, 원서 생성 안 됨`, async () => {
+    test(`[A-FORM-01] ${label}: 400, 원서 생성 안 됨`, async () => {
       const acc = await signupApi(newAccount());
       const ctx = await loginApi(acc);
       const res = await ctx.post('/forms', { data: mutate(formPayload(acc)) });
@@ -96,7 +96,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
     });
   }
 
-  test('[A-FORM-01] 이미 제출한 지원자가 다시 POST /forms -> 거부, 원서는 1개', async () => {
+  test('[A-FORM-01] 이미 제출한 지원자가 다시 POST /forms 하면 거부, 원서는 1개', async () => {
     const { account } = await applicantWithForm('SUBMITTED');
     const ctx = await loginApi(account);
     const res = await ctx.post('/forms', { data: formPayload(account) });
@@ -105,7 +105,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
     await ctx.dispose();
   });
 
-  test('[A-FORM-03] 최종 제출을 두 번 -> 두 번째 거부', async () => {
+  test('[A-FORM-03] 최종 제출을 두 번 하면 두 번째는 거부', async () => {
     const { account } = await applicantWithForm('FINAL_SUBMITTED');
     const ctx = await loginApi(account);
     const res = await ctx.patch('/forms');
@@ -113,7 +113,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
     await ctx.dispose();
   });
 
-  test('[A-FORM-02] REJECTED 가 아닌 원서 수정 PUT /forms -> 거부', async () => {
+  test('[A-FORM-02] REJECTED가 아닌 원서를 PUT /forms로 수정하면 거부', async () => {
     const { account } = await applicantWithForm('SUBMITTED');
     const ctx = await loginApi(account);
     const res = await ctx.put('/forms', { data: formPayload(account) });
@@ -122,7 +122,7 @@ test.describe('원서 BE 검증 (FE 우회)', () => {
   });
 });
 
-test('[A-FORM-01] 동시 원서 제출 5건 -> 모두 성공하고 수험번호가 겹치지 않아야 함', async () => {
+test('[A-FORM-01] 동시 원서 제출 5건: 모두 성공하고 수험번호가 겹치지 않아야 함', async () => {
   test.fail(true, 'ISSUE-013: 수험번호를 "최댓값+1" 로 잠금 없이 부여 -> 동시 제출 시 unique 위반으로 409');
   const accounts = await Promise.all(Array.from({ length: 5 }, () => signupApi(newAccount())));
   const contexts = await Promise.all(accounts.map((a) => loginApi(a)));

@@ -28,7 +28,7 @@ for (const { path, heading } of publicPages) {
 
 const loginRequired = ['/form', '/management', '/result/first', '/result/final', '/enrollment', '/withdrawal'];
 for (const path of loginRequired) {
-  test(`[U-NAV-02] 비로그인 보호 화면 직접 접근 -> "로그인 필요" 모달 -> 로그인 화면: ${path}`, async ({ page }) => {
+  test(`[U-NAV-02] 비로그인 보호 화면 직접 접근 시 "로그인 필요" 모달 후 로그인 화면: ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByText('로그인 필요').first()).toBeVisible();
     await page.getByRole('button', { name: '로그인 하러 가기' }).click();
@@ -42,7 +42,7 @@ const outOfPeriod = [
   { path: '/enrollment', title: '입학 등록 기간이 아닙니다' },
 ];
 for (const { path, title } of outOfPeriod) {
-  test(`[U-NAV-03] 로그인 + 기간 밖 화면 -> 기간 안내 모달 -> 확인 시 메인: ${path}`, async ({ page, loggedIn }) => {
+  test(`[U-NAV-03] 로그인 상태로 기간 밖 화면 접근 시 기간 안내 모달, 확인하면 메인: ${path}`, async ({ page, loggedIn }) => {
     await page.goto(path);
     await expect(page.getByText(title)).toBeVisible();
     await page.getByRole('button', { name: '확인', exact: true }).click();
@@ -57,7 +57,7 @@ test('[U-NAV-04] 로그인 + 접수 기간 안: /management 는 모달 없이 �
   await expect(page.getByText(/기간이 아닙니다|로그인 필요/)).toHaveCount(0);
 });
 
-test('[U-NAV-05] 헤더 내비게이션 클릭 -> 뒤로 -> 앞으로 이동 시 화면이 URL 과 일치', async ({ page }) => {
+test('[U-NAV-05] 헤더 내비게이션 클릭 후 뒤로·앞으로 이동해도 화면이 URL과 일치', async ({ page }) => {
   await page.goto('/');
   await page.getByText('공지사항').first().click();
   await expect(page).toHaveURL(/\/notice$/);
@@ -74,7 +74,7 @@ test('[U-NAV-05] 헤더 내비게이션 클릭 -> 뒤로 -> 앞으로 이동 시
   await expect(page).toHaveURL(/\/notice$/);
 });
 
-test('[U-NAV-06] 존재하지 않는 경로 -> 404 화면, "이전 페이지로 돌아가기"', async ({ page, guard }) => {
+test('[U-NAV-06] 존재하지 않는 경로는 404 화면, "이전 페이지로 돌아가기"', async ({ page, guard }) => {
   guard.allow({ kind: 'response', pattern: /GET .*\/does-not-exist$/, status: 404, reason: '일부러 없는 경로 접근' });
   await page.goto('/notice');
   const res = await page.goto('/does-not-exist');
@@ -84,13 +84,13 @@ test('[U-NAV-06] 존재하지 않는 경로 -> 404 화면, "이전 페이지로 
   await expect(page).toHaveURL(/\/notice$/);
 });
 
-test('[U-NAV-07] 점검 기간이 아닐 때 /inspection 직접 접근 -> 메인으로', async ({ page }) => {
+test('[U-NAV-07] 점검 기간이 아닐 때 /inspection에 직접 접근하면 메인으로', async ({ page }) => {
   await page.goto('/inspection');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByText('2027학년도 신입생 모집')).toBeVisible();
 });
 
-test('[U-NAV-08] 존재하지 않는 공지 id 직접 접근 -> "없는 공지" 안내가 나와야 함', async ({ page, guard }) => {
+test('[U-NAV-08] 존재하지 않는 공지 id로 직접 접근하면 "없는 공지" 안내가 나와야 함', async ({ page, guard }) => {
   test.fail(true, 'ISSUE-012: 없는 공지 id 에서 빈 제목과 "NaN년 NaN월 NaN일" 이 표시됨');
   guard.allow({ kind: 'response', pattern: /GET .*\/api\/notices\/999999$/, status: 404, reason: '일부러 없는 공지 id' });
   await page.goto('/notice/999999');

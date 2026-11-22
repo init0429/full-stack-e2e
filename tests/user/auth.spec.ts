@@ -10,7 +10,7 @@ import { latestCode, smsOutbox } from '../../support/infra';
 const PHONE = '- 없이 입력해주세요.';
 const PW = '비밀번호를 입력해주세요.';
 
-test('[U-AUTH-01] 회원가입: 인증번호 문자 수신 -> 인증 -> 약관 동의 -> 가입 -> 로그인 화면', async ({ page }) => {
+test('[U-AUTH-01] 회원가입: 인증번호 문자 수신, 인증, 약관 동의, 가입 후 로그인 화면', async ({ page }) => {
   const acc = newAccount('김가입');
   await page.goto('/signup');
   await page.getByPlaceholder('예) 홍길동').fill(acc.name);
@@ -53,14 +53,14 @@ test('[U-AUTH-02] 회원가입 입력 검증: 비밀번호 불일치 / 약관 �
   await page.getByRole('button', { name: '인증번호 확인' }).click();
   await expect(page.getByText('인증에 성공했습니다.')).toHaveCount(0);
 
-  // 비밀번호 불일치 -> 입력칸 오류 문구 + 제출 시 토스트
+  // 비밀번호가 다르면 입력칸 오류 문구, 제출하면 토스트
   await page.getByPlaceholder(PW).fill('Test1234!');
   await page.getByPlaceholder('비밀번호를 다시 입력해주세요.').fill('Test1234?');
   await expect(page.getByText('비밀번호가 일치하지 않습니다.')).toBeVisible();
   await page.getByRole('button', { name: '회원가입', exact: true }).last().click();
   await expect(page.getByText('비밀번호를 확인해주세요')).toBeVisible();
 
-  // 비밀번호 일치 + 약관 미동의 -> 토스트
+  // 비밀번호는 같고 약관에 동의하지 않으면 토스트
   await page.getByPlaceholder('비밀번호를 다시 입력해주세요.').fill('Test1234!');
   await page.getByRole('button', { name: '회원가입', exact: true }).last().click();
   await expect(page.getByText('이용약관 동의를 해주세요.')).toBeVisible();
@@ -76,7 +76,7 @@ test('[U-AUTH-03] 회원가입 입력 제한: 이름은 한글만, 전화번호�
   await expect(page.getByText('올바른 전화번호를 입력해주세요.')).toBeVisible();
 });
 
-test('[U-AUTH-04] 로그인 성공 -> 메인, 헤더에 이름 표시, 새로고침해도 유지', async ({ page, applicant }) => {
+test('[U-AUTH-04] 로그인에 성공하면 메인으로 가고 헤더에 이름 표시, 새로고침해도 유지', async ({ page, applicant }) => {
   await page.goto('/login');
   await page.getByPlaceholder('전화번호를 입력해주세요.').fill(applicant.phoneNumber);
   await page.getByPlaceholder(PW).fill(applicant.password);
@@ -90,7 +90,7 @@ test('[U-AUTH-04] 로그인 성공 -> 메인, 헤더에 이름 표시, 새로고
   expect(cookies.find((c) => c.name === 'accessToken')).toMatchObject({ httpOnly: true, sameSite: 'Strict' });
 });
 
-test('[U-AUTH-05] 로그인 실패: 틀린 비밀번호 -> 오류 토스트, 쿠키 없음', async ({ page, applicant, guard }) => {
+test('[U-AUTH-05] 로그인 실패: 틀린 비밀번호면 오류 토스트, 쿠키 없음', async ({ page, applicant, guard }) => {
   guard.allow({ kind: 'response', pattern: /POST .*\/api\/auth$/, reason: '일부러 틀린 비밀번호' });
   await page.goto('/login');
   await page.getByPlaceholder('전화번호를 입력해주세요.').fill(applicant.phoneNumber);
@@ -101,7 +101,7 @@ test('[U-AUTH-05] 로그인 실패: 틀린 비밀번호 -> 오류 토스트, 쿠
   expect((await page.context().cookies()).filter((c) => c.name === 'accessToken')).toHaveLength(0);
 });
 
-test('[U-AUTH-06] 로그인 rate limit: 같은 계정 11번째 시도 -> 429 안내 문구', async ({ page, applicant, guard }) => {
+test('[U-AUTH-06] 로그인 rate limit: 같은 계정 11번째 시도에 429 안내 문구', async ({ page, applicant, guard }) => {
   guard.allow({ kind: 'response', pattern: /POST .*\/api\/auth$/, reason: '일부러 10회 실패 후 rate limit 유도' });
   await page.goto('/login');
   await page.getByPlaceholder('전화번호를 입력해주세요.').fill(applicant.phoneNumber);
@@ -118,7 +118,7 @@ test('[U-AUTH-06] 로그인 rate limit: 같은 계정 11번째 시도 -> 429 안
   await expect(page.getByText('로그인 시도 횟수가 너무 많습니다. 잠시 후 다시 시도해주세요.')).toBeVisible();
 });
 
-test('[U-AUTH-07] 이미 로그인한 상태로 /login 직접 접근 -> 안내 모달 -> 메인', async ({ page, loggedIn }) => {
+test('[U-AUTH-07] 이미 로그인한 상태로 /login에 직접 접근하면 안내 모달 후 메인으로', async ({ page, loggedIn }) => {
   await page.goto('/login');
   await expect(page.getByText('이미 로그인되어 있습니다.')).toBeVisible();
   await page.getByRole('button', { name: '확인', exact: true }).click();
@@ -126,7 +126,7 @@ test('[U-AUTH-07] 이미 로그인한 상태로 /login 직접 접근 -> 안내 �
   await expect(page.getByText(`${loggedIn.name} 님`).first()).toBeVisible();
 });
 
-test('[U-AUTH-08] 로그아웃 -> 쿠키 삭제, 뒤로 가기 해도 로그인 상태로 돌아가지 않음', async ({ page, loggedIn }) => {
+test('[U-AUTH-08] 로그아웃하면 쿠키 삭제, 뒤로 가기 해도 로그인 상태로 돌아가지 않음', async ({ page, loggedIn }) => {
   await page.goto('/notice');
   await page.goto('/');
   await page.getByText(`${loggedIn.name} 님`).first().click();
@@ -139,7 +139,7 @@ test('[U-AUTH-08] 로그아웃 -> 쿠키 삭제, 뒤로 가기 해도 로그인 
   await expect(page.getByRole('button', { name: '로그인' })).toBeVisible();
 });
 
-test('[U-AUTH-09] 비밀번호 변경: 인증 -> 새 비밀번호 -> 새 비밀번호로만 로그인', async ({ page, applicant }) => {
+test('[U-AUTH-09] 비밀번호 변경: 인증 후 새 비밀번호를 정하면 새 비밀번호로만 로그인', async ({ page, applicant }) => {
   await page.goto('/password');
   await page.getByPlaceholder(PHONE).fill(applicant.phoneNumber);
   await page.getByRole('button', { name: '인증번호 전송' }).click();

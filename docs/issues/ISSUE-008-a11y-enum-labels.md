@@ -1,10 +1,10 @@
 # ISSUE-008 라디오/체크박스 접근성 이름이 enum 코드
 
-- **상태: 확정** · 최종 심각도: **Minor**
-- 재현 테스트: 수동 (Chrome 접근성 트리). 관련 자동 검사: `[ACC-01]` axe
+- 상태: 확정, 최종 심각도: Minor
+- 재현 테스트: 수동 (Chrome 접근성 트리). 관련 자동 검사는 `[ACC-01]` axe
 - 증거: DRAFT 본문 표
 - 심각도(초안 당시): Minor
-- 영향 범위: user `/form` 4단계(전형 선택), 5단계(가산점), admin 접수 상태 변경 모달
+- 영향 범위: user `/form` 4단계(전형 선택)와 5단계(가산점), admin 접수 상태 변경 모달
 - 분류: 접근성
 
 ## 관찰 (Chrome 접근성 트리)
@@ -19,4 +19,4 @@
 스크린리더가 화면 문구와 같은 이름을 읽는다 (`<label>` 연결 또는 `aria-label`).
 
 ## 확인할 것 (Step 5)
-`@axe-core/playwright` 스캔, `getByRole('radio', { name: '일반 전형' })` 로 찾을 수 있는지
+`@axe-core/playwright` 스캔, `getByRole('radio', { name: '일반 전형' })`으로 찾을 수 있는지

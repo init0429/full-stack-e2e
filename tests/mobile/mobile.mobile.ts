@@ -1,12 +1,12 @@
 /**
- * 모바일 기기 (Pixel 7 에뮬레이션: 모바일 UA + 터치 + 412px) — P1 접수 중
+ * 모바일 기기 (Pixel 7 에뮬레이션: 모바일 UA + 터치 + 412px), P1 접수 중
  * R-M-01~03: 모바일은 URL 과 무관하게 LOGIN / MAIN / RESULT 3화면만 보여준다.
  * 1차 발표 이후의 모바일 로그인·결과 화면은 tests/phase/first.mobile.ts
  */
 import { test, expect } from '../../support/fixtures';
 
 for (const path of ['/', '/notice', '/form', '/signup', '/management']) {
-  test(`[M-01] 모바일 직접 URL ${path} -> 로그인 화면 + "결과 확인만 가능" 안내`, async ({ page }) => {
+  test(`[M-01] 모바일 직접 URL ${path}: 로그인 화면과 "결과 확인만 가능" 안내`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByText('이 사이트는 결과 확인만 가능합니다.')).toBeVisible();
     await expect(page.getByPlaceholder('전화번호를 입력해주세요.')).toBeVisible();

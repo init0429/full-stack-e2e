@@ -1,5 +1,5 @@
 # ⚠️ 작성만 했고 아직 GitHub 에서 실행해 보지 않았다 (docs/REPORT.md 11장).
-# 로컬과 같은 명령(npm run e2e:up -> npm run e2e)을 그대로 실행하고, 증거를 artifact 로 올린다.
+# 로컬과 같은 명령(npm run e2e:up 다음 npm run e2e)을 그대로 실행하고, 증거를 artifact 로 올린다.
 name: e2e
 on:
   workflow_dispatch:

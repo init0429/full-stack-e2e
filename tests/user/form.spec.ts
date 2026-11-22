@@ -1,9 +1,9 @@
 /**
- * 원서 작성 (R-U-06 /form) — 핵심 흐름과 단계별 입력 검증, 초안 유지, 중복 제출
+ * 원서 작성 (R-U-06 /form): 핵심 흐름과 단계별 입력 검증, 초안 유지, 중복 제출
  * API: A-DRAFT-01/02, A-SCHOOL-01, A-FORM-01/03/05/06/07, S3 presigned PUT
  *
  * 외부 의존성 처리
- * - 학교 검색: BE -> 실제 NEIS (키 없는 샘플 모드). 검색어 "부산중" 은 샘플 결과에 항상 포함됨
+ * - 학교 검색: BE가 실제 NEIS를 호출 (키 없는 샘플 모드). 검색어 "부산중" 은 샘플 결과에 항상 포함됨
  * - 주소 검색: Daum 우편번호 스크립트를 가짜로 대체 (support/postcode.ts, docs/decisions/0004)
  * - 사진·PDF: 브라우저가 LocalStack S3 로 직접 PUT (s3.localhost, docs/decisions/0006)
  */
@@ -62,7 +62,7 @@ async function step4to6(page: Page) {
   await expect(page.getByText('전형 선택').first()).toBeVisible();
   await page.locator('input[name=type][value=REGULAR]').check();
   await next(page);
-  // 성적 입력: 교과 -> 출결 -> 봉사 -> 가산점 (기본값 그대로 진행)
+  // 성적 입력: 교과, 출결, 봉사, 가산점 순서 (기본값 그대로 진행)
   await expect(page.getByText('성적 입력').first()).toBeVisible();
   for (const tab of ['출결 상황', '봉사', '가산점']) {
     await next(page);
@@ -88,7 +88,7 @@ async function submitDraft(page: Page) {
   await expect(page.getByText('원서 초안 제출 완료')).toBeVisible();
 }
 
-test('[U-FORM-01] 원서 전체 흐름: 6단계 작성 -> 초안 제출 -> PDF 출력 -> 서류 업로드 -> 최종 제출', async ({ page, loggedIn }) => {
+test('[U-FORM-01] 원서 전체 흐름: 6단계 작성, 초안 제출, PDF 출력, 서류 업로드, 최종 제출', async ({ page, loggedIn }) => {
   test.setTimeout(120_000);
   await fakePostcode(page);
   await page.goto('/form');
@@ -109,7 +109,7 @@ test('[U-FORM-01] 원서 전체 흐름: 6단계 작성 -> 초안 제출 -> PDF �
 
   await page.locator('input[type=file]').setInputFiles(PDF);
   await page.getByRole('button', { name: '원서 최종 제출', exact: true }).click();
-  // 확인 모달 1: "PDF를 모두 첨부하였는지 확인해주세요." -> 체크하기 전에는 확인 버튼 비활성
+  // 확인 모달 1: "PDF를 모두 첨부하였는지 확인해주세요." 체크하기 전에는 확인 버튼 비활성
   await expect(page.getByText('PDF를 모두 첨부하였는지 확인해주세요.')).toBeVisible();
   await expect(page.getByRole('button', { name: '확인', exact: true })).toBeDisabled();
   await page.getByText('모두 첨부하였습니다.').click();
@@ -130,7 +130,7 @@ test('[U-FORM-01] 원서 전체 흐름: 6단계 작성 -> 초안 제출 -> PDF �
   await expect(page.getByText('최종 제출됨')).toBeVisible();
 });
 
-test('[U-FORM-02] 1단계 입력 검증: 빈 값으로 다음 -> 필드별 오류, 다음 단계로 못 감', async ({ page, loggedIn }) => {
+test('[U-FORM-02] 1단계 입력 검증: 빈 값으로 다음을 누르면 필드별 오류, 다음 단계로 못 감', async ({ page, loggedIn }) => {
   await page.goto('/form');
   // 이름·전화번호는 계정 정보로 미리 채워진다
   await expect(page.getByPlaceholder('예) 홍길동')).toHaveValue(loggedIn.name);
@@ -177,7 +177,7 @@ test('[U-FORM-04] 증명사진 검증: 이미지가 아닌 파일 / 2MB 초과 �
   guard.observed.dialogs.forEach((d) => test.info().annotations.push({ type: 'dialog', description: d.message }));
 });
 
-test('[U-FORM-05] 작성 중 새로고침 -> 서버 초안(Redis)으로 입력값 복원', async ({ page, loggedIn }) => {
+test('[U-FORM-05] 작성 중 새로고침해도 서버 초안(Redis)으로 입력값 복원', async ({ page, loggedIn }) => {
   await fakePostcode(page);
   await page.goto('/form');
   await step1(page, loggedIn); // "다음" 시 POST /form/draft 로 저장됨
@@ -188,9 +188,9 @@ test('[U-FORM-05] 작성 중 새로고침 -> 서버 초안(Redis)으로 입력�
   await expect(page.getByPlaceholder('예) 20061103')).toHaveValue(/2011.?03.?15/);
 });
 
-test('[U-FORM-06] 초안 제출 "제출" 버튼 연타 -> POST /forms 는 성공 1번, 원서 1개', async ({ page, loggedIn, guard }) => {
+test('[U-FORM-06] 초안 제출 "제출" 버튼 연타: POST /forms는 성공 1번, 원서 1개', async ({ page, loggedIn, guard }) => {
   test.setTimeout(120_000);
-  guard.allow({ kind: 'response', pattern: /POST .*\/api\/forms$/, status: 409, reason: '연타로 생긴 중복 제출 -> BE 가 FormAlreadySubmitted 로 거부 (기대 동작)' });
+  guard.allow({ kind: 'response', pattern: /POST .*\/api\/forms$/, status: 409, reason: '연타로 생긴 중복 제출을 BE가 FormAlreadySubmitted로 거부 (기대 동작)' });
   await fakePostcode(page);
   await page.goto('/form');
   await step1(page, loggedIn);
@@ -209,7 +209,7 @@ test('[U-FORM-06] 초안 제출 "제출" 버튼 연타 -> POST /forms 는 성공
   expect(await formsOfUser(await userUuid(page.context()))).toHaveLength(1);
 });
 
-test('[U-FORM-07] 이미 제출한 지원자가 /form 진입 -> 작성 화면이 아니라 제출 완료 단계', async ({ browser }) => {
+test('[U-FORM-07] 이미 제출한 지원자가 /form에 들어가면 작성 화면이 아니라 제출 완료 단계', async ({ browser }) => {
   const { account } = await applicantWithForm('SUBMITTED');
   const context = await browser.newContext({ baseURL: test.info().project.use.baseURL, timezoneId: 'Asia/Seoul' });
   await loginBrowser(context, account);

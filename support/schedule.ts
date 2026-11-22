@@ -1,6 +1,6 @@
 /**
  * 전형 일정 "단계 프리셋" (docs/analysis/schedule-gates.md 3장).
- * 모든 시각은 실행 시점(now) 기준 상대값 -> 언제 실행해도 같은 단계가 된다.
+ * 모든 시각은 실행 시점(now) 기준 상대값이라 언제 실행해도 같은 단계가 된다.
  * BE 는 Asia/Seoul 기준 LocalDateTime 으로 비교하므로 KST 문자열('YYYY-MM-DDTHH:mm:ss')로 만든다.
  */
 import { expect } from '@playwright/test';
@@ -12,7 +12,7 @@ const MIN = 60 * S;
 const H = 60 * MIN;
 const D = 24 * H;
 
-/** epoch ms -> KST LocalDateTime 문자열 */
+/** epoch ms를 KST LocalDateTime 문자열로 변환 */
 export const kst = (ms: number) => new Date(ms + 9 * H).toISOString().slice(0, 19);
 
 export type Schedule = {
@@ -123,7 +123,7 @@ export async function deactivateScheduleSql() {
   await sql('UPDATE tbl_admission_schedule SET active = FALSE WHERE active');
 }
 
-/** 실제 관리자 API(PUT /admin/schedules/current) 로 변경 -> 순서 검증 + 스케줄러 재예약까지 실제 경로 */
+/** 실제 관리자 API(PUT /admin/schedules/current) 로 변경. 순서 검증과 스케줄러 재예약까지 실제 경로를 탄다 */
 export async function putScheduleApi(s: Schedule) {
   const admin = await adminApi();
   try {

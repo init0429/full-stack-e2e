@@ -2,7 +2,7 @@
 # maruruuu(Frontend, pnpm 모노레포) 를 고정 커밋에서 빌드한다. user/admin 두 앱을 한 이미지에 빌드하고
 # compose 에서 command 만 바꿔 각각 next start 한다.
 #
-# NEXT_PUBLIC_* 는 next build 시점에 번들/rewrites 에 고정된다 -> build arg 로 넘긴다.
+# NEXT_PUBLIC_* 는 next build 시점에 번들/rewrites 에 고정되므로 build arg 로 넘긴다.
 # NEXT_PUBLIC_BASE_URL 은 "브라우저" 가 아니라 "Next 서버" 가 BE 로 프록시할 주소 (컨테이너 네트워크 기준 http://backend:8080).
 FROM node:22-alpine
 ARG FRONTEND_REPO=https://github.com/Bamdoliro/maruruuu.git

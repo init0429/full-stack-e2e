@@ -4,7 +4,7 @@
 #   docker compose --env-file commit-hash --env-file .env -f infra/docker-compose.yml up -d --build --wait
 #
 # 포트는 개발 PC 의 다른 서버(3000/5432/8080 등)와 겹치지 않게 기본값을 1xxxx 로 둔다. 바꾸려면 E2E/.env.
-# 모든 데이터는 컨테이너 안(tmpfs/익명)에만 있다 -> `down` 하면 완전히 초기화된다.
+# 모든 데이터는 컨테이너 안(tmpfs/익명)에만 있어서 `down` 하면 완전히 초기화된다.
 name: maru-e2e
 
 x-frontend: &frontend
@@ -18,7 +18,7 @@ x-frontend: &frontend
       NEXT_PUBLIC_TEST_ENABLED: "false"
       NEXT_PUBLIC_ADMISSION_GUIDELINES: ""
       NEXT_PUBLIC_ADMISSION_PHONE_NUMBERS: ""
-      # 비우면 layout.tsx 가 GA 스크립트를 넣지 않는다 -> 테스트 트래픽이 외부 통계로 나가지 않음
+      # 비우면 layout.tsx 가 GA 스크립트를 넣지 않아서 테스트 트래픽이 외부 통계로 나가지 않음
       NEXT_PUBLIC_GOOGLE_ANALYTICS: ""
   depends_on:
     backend:
@@ -58,7 +58,7 @@ services:
       retries: 30
 
   localstack:
-    # latest(2026.x) 는 LOCALSTACK_AUTH_TOKEN 없이는 종료된다 (ISSUE-001) -> 토큰 없이 동작하는 4.4 고정
+    # latest(2026.x) 는 LOCALSTACK_AUTH_TOKEN 없이는 종료된다 (ISSUE-001). 그래서 토큰 없이 동작하는 4.4 로 고정
     image: localstack/localstack:4.4
     environment:
       SERVICES: s3
@@ -71,8 +71,8 @@ services:
     networks:
       default:
         # presigned URL 호스트 문제 해결 (docs/decisions/0006):
-        #  - BE 컨테이너에서 s3.localhost -> (Docker DNS) localstack 컨테이너
-        #  - 브라우저(호스트)에서 *.localhost -> 127.0.0.1 (Chromium 이 항상 루프백으로 해석) -> 포트 매핑으로 localstack
+        #  - BE 컨테이너: s3.localhost 를 Docker DNS 가 localstack 컨테이너로 연결
+        #  - 브라우저(호스트): Chromium 이 *.localhost 를 항상 127.0.0.1 로 해석하고, 포트 매핑으로 localstack 에 닿음
         #  => BE 가 서명한 URL 을 브라우저가 그대로 쓸 수 있다.
         aliases:
           - s3.localhost
@@ -123,7 +123,7 @@ services:
       S3_SECRET_KEY: test
       # .env.example 에 없는 항목 (ISSUE-002). 없으면 진짜 AWS 로 요청한다.
       SPRING_CLOUD_AWS_S3_ENDPOINT: http://s3.localhost:${S3_PORT:-14566}
-      # TokenService: Keys.hmacShaKeyFor -> 32바이트 이상
+      # TokenService 의 Keys.hmacShaKeyFor 때문에 32바이트 이상 필요
       JWT_SECRET: e2e-only-jwt-secret-0123456789abcdef0123456789abcdef
       # 빈 값 = NEIS 샘플 모드 (키 없이 최대 5건). 가짜 키는 오히려 0건 (ISSUE-005)
       NEIS_KEY: ""
