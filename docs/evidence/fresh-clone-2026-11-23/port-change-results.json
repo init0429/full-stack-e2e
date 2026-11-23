@@ -1,0 +1,1150 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.12.1_1/bin/node",
+      "node_modules/.bin/playwright",
+      "test",
+      "-g",
+      "U-FORM-01|U-AUTH-01|A-FORM-UI-01|A-AUTH-UI-01"
+    ],
+    "configFile": "playwright.config.ts",
+    "rootDir": "tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/setup\\/global\\.setup\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "user-desktop",
+        "name": "user-desktop",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/user\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "admin-desktop",
+        "name": "admin-desktop",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/admin\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/api\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "a11y",
+        "name": "a11y",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/a11y\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "resilience",
+        "name": "resilience",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/resilience\\/.*\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "user-mobile",
+        "name": "user-mobile",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/mobile\\/.*\\.mobile\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "user-narrow",
+        "name": "user-narrow",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/mobile\\/.*\\.narrow\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "phase-first-setup",
+        "name": "phase-first-setup",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/phase\\/first\\.setup\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "phase-first",
+        "name": "phase-first",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/phase\\/first\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "phase-first-mobile",
+        "name": "phase-first-mobile",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/phase\\/first\\.mobile\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "phase-edge",
+        "name": "phase-edge",
+        "testDir": "tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/phase\\/edge\\.spec\\.ts/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "setup",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "setup"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "user-desktop",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "user-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "admin-desktop",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13101",
+          "storageState": "playwright/.auth/admin.json"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "admin-desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "api",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "baseURL": "http://localhost:18180"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "a11y",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "a11y"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "resilience",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "resilience"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "user-mobile",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "user-mobile"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "user-narrow",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "user-narrow"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "phase-first-setup",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "user-desktop",
+          "admin-desktop",
+          "api",
+          "a11y",
+          "resilience",
+          "user-mobile",
+          "user-narrow"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "phase-first-setup"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "phase-first",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "phase-first-setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "phase-first"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "phase-first-mobile",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "phase-first-setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "phase-first-mobile"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "phase-edge",
+        "testDir": "tests",
+        "snapshotDir": "tests",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 60000,
+        "use": {
+          "locale": "ko-KR",
+          "timezoneId": "Asia/Seoul",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "baseURL": "http://localhost:13100"
+        },
+        "dependencies": [
+          "phase-first",
+          "phase-first-mobile"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "phase-edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "setup/global.setup.ts",
+      "file": "setup/global.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "스택 준비 대기 (BE health, user/admin 200, SMS mock)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "tests/setup/global.setup.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 120,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T00:02:38.351Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tests/setup/global.setup.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e7fcc4fc03bf8830908-3df68e23a1b069d9a469",
+          "file": "setup/global.setup.ts",
+          "line": 14,
+          "column": 6
+        },
+        {
+          "title": "리셋 + 시드",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "tests/setup/global.setup.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "seed",
+                  "description": "{\"users\":\"1\",\"forms\":\"0\",\"schedules\":\"1\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T00:02:38.485Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tests/setup/global.setup.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "seed",
+                      "description": "{\"users\":\"1\",\"forms\":\"0\",\"schedules\":\"1\"}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e7fcc4fc03bf8830908-79d242cb48b620ea225c",
+          "file": "setup/global.setup.ts",
+          "line": 33,
+          "column": 6
+        },
+        {
+          "title": "[A-AUTH-01][R-A-01] 관리자 화면 로그인 후 세션 저장",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "tests/setup/global.setup.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 791,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T00:02:39.473Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tests/setup/global.setup.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e7fcc4fc03bf8830908-f4ae162e54181e1332cc",
+          "file": "setup/global.setup.ts",
+          "line": 56,
+          "column": 6
+        }
+      ]
+    },
+    {
+      "title": "user/auth.spec.ts",
+      "file": "user/auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "[U-AUTH-01] 회원가입: 인증번호 문자 수신, 인증, 약관 동의, 가입 후 로그인 화면",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "user-desktop",
+              "projectName": "user-desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T00:02:40.898Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "observed.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJvYnNlcnZlZCI6IHsKICAgICJjb25zb2xlIjogW10sCiAgICAicGFnZUVycm9ycyI6IFtdLAogICAgInJlcXVlc3RGYWlsZWQiOiBbCiAgICAgIHsKICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL3Bhc3N3b3JkP19yc2M9MW9idmUiLAogICAgICAgICJmYWlsdXJlIjogIm5ldDo6RVJSX0FCT1JURUQiCiAgICAgIH0KICAgIF0sCiAgICAiYmFkUmVzcG9uc2VzIjogW10sCiAgICAiZGlhbG9ncyI6IFtdCiAgfSwKICAidW5leHBlY3RlZCI6IHsKICAgICJjb25zb2xlIjogW10sCiAgICAicGFnZUVycm9ycyI6IFtdLAogICAgInJlcXVlc3RGYWlsZWQiOiBbXSwKICAgICJiYWRSZXNwb25zZXMiOiBbXQogIH0sCiAgImxvY2FsUnVsZXMiOiBbXQp9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27a5c9bab90cdda0f4c7-468d64c9b93fed396b70",
+          "file": "user/auth.spec.ts",
+          "line": 13,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "user/form.spec.ts",
+      "file": "user/form.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "[U-FORM-01] 원서 전체 흐름: 6단계 작성, 초안 제출, PDF 출력, 서류 업로드, 최종 제출",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "user-desktop",
+              "projectName": "user-desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 14194,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T00:02:40.887Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "observed.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJvYnNlcnZlZCI6IHsKICAgICJjb25zb2xlIjogWwogICAgICB7CiAgICAgICAgInR5cGUiOiAiZXJyb3IiLAogICAgICAgICJ0ZXh0IjogIkZhaWxlZCB0byBsb2FkIHJlc291cmNlOiB0aGUgc2VydmVyIHJlc3BvbmRlZCB3aXRoIGEgc3RhdHVzIG9mIDQwNCAoTm90IEZvdW5kKSIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL2Zvcm0iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidHlwZSI6ICJlcnJvciIsCiAgICAgICAgInRleHQiOiAiRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IHRoZSBzZXJ2ZXIgcmVzcG9uZGVkIHdpdGggYSBzdGF0dXMgb2YgNDA0IChOb3QgRm91bmQpIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvZm9ybSIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0eXBlIjogImVycm9yIiwKICAgICAgICAidGV4dCI6ICJGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogdGhlIHNlcnZlciByZXNwb25kZWQgd2l0aCBhIHN0YXR1cyBvZiA0MDQgKE5vdCBGb3VuZCkiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMC9mb3JtIgogICAgICB9LAogICAgICB7CiAgICAgICAgInR5cGUiOiAiZXJyb3IiLAogICAgICAgICJ0ZXh0IjogIkZhaWxlZCB0byBsb2FkIHJlc291cmNlOiB0aGUgc2VydmVyIHJlc3BvbmRlZCB3aXRoIGEgc3RhdHVzIG9mIDQwNCAoTm90IEZvdW5kKSIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL2Zvcm0iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidHlwZSI6ICJlcnJvciIsCiAgICAgICAgInRleHQiOiAiRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IHRoZSBzZXJ2ZXIgcmVzcG9uZGVkIHdpdGggYSBzdGF0dXMgb2YgNDA0IChOb3QgRm91bmQpIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvZm9ybSIKICAgICAgfSwKICAgICAgewogICAgICAgICJ0eXBlIjogImVycm9yIiwKICAgICAgICAidGV4dCI6ICJGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogdGhlIHNlcnZlciByZXNwb25kZWQgd2l0aCBhIHN0YXR1cyBvZiA0MDQgKE5vdCBGb3VuZCkiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMC9mb3JtIgogICAgICB9LAogICAgICB7CiAgICAgICAgInR5cGUiOiAiZXJyb3IiLAogICAgICAgICJ0ZXh0IjogIkZhaWxlZCB0byBsb2FkIHJlc291cmNlOiB0aGUgc2VydmVyIHJlc3BvbmRlZCB3aXRoIGEgc3RhdHVzIG9mIDQwNCAoTm90IEZvdW5kKSIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL2Zvcm0iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAidHlwZSI6ICJlcnJvciIsCiAgICAgICAgInRleHQiOiAiRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IHRoZSBzZXJ2ZXIgcmVzcG9uZGVkIHdpdGggYSBzdGF0dXMgb2YgNDA0IChOb3QgRm91bmQpIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvZm9ybSIKICAgICAgfQogICAgXSwKICAgICJwYWdlRXJyb3JzIjogW10sCiAgICAicmVxdWVzdEZhaWxlZCI6IFtdLAogICAgImJhZFJlc3BvbnNlcyI6IFsKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvYXBpL2Zvcm0vZHJhZnQiLAogICAgICAgICJzdGF0dXMiOiA0MDQKICAgICAgfSwKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvYXBpL2Zvcm1zL3N0YXR1cyIsCiAgICAgICAgInN0YXR1cyI6IDQwNAogICAgICB9LAogICAgICB7CiAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMC9hcGkvZm9ybXMvc3RhdHVzIiwKICAgICAgICAic3RhdHVzIjogNDA0CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL2FwaS9mb3Jtcy9zdGF0dXMiLAogICAgICAgICJzdGF0dXMiOiA0MDQKICAgICAgfSwKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvYXBpL2Zvcm1zL3N0YXR1cyIsCiAgICAgICAgInN0YXR1cyI6IDQwNAogICAgICB9LAogICAgICB7CiAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMC9hcGkvZm9ybXMvc3RhdHVzIiwKICAgICAgICAic3RhdHVzIjogNDA0CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAwL2FwaS9mb3Jtcy9zdGF0dXMiLAogICAgICAgICJzdGF0dXMiOiA0MDQKICAgICAgfSwKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDAvYXBpL2Zvcm1zL3N0YXR1cyIsCiAgICAgICAgInN0YXR1cyI6IDQwNAogICAgICB9CiAgICBdLAogICAgImRpYWxvZ3MiOiBbXQogIH0sCiAgInVuZXhwZWN0ZWQiOiB7CiAgICAiY29uc29sZSI6IFtdLAogICAgInBhZ2VFcnJvcnMiOiBbXSwKICAgICJyZXF1ZXN0RmFpbGVkIjogW10sCiAgICAiYmFkUmVzcG9uc2VzIjogW10KICB9LAogICJsb2NhbFJ1bGVzIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b19f08e8b51ef17bb324-2f0bb1f6450a3ea7d2e1",
+          "file": "user/form.spec.ts",
+          "line": 91,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "admin/admin.spec.ts",
+      "file": "admin/admin.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "원서 관리",
+          "file": "admin/admin.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[A-FORM-UI-01] 목록에 제출된 원서가 수험번호·마스킹된 이름으로 보이고, 행 클릭 시 상세로 이동",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T00:02:40.863Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "observed.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJvYnNlcnZlZCI6IHsKICAgICJjb25zb2xlIjogW10sCiAgICAicGFnZUVycm9ycyI6IFtdLAogICAgInJlcXVlc3RGYWlsZWQiOiBbCiAgICAgIHsKICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAxL21lc3NhZ2U/X3JzYz04M2R4dSIsCiAgICAgICAgImZhaWx1cmUiOiAibmV0OjpFUlJfQUJPUlRFRCIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDEvZmFxP19yc2M9ODNkeHUiLAogICAgICAgICJmYWlsdXJlIjogIm5ldDo6RVJSX0FCT1JURUQiCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWV0aG9kIjogIkdFVCIsCiAgICAgICAgInVybCI6ICJodHRwOi8vbG9jYWxob3N0OjEzMTAxL25vdGljZT9fcnNjPTgzZHh1IiwKICAgICAgICAiZmFpbHVyZSI6ICJuZXQ6OkVSUl9BQk9SVEVEIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMS9hbmFseXNpcz9fcnNjPTgzZHh1IiwKICAgICAgICAiZmFpbHVyZSI6ICJuZXQ6OkVSUl9BQk9SVEVEIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMS9yZWdpc3RyYXRpb24/X3JzYz04M2R4dSIsCiAgICAgICAgImZhaWx1cmUiOiAibmV0OjpFUlJfQUJPUlRFRCIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZXRob2QiOiAiR0VUIiwKICAgICAgICAidXJsIjogImh0dHA6Ly9sb2NhbGhvc3Q6MTMxMDEvZmFpcj9fcnNjPTgzZHh1IiwKICAgICAgICAiZmFpbHVyZSI6ICJuZXQ6OkVSUl9BQk9SVEVEIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1ldGhvZCI6ICJHRVQiLAogICAgICAgICJ1cmwiOiAiaHR0cDovL2xvY2FsaG9zdDoxMzEwMS9zY2hlZHVsZT9fcnNjPTgzZHh1IiwKICAgICAgICAiZmFpbHVyZSI6ICJuZXQ6OkVSUl9BQk9SVEVEIgogICAgICB9CiAgICBdLAogICAgImJhZFJlc3BvbnNlcyI6IFtdLAogICAgImRpYWxvZ3MiOiBbXQogIH0sCiAgInVuZXhwZWN0ZWQiOiB7CiAgICAiY29uc29sZSI6IFtdLAogICAgInBhZ2VFcnJvcnMiOiBbXSwKICAgICJyZXF1ZXN0RmFpbGVkIjogW10sCiAgICAiYmFkUmVzcG9uc2VzIjogW10KICB9LAogICJsb2NhbFJ1bGVzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e49b56f230545f147950-a5b7def0c8b5445bda3a",
+              "file": "admin/admin.spec.ts",
+              "line": 22,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "관리자 권한 / 세션",
+          "file": "admin/admin.spec.ts",
+          "line": 264,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[A-AUTH-UI-01] 비로그인으로 보호 경로에 직접 접근하면 로그인 화면(/)으로",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "admin-desktop",
+                  "projectName": "admin-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1138,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-23T00:02:40.853Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "observed.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJvYnNlcnZlZCI6IHsKICAgICJjb25zb2xlIjogW10sCiAgICAicGFnZUVycm9ycyI6IFtdLAogICAgInJlcXVlc3RGYWlsZWQiOiBbXSwKICAgICJiYWRSZXNwb25zZXMiOiBbXSwKICAgICJkaWFsb2dzIjogW10KICB9LAogICJ1bmV4cGVjdGVkIjogewogICAgImNvbnNvbGUiOiBbXSwKICAgICJwYWdlRXJyb3JzIjogW10sCiAgICAicmVxdWVzdEZhaWxlZCI6IFtdLAogICAgImJhZFJlc3BvbnNlcyI6IFtdCiAgfSwKICAibG9jYWxSdWxlcyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e49b56f230545f147950-446fd3396f970ae63763",
+              "file": "admin/admin.spec.ts",
+              "line": 267,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-23T00:02:38.066Z",
+    "duration": 17168.603,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

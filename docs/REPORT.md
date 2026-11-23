@@ -161,7 +161,7 @@
 5. 이 결론은 반복·병렬·역순 실행에서 같은 결과로 재현됩니다 (10장).
 
 ## 13. 제출 전 체크 (TASK.md)
-- [x] 빈 환경에서 문서만 보고 설치·기동·실행할 수 있다 (README 2장). Docker 안에서 빌드하므로 호스트에 Java·pnpm이 필요 없음. 커밋된 레포를 새 폴더에 clone해서 README 순서(`npm ci`, `cp .env.example .env`, `npm run e2e:up`, `npm run e2e`)대로 실행한 결과 185개 중 예상 밖 실패 0 ([fresh-clone.md](evidence/fresh-clone.md)). 단, 같은 PC라서 Docker 이미지 캐시는 있었음 (캐시 없는 첫 빌드는 `step3/first-build.log`)
+- [x] 빈 환경에서 문서만 보고 설치·기동·실행할 수 있다 (README 2장). Docker 안에서 빌드하므로 호스트에 Java·pnpm이 필요 없음. 커밋된 레포를 새 폴더에 clone해서 README 순서(`npm ci`, `cp .env.example .env`, `npm run e2e:up`, `npm run e2e`)대로 실행한 결과 185개 중 예상 밖 실패 0 ([fresh-clone.md](evidence/fresh-clone.md)). 2차 확인에서는 Chromium을 빈 폴더에 새로 설치하고 이미지를 `--no-cache`로 다시 빌드했고, `.env`의 포트를 바꿔도 동작하는 것까지 확인함. 단, 같은 PC라서 Gradle·pnpm 의존성 캐시와 베이스 이미지는 남아 있었음 (아무것도 없는 상태의 첫 빌드는 `step3/first-build.log`)
 - [x] 실제 Chromium과 실제 대상 서비스를 사용한다 (1·2장, 대상 코드 무수정, 프로덕션 빌드)
 - [x] 테스트가 서로 독립적이고 반복 실행해도 안정적이다 (10장, stability.md)
 - [x] 정상 흐름과 실패·권한·직접 URL 흐름을 모두 다룬다 (coverage.md 3장)

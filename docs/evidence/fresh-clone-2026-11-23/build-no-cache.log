@@ -1,0 +1,205 @@
+ Image maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 Building 
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Building 
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.92kB done
+#1 DONE 0.0s
+
+#2 [user internal] load build definition from frontend.Dockerfile
+#2 transferring dockerfile: 1.72kB done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from backend.Dockerfile
+#3 transferring dockerfile: 1.60kB done
+#3 DONE 0.0s
+
+#4 [backend] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 2.1s
+
+#5 [admin] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#5 CACHED
+
+#6 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#6 DONE 1.6s
+
+#7 [admin internal] load metadata for docker.io/library/node:22-alpine
+#7 ...
+
+#8 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#8 DONE 1.6s
+
+#9 [backend internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [backend build 1/5] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734
+#10 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:8ad118b146aa92da815b576441acd6b42b38236797ad0b6edc8c200b85bb0734 done
+#10 CACHED
+
+#11 [backend stage-1 1/4] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#11 resolve docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d done
+#11 CACHED
+
+#7 [admin internal] load metadata for docker.io/library/node:22-alpine
+#7 DONE 1.9s
+
+#9 [user internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#12 [user stage-0 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a done
+#12 CACHED
+
+#13 [user stage-0 2/6] RUN apk add --no-cache git >/dev/null && npm install -g pnpm@9.0.0 --silent
+#13 DONE 5.6s
+
+#14 [admin stage-0 3/6] WORKDIR /src
+#14 DONE 0.0s
+
+#15 [user stage-0 4/6] RUN test -n "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git init -q .  && git remote add origin "https://github.com/Bamdoliro/maruruuu.git"  && git fetch -q --depth 1 origin "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git checkout -q FETCH_HEAD  && git rev-parse HEAD > /FRONTEND_COMMIT
+#15 ...
+
+#16 [backend stage-1 2/4] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends curl >/dev/null && rm -rf /var/lib/apt/lists/*
+#16 DONE 7.9s
+
+#17 [backend build 2/5] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 ...
+
+#15 [admin stage-0 4/6] RUN test -n "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git init -q .  && git remote add origin "https://github.com/Bamdoliro/maruruuu.git"  && git fetch -q --depth 1 origin "5f299a8b8fe80e174228dcb35029d6fbb8fde674"  && git checkout -q FETCH_HEAD  && git rev-parse HEAD > /FRONTEND_COMMIT
+#15 DONE 2.9s
+
+#18 [user stage-0 5/6] RUN --mount=type=cache,target=/root/.local/share/pnpm/store     pnpm install --frozen-lockfile --reporter=silent
+#18 ...
+
+#17 [backend build 2/5] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 15.06 debconf: unable to initialize frontend: Dialog
+#17 15.06 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#17 15.06 debconf: falling back to frontend: Readline
+#17 15.07 debconf: unable to initialize frontend: Readline
+#17 15.07 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 10.)
+#17 15.07 debconf: falling back to frontend: Teletype
+#17 15.09 debconf: unable to initialize frontend: Teletype
+#17 15.09 debconf: (This frontend requires a controlling tty.)
+#17 15.09 debconf: falling back to frontend: Noninteractive
+#17 ...
+
+#18 [admin stage-0 5/6] RUN --mount=type=cache,target=/root/.local/share/pnpm/store     pnpm install --frozen-lockfile --reporter=silent
+#18 DONE 23.7s
+
+#19 [user stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 ...
+
+#17 [backend build 2/5] RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null && rm -rf /var/lib/apt/lists/*
+#17 DONE 33.0s
+
+#20 [backend build 3/5] WORKDIR /src
+#20 DONE 0.2s
+
+#19 [user stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 1.163 
+#19 1.163 Attention:
+#19 1.163 Turborepo now collects completely anonymous telemetry regarding usage.
+#19 1.163 This information is used to shape the Turborepo roadmap and prioritize features.
+#19 1.163 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#19 1.163 https://turbo.build/repo/docs/telemetry
+#19 1.163 
+#19 1.300 • Packages in scope: admin, user
+#19 1.300 • Running build in 2 packages
+#19 1.300 • Remote caching disabled
+#19 ...
+
+#21 [backend build 4/5] RUN test -n "fc2e327a2bc8e87fdc01a9aff38e2afe57824785"  && git init -q .  && git remote add origin "https://github.com/Bamdoliro/marubase.git"  && git fetch -q --depth 1 origin "fc2e327a2bc8e87fdc01a9aff38e2afe57824785"  && git checkout -q FETCH_HEAD  && git rev-parse HEAD > /BACKEND_COMMIT
+#21 DONE 3.7s
+
+#22 [backend build 5/5] RUN --mount=type=cache,target=/root/.gradle     ./gradlew bootJar -x test -x asciidoctor --no-daemon -q  && cp "$(ls build/libs/*.jar | grep -v plain | head -1)" /app.jar
+#22 0.432 Downloading https://services.gradle.org/distributions/gradle-8.14-bin.zip
+#22 2.736 .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%..............100%
+#22 ...
+
+#19 [user stage-0 6/6] RUN pnpm turbo run build --filter=user --filter=admin --output-logs=errors-only
+#19 46.57 
+#19 46.57  Tasks:    2 successful, 2 total
+#19 46.57 Cached:    0 cached, 2 total
+#19 46.57   Time:    45.402s 
+#19 46.57 
+#19 DONE 47.4s
+
+#23 [user] exporting to image
+#23 exporting layers
+#23 ...
+
+#24 [admin] exporting to image
+#24 ...
+
+#22 [backend build 5/5] RUN --mount=type=cache,target=/root/.gradle     ./gradlew bootJar -x test -x asciidoctor --no-daemon -q  && cp "$(ls build/libs/*.jar | grep -v plain | head -1)" /app.jar
+#22 57.01 Note: /src/src/main/java/com/bamdoliro/maru/shared/util/RandomCodeUtil.java uses or overrides a deprecated API.
+#22 57.01 Note: Recompile with -Xlint:deprecation for details.
+#22 ...
+
+#24 [admin] exporting to image
+#24 exporting layers 18.2s done
+#24 exporting manifest sha256:03f1da128bd54658401a4304c057127647041930ec30eb2f72f9bad06d536403 0.0s done
+#24 exporting config sha256:417b9978d37bc75f177c5737e82781f220ae5458b998b0d6dd4e7b98b9fbf7f7 0.0s done
+#24 exporting attestation manifest sha256:516f8f541e7ddc737af6ce7382cc86256477b06d080efeb7b841f73080c1cda4 0.0s done
+#24 exporting manifest list sha256:22bb569503f2e0ce9914c13f7670ce5cee22342ee08a0eeaba77f3fd2c3c4ef7 0.0s done
+#24 naming to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 done
+#24 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674
+#24 ...
+
+#23 [user] exporting to image
+#23 exporting layers 18.2s done
+#23 exporting manifest sha256:45498c1a5a250f71859874ca5caa09e7de3ba5c0cc8eedf4b30f3614d271c4e9 0.0s done
+#23 exporting config sha256:8653c6c7c259de857db96cb9b55f1c90c47a6ea35d60380b29cb92d501fa3dde 0.0s done
+#23 exporting attestation manifest sha256:8c23aa27201c7285153162c50b2a80092e6d25fc8636a3890eda39deddda6d81 0.0s done
+#23 exporting manifest list sha256:371384d9709249ba6d0af6b324469d5dceb51e743be19e8cc925ddc1a062a011 done
+#23 naming to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 done
+#23 ...
+
+#22 [backend build 5/5] RUN --mount=type=cache,target=/root/.gradle     ./gradlew bootJar -x test -x asciidoctor --no-daemon -q  && cp "$(ls build/libs/*.jar | grep -v plain | head -1)" /app.jar
+#22 DONE 76.4s
+
+#24 [admin] exporting to image
+#24 ...
+
+#23 [user] exporting to image
+#23 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 15.6s done
+#23 DONE 33.9s
+
+#24 [admin] exporting to image
+#24 unpacking to docker.io/library/maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 15.6s done
+#24 DONE 33.9s
+
+#25 [admin] resolving provenance for metadata file
+#25 ...
+
+#26 [user] resolving provenance for metadata file
+#26 DONE 0.2s
+
+#25 [admin] resolving provenance for metadata file
+#25 DONE 0.2s
+
+#27 [backend stage-1 3/4] COPY --from=build /app.jar /app/app.jar
+#27 DONE 4.0s
+
+#28 [backend stage-1 4/4] COPY --from=build /BACKEND_COMMIT /app/BACKEND_COMMIT
+#28 DONE 0.1s
+
+#29 [backend] exporting to image
+#29 exporting layers
+#29 exporting layers 4.1s done
+#29 exporting manifest sha256:25f815ca083bda2b558887daa0be7d2d399035ffafc3811d37e5aba2ca6507a7 0.0s done
+#29 exporting config sha256:1d11f6f7bf54396eed9b452f0197e3861f57b6c10af6acd3647e1ab90b3d24dc 0.0s done
+#29 exporting attestation manifest sha256:3887461f1c4d820ed1a1f4175b1d4fd862b03153d8f38abb29d61093654fc731 0.0s done
+#29 exporting manifest list sha256:adc65060433d1a0ae49ed8ba8d76603e75ec861d9bb072617516f7a2f00bf4fe done
+#29 naming to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 done
+#29 unpacking to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785
+#29 unpacking to docker.io/library/maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 0.6s done
+#29 DONE 4.9s
+
+#30 [backend] resolving provenance for metadata file
+#30 DONE 0.1s
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Built 
+ Image maru-e2e-backend:fc2e327a2bc8e87fdc01a9aff38e2afe57824785 Built 
+ Image maru-e2e-frontend:5f299a8b8fe80e174228dcb35029d6fbb8fde674 Built 
